@@ -662,9 +662,21 @@ curl -fsSL https://openclaw.ai/install.sh | bash
 - **Awesome Skills**：https://github.com/VoltAgent/awesome-openclaw-skills
 - **Clawbot项目**：https://github.com/xianyu110/clawbot（700+ Stars，历史参考）
 
-## 📄 许可证
+## 📄 许可证与维权声明
 
-本项目采用 [MIT License](LICENSE)
+本项目采用 [MIT License](LICENSE) 协议开源。
+
+### ⚠️ 特别警告：严禁倒卖
+
+本教程由 **OpenClawSkills服务** 在原作者基础上优化并维护，旨在为 AI 爱好者提供免费的学习资源。
+
+1.  **永久免费**：本项目源码及在线文档永久免费公开，任何通过闲鱼、拼多多、淘宝等平台售卖本教程的行为均属于**侵权及诈骗**。
+2.  **强制开源**：虽然采用 MIT 协议，但作为内容类教程，我们强烈要求任何分发本项目或其衍生版本的行为，必须保留本声明并标注来源。如果你是付费购买的，请立即要求卖家退款并向平台举报。
+3.  **违规追究**：对于移除本站署名、掩盖“免费”字样并进行牟利的倒卖者，我们将联合原作者及社区进行法律维权及平台投诉。
+
+**发现倒卖请举报：** [点击此处提交举报 Issue](https://github.com/logchen/OpenClaw-AI-Tutorial-By-SkillServer/issues)
+
+---
 
 ---
 
