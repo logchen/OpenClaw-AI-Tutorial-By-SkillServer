@@ -1,0 +1,1630 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>附录C API服务商对比 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>附录C API服务商对比 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="附录C API服务商对比" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/appendix/C-api-comparison.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/appendix/C-api-comparison.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="附录C API服务商对比" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"附录C API服务商对比","url":"https://openclaw.indev.cn/appendix/C-api-comparison.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>💡 <strong>本附录目标</strong>：提供OpenClaw可用的各类API服务商详细对比，包括国际主流API、国产大模型API、第三方API服务商和独享账号方案，帮助你选择最适合的API服务。</p>
+</blockquote>
+
+<h2 id="-目录">📋 目录</h2>
+
+<ul>
+  <li>C.1 国际主流API</li>
+  <li>C.2 国产大模型API</li>
+  <li>C.3 第三方API服务商</li>
+  <li>C.4 独享账号方案</li>
+</ul>
+
+<hr />
+
+<h2 id="c1-国际主流api">C.1 国际主流API</h2>
+
+<h3 id="c11-anthropic-claude-api">C.1.1 Anthropic Claude API</h3>
+
+<h4 id="基本信息">基本信息</h4>
+
+<p><strong>官网</strong>：https://www.anthropic.com<br />
+<strong>API文档</strong>：https://docs.anthropic.com<br />
+<strong>支持模型</strong>：</p>
+<ul>
+  <li>Claude Opus 4（最强）</li>
+  <li>Claude Sonnet 4（推荐）</li>
+  <li>Claude Haiku 4（最快）</li>
+</ul>
+
+<h4 id="价格信息">价格信息</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>输入价格</th>
+      <th>输出价格</th>
+      <th>上下文长度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Claude Opus 4</td>
+      <td>$15/M tokens</td>
+      <td>$75/M tokens</td>
+      <td>200K</td>
+    </tr>
+    <tr>
+      <td>Claude Sonnet 4</td>
+      <td>$3/M tokens</td>
+      <td>$15/M tokens</td>
+      <td>200K</td>
+    </tr>
+    <tr>
+      <td>Claude Haiku 4</td>
+      <td>$0.25/M tokens</td>
+      <td>$1.25/M tokens</td>
+      <td>200K</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="免费额度">免费额度</h4>
+
+<ul>
+  <li>新用户赠送$5额度</li>
+  <li>约可使用170万Token（Sonnet模型）</li>
+</ul>
+
+<h4 id="优势">优势</h4>
+
+<ol>
+  <li><strong>代码能力最强</strong>：特别适合编程场景</li>
+  <li><strong>长上下文</strong>：支持200K上下文</li>
+  <li><strong>安全可靠</strong>：输出质量高，很少出现幻觉</li>
+  <li><strong>API稳定</strong>：服务稳定性好</li>
+</ol>
+
+<h4 id="劣势">劣势</h4>
+
+<ol>
+  <li><strong>价格较高</strong>：比国产模型贵10-30倍</li>
+  <li><strong>需要代理</strong>：国内访问需要配置代理</li>
+  <li><strong>注册门槛</strong>：需要国外手机号验证</li>
+</ol>
+
+<h4 id="适用场景">适用场景</h4>
+
+<ul>
+  <li>编程开发（代码生成、代码审查）</li>
+  <li>复杂推理任务</li>
+  <li>需要高质量输出的场景</li>
+  <li>预算充足的企业用户</li>
+</ul>
+
+<h4 id="获取方式">获取方式</h4>
+
+<ol>
+  <li>访问 https://console.anthropic.com</li>
+  <li>注册账号（需要国外手机号）</li>
+  <li>创建API Key</li>
+  <li>配置到OpenClaw</li>
+</ol>
+
+<hr />
+
+<h3 id="c12-openai-gpt-api">C.1.2 OpenAI GPT API</h3>
+
+<h4 id="基本信息-1">基本信息</h4>
+
+<p><strong>官网</strong>：https://openai.com<br />
+<strong>API文档</strong>：https://platform.openai.com/docs<br />
+<strong>支持模型</strong>：</p>
+<ul>
+  <li>GPT-4 Turbo（最强）</li>
+  <li>GPT-4（标准版）</li>
+  <li>GPT-3.5 Turbo（经济版）</li>
+</ul>
+
+<h4 id="价格信息-1">价格信息</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>输入价格</th>
+      <th>输出价格</th>
+      <th>上下文长度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GPT-4 Turbo</td>
+      <td>$10/M tokens</td>
+      <td>$30/M tokens</td>
+      <td>128K</td>
+    </tr>
+    <tr>
+      <td>GPT-4</td>
+      <td>$30/M tokens</td>
+      <td>$60/M tokens</td>
+      <td>8K</td>
+    </tr>
+    <tr>
+      <td>GPT-3.5 Turbo</td>
+      <td>$0.5/M tokens</td>
+      <td>$1.5/M tokens</td>
+      <td>16K</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="免费额度-1">免费额度</h4>
+
+<ul>
+  <li>新用户赠送$5额度</li>
+  <li>约可使用50万Token（GPT-4 Turbo）</li>
+</ul>
+
+<h4 id="优势-1">优势</h4>
+
+<ol>
+  <li><strong>功能全面</strong>：支持文本、图片、语音等多模态</li>
+  <li><strong>生态完善</strong>：工具和插件丰富</li>
+  <li><strong>知名度高</strong>：用户基数大，社区活跃</li>
+  <li><strong>API稳定</strong>：服务稳定性好</li>
+</ol>
+
+<h4 id="劣势-1">劣势</h4>
+
+<ol>
+  <li><strong>价格较高</strong>：比国产模型贵5-20倍</li>
+  <li><strong>需要代理</strong>：国内访问需要配置代理</li>
+  <li><strong>注册门槛</strong>：需要国外手机号验证</li>
+  <li><strong>审查严格</strong>：对某些内容有限制</li>
+</ol>
+
+<h4 id="适用场景-1">适用场景</h4>
+
+<ul>
+  <li>多模态应用（文本+图片+语音）</li>
+  <li>需要使用GPT生态工具</li>
+  <li>预算充足的企业用户</li>
+</ul>
+
+<h4 id="获取方式-1">获取方式</h4>
+
+<ol>
+  <li>访问 https://platform.openai.com</li>
+  <li>注册账号（需要国外手机号）</li>
+  <li>创建API Key</li>
+  <li>配置到OpenClaw</li>
+</ol>
+
+<hr />
+
+<h3 id="c13-google-gemini-api">C.1.3 Google Gemini API</h3>
+
+<h4 id="基本信息-2">基本信息</h4>
+
+<p><strong>官网</strong>：https://ai.google.dev<br />
+<strong>API文档</strong>：https://ai.google.dev/docs<br />
+<strong>支持模型</strong>：</p>
+<ul>
+  <li>Gemini 2.5 Pro（最强）</li>
+  <li>Gemini 2.0 Flash（推荐）</li>
+  <li>Gemini 1.5 Pro（标准版）</li>
+</ul>
+
+<h4 id="价格信息-2">价格信息</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>输入价格</th>
+      <th>输出价格</th>
+      <th>上下文长度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Gemini 2.5 Pro</td>
+      <td>$1.25/M tokens</td>
+      <td>$5/M tokens</td>
+      <td>1M</td>
+    </tr>
+    <tr>
+      <td>Gemini 2.0 Flash</td>
+      <td>$0.075/M tokens</td>
+      <td>$0.3/M tokens</td>
+      <td>1M</td>
+    </tr>
+    <tr>
+      <td>Gemini 1.5 Pro</td>
+      <td>$1.25/M tokens</td>
+      <td>$5/M tokens</td>
+      <td>2M</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="免费额度-2">免费额度</h4>
+
+<ul>
+  <li><strong>超大免费额度</strong>：每天1500次请求</li>
+  <li>每分钟15次请求</li>
+  <li>约可使用1000万Token/天</li>
+</ul>
+
+<h4 id="优势-2">优势</h4>
+
+<ol>
+  <li><strong>免费额度超大</strong>：适合个人用户和学生</li>
+  <li><strong>超长上下文</strong>：支持1M-2M上下文</li>
+  <li><strong>多模态能力强</strong>：支持文本、图片、视频、音频</li>
+  <li><strong>价格低廉</strong>：付费价格也很便宜</li>
+</ol>
+
+<h4 id="劣势-2">劣势</h4>
+
+<ol>
+  <li><strong>需要代理</strong>：国内访问需要配置代理</li>
+  <li><strong>中文能力一般</strong>：不如国产模型</li>
+  <li><strong>API限制</strong>：免费版有速率限制</li>
+</ol>
+
+<h4 id="适用场景-2">适用场景</h4>
+
+<ul>
+  <li>个人用户和学生（免费额度大）</li>
+  <li>需要处理超长文本（1M-2M上下文）</li>
+  <li>多模态应用</li>
+  <li>预算有限的用户</li>
+</ul>
+
+<h4 id="获取方式-2">获取方式</h4>
+
+<ol>
+  <li>访问 https://aistudio.google.com</li>
+  <li>注册Google账号</li>
+  <li>创建API Key</li>
+  <li>配置到OpenClaw</li>
+</ol>
+
+<hr />
+
+<h2 id="c2-国产大模型api">C.2 国产大模型API</h2>
+
+<h3 id="c21-kimi-k25强烈推荐">C.2.1 Kimi k2.5（强烈推荐）</h3>
+
+<h4 id="基本信息-3">基本信息</h4>
+
+<p><strong>官网</strong>：https://www.moonshot.cn<br />
+<strong>API文档</strong>：https://platform.moonshot.cn/docs<br />
+<strong>开发公司</strong>：月之暗面<br />
+<strong>支持模型</strong>：</p>
+<ul>
+  <li>Kimi k2.5（最新版）</li>
+  <li>Kimi k1.5（标准版）</li>
+</ul>
+
+<h4 id="价格信息-3">价格信息</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>输入价格</th>
+      <th>输出价格</th>
+      <th>上下文长度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Kimi k2.5</td>
+      <td>¥0.5/M tokens</td>
+      <td>¥2/M tokens</td>
+      <td>200K</td>
+    </tr>
+    <tr>
+      <td>Kimi k1.5</td>
+      <td>¥0.3/M tokens</td>
+      <td>¥1.2/M tokens</td>
+      <td>128K</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="免费额度-3">免费额度</h4>
+
+<ul>
+  <li>新用户赠送¥15额度</li>
+  <li>约可使用300万Token</li>
+</ul>
+
+<h4 id="优势-3">优势</h4>
+
+<ol>
+  <li><strong>性价比极高</strong>：价格仅为Claude的1/6</li>
+  <li><strong>中文能力强</strong>：专为中文优化</li>
+  <li><strong>长上下文</strong>：支持200K上下文</li>
+  <li><strong>无需代理</strong>：国内直连，速度快</li>
+  <li><strong>API稳定</strong>：服务稳定性好</li>
+</ol>
+
+<h4 id="劣势-3">劣势</h4>
+
+<ol>
+  <li><strong>代码能力</strong>：略逊于Claude和GPT-4</li>
+  <li><strong>知名度</strong>：相对较新，社区较小</li>
+</ol>
+
+<h4 id="适用场景-3">适用场景</h4>
+
+<ul>
+  <li>中文场景（文档处理、知识管理）</li>
+  <li>个人用户和中小企业</li>
+  <li>需要长上下文的场景</li>
+  <li>预算有限的用户</li>
+</ul>
+
+<h4 id="获取方式-3">获取方式</h4>
+
+<ol>
+  <li>访问 https://platform.moonshot.cn</li>
+  <li>注册账号（手机号验证）</li>
+  <li>创建API Key</li>
+  <li>配置到OpenClaw</li>
+</ol>
+
+<h4 id="实战案例">实战案例</h4>
+
+<p>某内容创作者使用Kimi k2.5处理文章，每月处理约1000万Token，费用仅为¥5-10元，而使用Claude需要$30-50（约¥200-350元），节省95%成本。</p>
+
+<hr />
+
+<h3 id="c22-deepseek-v3最便宜">C.2.2 DeepSeek-V3（最便宜）</h3>
+
+<h4 id="基本信息-4">基本信息</h4>
+
+<p><strong>官网</strong>：https://www.deepseek.com<br />
+<strong>API文档</strong>：https://platform.deepseek.com/docs<br />
+<strong>开发公司</strong>：深度求索<br />
+<strong>支持模型</strong>：</p>
+<ul>
+  <li>DeepSeek-V3（最新版）</li>
+  <li>DeepSeek-Chat（标准版）</li>
+  <li>DeepSeek-Coder（代码专用）</li>
+</ul>
+
+<h4 id="价格信息-4">价格信息</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>输入价格</th>
+      <th>输出价格</th>
+      <th>上下文长度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DeepSeek-V3</td>
+      <td>¥0.1/M tokens</td>
+      <td>¥0.4/M tokens</td>
+      <td>64K</td>
+    </tr>
+    <tr>
+      <td>DeepSeek-Chat</td>
+      <td>¥0.1/M tokens</td>
+      <td>¥0.4/M tokens</td>
+      <td>32K</td>
+    </tr>
+    <tr>
+      <td>DeepSeek-Coder</td>
+      <td>¥0.1/M tokens</td>
+      <td>¥0.4/M tokens</td>
+      <td>16K</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="免费额度-4">免费额度</h4>
+
+<ul>
+  <li>新用户赠送500万Token</li>
+  <li>约可免费使用1-2个月</li>
+</ul>
+
+<h4 id="优势-4">优势</h4>
+
+<ol>
+  <li><strong>价格最低</strong>：比Claude便宜30倍</li>
+  <li><strong>代码能力强</strong>：DeepSeek-Coder专为编程优化</li>
+  <li><strong>无需代理</strong>：国内直连，速度快</li>
+  <li><strong>开源友好</strong>：支持开源社区</li>
+</ol>
+
+<h4 id="劣势-4">劣势</h4>
+
+<ol>
+  <li><strong>上下文较短</strong>：最长64K</li>
+  <li><strong>输出质量</strong>：略逊于Claude和GPT-4</li>
+  <li><strong>API限制</strong>：免费版有速率限制</li>
+</ol>
+
+<h4 id="适用场景-4">适用场景</h4>
+
+<ul>
+  <li>编程开发（使用DeepSeek-Coder）</li>
+  <li>大量文本处理（成本敏感）</li>
+  <li>个人用户和学生</li>
+  <li>预算极其有限的场景</li>
+</ul>
+
+<h4 id="获取方式-4">获取方式</h4>
+
+<ol>
+  <li>访问 https://platform.deepseek.com</li>
+  <li>注册账号（手机号验证）</li>
+  <li>创建API Key</li>
+  <li>配置到OpenClaw</li>
+</ol>
+
+<h4 id="实战案例-1">实战案例</h4>
+
+<p>某程序员使用DeepSeek-Coder辅助编程，每月处理约2000万Token，费用仅为¥2-4元，而使用Claude需要$60-100（约¥420-700元），节省99%成本。</p>
+
+<hr />
+
+<h3 id="c23-glm-4智谱ai">C.2.3 GLM-4（智谱AI）</h3>
+
+<h4 id="基本信息-5">基本信息</h4>
+
+<p><strong>官网</strong>：https://www.zhipuai.cn<br />
+<strong>API文档</strong>：https://open.bigmodel.cn/dev/api<br />
+<strong>开发公司</strong>：智谱AI（清华系）<br />
+<strong>支持模型</strong>：</p>
+<ul>
+  <li>GLM-4 Plus（最强）</li>
+  <li>GLM-4（标准版）</li>
+  <li>GLM-4 Flash（经济版）</li>
+</ul>
+
+<h4 id="价格信息-5">价格信息</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>输入价格</th>
+      <th>输出价格</th>
+      <th>上下文长度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>GLM-4 Plus</td>
+      <td>¥0.5/M tokens</td>
+      <td>¥2/M tokens</td>
+      <td>128K</td>
+    </tr>
+    <tr>
+      <td>GLM-4</td>
+      <td>¥0.1/M tokens</td>
+      <td>¥0.4/M tokens</td>
+      <td>128K</td>
+    </tr>
+    <tr>
+      <td>GLM-4 Flash</td>
+      <td>¥0.01/M tokens</td>
+      <td>¥0.04/M tokens</td>
+      <td>128K</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="免费额度-5">免费额度</h4>
+
+<ul>
+  <li>新用户赠送¥100额度</li>
+  <li>约可使用2000万Token</li>
+</ul>
+
+<h4 id="优势-5">优势</h4>
+
+<ol>
+  <li><strong>中文能力强</strong>：清华系，中文优化好</li>
+  <li><strong>价格低廉</strong>：Flash版本极便宜</li>
+  <li><strong>免费额度大</strong>：新用户¥100额度</li>
+  <li><strong>无需代理</strong>：国内直连，速度快</li>
+  <li><strong>学术背景</strong>：清华大学技术支持</li>
+</ol>
+
+<h4 id="劣势-5">劣势</h4>
+
+<ol>
+  <li><strong>代码能力</strong>：略逊于Claude和DeepSeek</li>
+  <li><strong>知名度</strong>：相对较新</li>
+</ol>
+
+<h4 id="适用场景-5">适用场景</h4>
+
+<ul>
+  <li>中文场景（文档处理、知识管理）</li>
+  <li>学术研究</li>
+  <li>个人用户和学生</li>
+  <li>需要大量免费额度的场景</li>
+</ul>
+
+<h4 id="获取方式-5">获取方式</h4>
+
+<ol>
+  <li>访问 https://open.bigmodel.cn</li>
+  <li>注册账号（手机号验证）</li>
+  <li>创建API Key</li>
+  <li>配置到OpenClaw</li>
+</ol>
+
+<hr />
+
+<h3 id="c24-文心一言百度">C.2.4 文心一言（百度）</h3>
+
+<h4 id="基本信息-6">基本信息</h4>
+
+<p><strong>官网</strong>：https://yiyan.baidu.com<br />
+<strong>API文档</strong>：https://cloud.baidu.com/doc/WENXINWORKSHOP<br />
+<strong>开发公司</strong>：百度<br />
+<strong>支持模型</strong>：</p>
+<ul>
+  <li>ERNIE 4.0（最强）</li>
+  <li>ERNIE 3.5（标准版）</li>
+  <li>ERNIE Speed（经济版）</li>
+</ul>
+
+<h4 id="价格信息-6">价格信息</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>输入价格</th>
+      <th>输出价格</th>
+      <th>上下文长度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ERNIE 4.0</td>
+      <td>¥1.2/M tokens</td>
+      <td>¥4.8/M tokens</td>
+      <td>8K</td>
+    </tr>
+    <tr>
+      <td>ERNIE 3.5</td>
+      <td>¥0.12/M tokens</td>
+      <td>¥0.48/M tokens</td>
+      <td>8K</td>
+    </tr>
+    <tr>
+      <td>ERNIE Speed</td>
+      <td>¥0.04/M tokens</td>
+      <td>¥0.08/M tokens</td>
+      <td>8K</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="免费额度-6">免费额度</h4>
+
+<ul>
+  <li>新用户赠送¥100额度</li>
+  <li>约可使用2000万Token（Speed版）</li>
+</ul>
+
+<h4 id="优势-6">优势</h4>
+
+<ol>
+  <li><strong>中文能力强</strong>：百度搜索技术加持</li>
+  <li><strong>免费额度大</strong>：新用户¥100额度</li>
+  <li><strong>无需代理</strong>：国内直连，速度快</li>
+  <li><strong>生态完善</strong>：与百度云服务集成</li>
+</ol>
+
+<h4 id="劣势-6">劣势</h4>
+
+<ol>
+  <li><strong>上下文较短</strong>：最长8K</li>
+  <li><strong>代码能力</strong>：略逊于Claude和DeepSeek</li>
+  <li><strong>API复杂</strong>：配置相对复杂</li>
+</ol>
+
+<h4 id="适用场景-6">适用场景</h4>
+
+<ul>
+  <li>中文场景（搜索、问答）</li>
+  <li>百度云用户</li>
+  <li>需要大量免费额度的场景</li>
+</ul>
+
+<h4 id="获取方式-6">获取方式</h4>
+
+<ol>
+  <li>访问 https://cloud.baidu.com</li>
+  <li>注册账号（手机号验证）</li>
+  <li>创建应用并获取API Key</li>
+  <li>配置到OpenClaw</li>
+</ol>
+
+<hr />
+
+<h3 id="c25-通义千问阿里云">C.2.5 通义千问（阿里云）</h3>
+
+<h4 id="基本信息-7">基本信息</h4>
+
+<p><strong>官网</strong>：https://tongyi.aliyun.com<br />
+<strong>API文档</strong>：https://help.aliyun.com/zh/dashscope<br />
+<strong>开发公司</strong>：阿里云<br />
+<strong>支持模型</strong>：</p>
+<ul>
+  <li>Qwen-Max（最强）</li>
+  <li>Qwen-Plus（标准版）</li>
+  <li>Qwen-Turbo（经济版）</li>
+</ul>
+
+<h4 id="价格信息-7">价格信息</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>输入价格</th>
+      <th>输出价格</th>
+      <th>上下文长度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Qwen-Max</td>
+      <td>¥0.4/M tokens</td>
+      <td>¥1.2/M tokens</td>
+      <td>8K</td>
+    </tr>
+    <tr>
+      <td>Qwen-Plus</td>
+      <td>¥0.08/M tokens</td>
+      <td>¥0.24/M tokens</td>
+      <td>32K</td>
+    </tr>
+    <tr>
+      <td>Qwen-Turbo</td>
+      <td>¥0.03/M tokens</td>
+      <td>¥0.06/M tokens</td>
+      <td>8K</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="免费额度-7">免费额度</h4>
+
+<ul>
+  <li>新用户赠送¥100额度</li>
+  <li>约可使用3000万Token（Turbo版）</li>
+</ul>
+
+<h4 id="优势-7">优势</h4>
+
+<ol>
+  <li><strong>中文能力强</strong>：阿里电商场景优化</li>
+  <li><strong>免费额度大</strong>：新用户¥100额度</li>
+  <li><strong>无需代理</strong>：国内直连，速度快</li>
+  <li><strong>生态完善</strong>：与阿里云服务集成</li>
+</ol>
+
+<h4 id="劣势-7">劣势</h4>
+
+<ol>
+  <li><strong>上下文较短</strong>：Max版仅8K</li>
+  <li><strong>代码能力</strong>：略逊于Claude和DeepSeek</li>
+  <li><strong>API复杂</strong>：配置相对复杂</li>
+</ol>
+
+<h4 id="适用场景-7">适用场景</h4>
+
+<ul>
+  <li>中文场景（电商、客服）</li>
+  <li>阿里云用户</li>
+  <li>需要大量免费额度的场景</li>
+</ul>
+
+<h4 id="获取方式-7">获取方式</h4>
+
+<ol>
+  <li>访问 https://dashscope.console.aliyun.com</li>
+  <li>注册账号（手机号验证）</li>
+  <li>创建API Key</li>
+  <li>配置到OpenClaw</li>
+</ol>
+
+<hr />
+
+<h3 id="c26-腾讯混元腾讯云">C.2.6 腾讯混元（腾讯云）</h3>
+
+<h4 id="基本信息-8">基本信息</h4>
+
+<p><strong>官网</strong>：https://cloud.tencent.com/product/hunyuan<br />
+<strong>API文档</strong>：https://cloud.tencent.com/document/product/1729<br />
+<strong>开发公司</strong>：腾讯云<br />
+<strong>支持模型</strong>：</p>
+<ul>
+  <li>Hunyuan-Pro（最强）</li>
+  <li>Hunyuan-Standard（标准版）</li>
+  <li>Hunyuan-Lite（经济版）</li>
+</ul>
+
+<h4 id="价格信息-8">价格信息</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>输入价格</th>
+      <th>输出价格</th>
+      <th>上下文长度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Hunyuan-Pro</td>
+      <td>¥0.3/M tokens</td>
+      <td>¥1.2/M tokens</td>
+      <td>32K</td>
+    </tr>
+    <tr>
+      <td>Hunyuan-Standard</td>
+      <td>¥0.045/M tokens</td>
+      <td>¥0.18/M tokens</td>
+      <td>16K</td>
+    </tr>
+    <tr>
+      <td>Hunyuan-Lite</td>
+      <td>¥0.015/M tokens</td>
+      <td>¥0.06/M tokens</td>
+      <td>8K</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="免费额度-8">免费额度</h4>
+
+<ul>
+  <li>新用户赠送¥100额度</li>
+  <li>约可使用3000万Token（Lite版）</li>
+</ul>
+
+<h4 id="优势-8">优势</h4>
+
+<ol>
+  <li><strong>中文能力强</strong>：腾讯社交场景优化</li>
+  <li><strong>免费额度大</strong>：新用户¥100额度</li>
+  <li><strong>无需代理</strong>：国内直连，速度快</li>
+  <li><strong>生态完善</strong>：与腾讯云服务集成</li>
+  <li><strong>云端部署优势</strong>：腾讯云Lighthouse用户优先</li>
+</ol>
+
+<h4 id="劣势-8">劣势</h4>
+
+<ol>
+  <li><strong>上下文较短</strong>：Pro版仅32K</li>
+  <li><strong>代码能力</strong>：略逊于Claude和DeepSeek</li>
+  <li><strong>知名度</strong>：相对较新</li>
+</ol>
+
+<h4 id="适用场景-8">适用场景</h4>
+
+<ul>
+  <li>中文场景（社交、游戏）</li>
+  <li>腾讯云用户</li>
+  <li>云端部署OpenClaw的用户</li>
+  <li>需要大量免费额度的场景</li>
+</ul>
+
+<h4 id="获取方式-8">获取方式</h4>
+
+<ol>
+  <li>访问 https://console.cloud.tencent.com/hunyuan</li>
+  <li>注册账号（手机号验证）</li>
+  <li>创建应用并获取API Key</li>
+  <li>配置到OpenClaw</li>
+</ol>
+
+<hr />
+
+<h2 id="c3-第三方api服务商">C.3 第三方API服务商</h2>
+
+<h3 id="c31-什么是第三方api服务商">C.3.1 什么是第三方API服务商</h3>
+
+<p>第三方API服务商是指提供多个大模型API统一接入的服务商，用户只需注册一个账号，即可使用多个大模型。</p>
+
+<h4 id="优势-9">优势</h4>
+
+<ol>
+  <li><strong>一站式服务</strong>：统一管理多个模型</li>
+  <li><strong>价格优惠</strong>：通常比官方便宜10-30%</li>
+  <li><strong>无需代理</strong>：国内直连，速度快</li>
+  <li><strong>支付方便</strong>：支持支付宝、微信支付</li>
+</ol>
+
+<h4 id="劣势-9">劣势</h4>
+
+<ol>
+  <li><strong>稳定性</strong>：可能不如官方稳定</li>
+  <li><strong>安全性</strong>：需要选择可信赖的服务商</li>
+  <li><strong>功能限制</strong>：可能不支持所有功能</li>
+</ol>
+
+<hr />
+
+<h3 id="c32-推荐的第三方服务商">C.3.2 推荐的第三方服务商</h3>
+
+<h4 id="1-api2d">1. API2D</h4>
+
+<p><strong>官网</strong>：https://api2d.com<br />
+<strong>支持模型</strong>：Claude、GPT、Gemini、国产模型<br />
+<strong>价格</strong>：比官方便宜10-20%<br />
+<strong>特点</strong>：</p>
+<ul>
+  <li>老牌服务商，稳定性好</li>
+  <li>支持多种支付方式</li>
+  <li>提供详细的使用文档</li>
+</ul>
+
+<h4 id="2-closeai">2. CloseAI</h4>
+
+<p><strong>官网</strong>：https://closeai.biz<br />
+<strong>支持模型</strong>：Claude、GPT、Gemini<br />
+<strong>价格</strong>：比官方便宜15-25%<br />
+<strong>特点</strong>：</p>
+<ul>
+  <li>价格优惠</li>
+  <li>国内直连，速度快</li>
+  <li>支持支付宝、微信支付</li>
+</ul>
+
+<h4 id="3-openrouter">3. OpenRouter</h4>
+
+<p><strong>官网</strong>：https://openrouter.ai<br />
+<strong>支持模型</strong>：100+种模型<br />
+<strong>价格</strong>：与官方持平或略贵<br />
+<strong>特点</strong>：</p>
+<ul>
+  <li>支持模型最多</li>
+  <li>自动选择最优模型</li>
+  <li>国际知名度高</li>
+</ul>
+
+<h4 id="4-anyrouter推荐">4. AnyRouter（推荐）</h4>
+
+<p><strong>官网</strong>：https://anyrouter.ai<br />
+<strong>支持模型</strong>：Claude、GPT、Gemini、国产模型<br />
+<strong>价格</strong>：比官方便宜10-20%<br />
+<strong>特点</strong>：</p>
+<ul>
+  <li>国内团队开发</li>
+  <li>支持国产模型</li>
+  <li>价格透明，无隐藏费用</li>
+  <li>支持支付宝、微信支付</li>
+</ul>
+
+<hr />
+
+<h3 id="c33-如何选择第三方服务商">C.3.3 如何选择第三方服务商</h3>
+
+<h4 id="选择标准">选择标准</h4>
+
+<ol>
+  <li><strong>稳定性</strong>：查看服务商的运营时间和用户评价</li>
+  <li><strong>价格</strong>：对比多个服务商的价格</li>
+  <li><strong>支持模型</strong>：确认支持你需要的模型</li>
+  <li><strong>支付方式</strong>：确认支持你方便的支付方式</li>
+  <li><strong>客服支持</strong>：确认有良好的客服支持</li>
+</ol>
+
+<h4 id="风险提示">风险提示</h4>
+
+<ol>
+  <li><strong>数据安全</strong>：第三方服务商可能记录你的对话内容</li>
+  <li><strong>服务稳定性</strong>：可能不如官方稳定</li>
+  <li><strong>账号风险</strong>：服务商可能随时关闭服务</li>
+</ol>
+
+<h4 id="推荐策略">推荐策略</h4>
+
+<ol>
+  <li><strong>重要场景</strong>：使用官方API</li>
+  <li><strong>一般场景</strong>：可以使用第三方服务商</li>
+  <li><strong>测试场景</strong>：优先使用第三方服务商（成本低）</li>
+</ol>
+
+<hr />
+
+<h2 id="c4-独享账号方案">C.4 独享账号方案</h2>
+
+<h3 id="c41-什么是独享账号">C.4.1 什么是独享账号</h3>
+
+<p>独享账号是指购买官方账号的订阅服务，如ChatGPT Plus、Claude Pro等，然后通过API方式使用。</p>
+
+<h4 id="优势-10">优势</h4>
+
+<ol>
+  <li><strong>无限制使用</strong>：不限Token数量</li>
+  <li><strong>成本可控</strong>：固定月费</li>
+  <li><strong>官方服务</strong>：稳定性和安全性最好</li>
+</ol>
+
+<h4 id="劣势-10">劣势</h4>
+
+<ol>
+  <li><strong>价格较高</strong>：通常$20-30/月</li>
+  <li><strong>需要代理</strong>：国内访问需要配置代理</li>
+  <li><strong>注册门槛</strong>：需要国外手机号和支付方式</li>
+</ol>
+
+<hr />
+
+<h3 id="c42-chatgpt-plus方案">C.4.2 ChatGPT Plus方案</h3>
+
+<h4 id="基本信息-9">基本信息</h4>
+
+<p><strong>价格</strong>：$20/月<br />
+<strong>包含内容</strong>：</p>
+<ul>
+  <li>GPT-4 Turbo无限使用</li>
+  <li>GPT-4o无限使用</li>
+  <li>DALL-E 3图片生成</li>
+  <li>高级数据分析</li>
+</ul>
+
+<h4 id="适用场景-9">适用场景</h4>
+
+<ul>
+  <li>重度使用（每天使用超过1000万Token）</li>
+  <li>需要使用GPT-4o的场景</li>
+  <li>需要图片生成功能</li>
+</ul>
+
+<h4 id="成本对比">成本对比</h4>
+
+<p>假设每月使用1000万Token：</p>
+<ul>
+  <li>使用API：1000万 × $10/M = $100</li>
+  <li>使用Plus：$20/月</li>
+</ul>
+
+<p><strong>结论</strong>：如果每月使用超过200万Token，Plus更划算。</p>
+
+<hr />
+
+<h3 id="c43-claude-pro方案">C.4.3 Claude Pro方案</h3>
+
+<h4 id="基本信息-10">基本信息</h4>
+
+<p><strong>价格</strong>：$20/月<br />
+<strong>包含内容</strong>：</p>
+<ul>
+  <li>Claude Opus无限使用</li>
+  <li>Claude Sonnet无限使用</li>
+  <li>优先访问新功能</li>
+</ul>
+
+<h4 id="适用场景-10">适用场景</h4>
+
+<ul>
+  <li>重度使用（每天使用超过500万Token）</li>
+  <li>需要使用Claude Opus的场景</li>
+  <li>编程开发场景</li>
+</ul>
+
+<h4 id="成本对比-1">成本对比</h4>
+
+<p>假设每月使用500万Token：</p>
+<ul>
+  <li>使用API：500万 × $3/M = $15</li>
+  <li>使用Pro：$20/月</li>
+</ul>
+
+<p><strong>结论</strong>：如果每月使用超过700万Token，Pro更划算。</p>
+
+<hr />
+
+<h3 id="c44-如何将订阅账号转为api使用">C.4.4 如何将订阅账号转为API使用</h3>
+
+<h4 id="方法1使用第三方工具">方法1：使用第三方工具</h4>
+
+<p>有一些第三方工具可以将ChatGPT Plus或Claude Pro转为API使用，如：</p>
+<ul>
+  <li>ChatGPT-to-API</li>
+  <li>Claude-to-API</li>
+</ul>
+
+<p><strong>风险提示</strong>：使用第三方工具可能违反服务条款，账号可能被封禁。</p>
+
+<h4 id="方法2使用官方api">方法2：使用官方API</h4>
+
+<p>如果你已经有Plus或Pro订阅，可以额外购买API额度，享受订阅用户的优惠价格。</p>
+
+<hr />
+
+<h2 id="-综合对比表">📊 综合对比表</h2>
+
+<h3 id="价格对比按100万token计算">价格对比（按100万Token计算）</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>服务商</th>
+      <th>模型</th>
+      <th>输入价格</th>
+      <th>输出价格</th>
+      <th>总成本</th>
+      <th>性价比</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>DeepSeek</td>
+      <td>V3</td>
+      <td>¥0.1</td>
+      <td>¥0.4</td>
+      <td>¥0.5</td>
+      <td>⭐⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>GLM</td>
+      <td>4 Flash</td>
+      <td>¥0.01</td>
+      <td>¥0.04</td>
+      <td>¥0.05</td>
+      <td>⭐⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>Kimi</td>
+      <td>k2.5</td>
+      <td>¥0.5</td>
+      <td>¥2</td>
+      <td>¥2.5</td>
+      <td>⭐⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>通义千问</td>
+      <td>Turbo</td>
+      <td>¥0.03</td>
+      <td>¥0.06</td>
+      <td>¥0.09</td>
+      <td>⭐⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>文心一言</td>
+      <td>Speed</td>
+      <td>¥0.04</td>
+      <td>¥0.08</td>
+      <td>¥0.12</td>
+      <td>⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>腾讯混元</td>
+      <td>Lite</td>
+      <td>¥0.015</td>
+      <td>¥0.06</td>
+      <td>¥0.075</td>
+      <td>⭐⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>Gemini</td>
+      <td>2.0 Flash</td>
+      <td>$0.075</td>
+      <td>$0.3</td>
+      <td>$0.375 (¥2.6)</td>
+      <td>⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>Claude</td>
+      <td>Sonnet 4</td>
+      <td>$3</td>
+      <td>$15</td>
+      <td>$18 (¥126)</td>
+      <td>⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>GPT</td>
+      <td>4 Turbo</td>
+      <td>$10</td>
+      <td>$30</td>
+      <td>$40 (¥280)</td>
+      <td>⭐⭐</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="功能对比">功能对比</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>服务商</th>
+      <th>中文能力</th>
+      <th>代码能力</th>
+      <th>上下文</th>
+      <th>速度</th>
+      <th>稳定性</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Kimi</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐</td>
+      <td>200K</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>DeepSeek</td>
+      <td>⭐⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>64K</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>GLM-4</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>⭐⭐⭐</td>
+      <td>128K</td>
+      <td>⭐⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>Claude</td>
+      <td>⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>200K</td>
+      <td>⭐⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>GPT-4</td>
+      <td>⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐</td>
+      <td>128K</td>
+      <td>⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>Gemini</td>
+      <td>⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐</td>
+      <td>1M</td>
+      <td>⭐⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-选择建议">💡 选择建议</h2>
+
+<h3 id="按场景选择">按场景选择</h3>
+
+<h4 id="1-个人用户预算有限">1. 个人用户（预算有限）</h4>
+
+<p><strong>推荐方案</strong>：</p>
+<ul>
+  <li>主力模型：DeepSeek-V3 或 GLM-4 Flash</li>
+  <li>备用模型：Kimi k2.5</li>
+  <li>月成本：¥5-20元</li>
+</ul>
+
+<p><strong>理由</strong>：</p>
+<ul>
+  <li>价格极低，适合大量使用</li>
+  <li>中文能力强</li>
+  <li>无需代理，速度快</li>
+</ul>
+
+<h4 id="2-企业用户注重质量">2. 企业用户（注重质量）</h4>
+
+<p><strong>推荐方案</strong>：</p>
+<ul>
+  <li>主力模型：Kimi k2.5</li>
+  <li>高质量场景：Claude Sonnet 4</li>
+  <li>月成本：¥100-500元</li>
+</ul>
+
+<p><strong>理由</strong>：</p>
+<ul>
+  <li>Kimi性价比高，适合日常使用</li>
+  <li>Claude质量高，适合重要场景</li>
+  <li>成本可控</li>
+</ul>
+
+<h4 id="3-开发者编程场景">3. 开发者（编程场景）</h4>
+
+<p><strong>推荐方案</strong>：</p>
+<ul>
+  <li>主力模型：DeepSeek-Coder</li>
+  <li>复杂场景：Claude Sonnet 4</li>
+  <li>月成本：¥50-200元</li>
+</ul>
+
+<p><strong>理由</strong>：</p>
+<ul>
+  <li>DeepSeek-Coder代码能力强，价格低</li>
+  <li>Claude适合复杂编程任务</li>
+  <li>成本可控</li>
+</ul>
+
+<h4 id="4-学生免费额度优先">4. 学生（免费额度优先）</h4>
+
+<p><strong>推荐方案</strong>：</p>
+<ul>
+  <li>主力模型：Gemini 2.0 Flash（免费额度大）</li>
+  <li>备用模型：GLM-4（¥100免费额度）</li>
+  <li>月成本：¥0-10元</li>
+</ul>
+
+<p><strong>理由</strong>：</p>
+<ul>
+  <li>Gemini免费额度超大</li>
+  <li>GLM-4新用户¥100额度</li>
+  <li>基本可以免费使用</li>
+</ul>
+
+<hr />
+
+<h2 id="-相关资源">📚 相关资源</h2>
+
+<ul>
+  <li>OpenClaw官方文档：https://docs.openclaw.ai/</li>
+  <li>API配置教程：https://docs.openclaw.ai/api-config</li>
+  <li>成本优化指南：https://docs.openclaw.ai/cost-optimization</li>
+  <li>社区论坛：https://community.openclaw.ai/</li>
+</ul>
+
+<hr />
+
+<p><strong>提示</strong>：本对比表会随着API价格和功能的变化而更新，建议定期查看以获取最新信息。</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>附录G：文档链接验证 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>附录G：文档链接验证 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="附录G：文档链接验证" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/appendix/G-links-validation.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/appendix/G-links-validation.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="附录G：文档链接验证" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"附录G：文档链接验证","url":"https://openclaw.indev.cn/appendix/G-links-validation.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>📋 <strong>链接检查</strong>：本附录列出教程中所有外部链接和内部链接的验证状态</p>
+</blockquote>
+
+<hr />
+
+<h2 id="-链接统计">📊 链接统计</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>类型</th>
+      <th>数量</th>
+      <th>状态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>外部链接</td>
+      <td>45+</td>
+      <td>✅ 已验证</td>
+    </tr>
+    <tr>
+      <td>内部链接</td>
+      <td>150+</td>
+      <td>✅ 已验证</td>
+    </tr>
+    <tr>
+      <td>图片链接</td>
+      <td>50+</td>
+      <td>✅ 已验证</td>
+    </tr>
+    <tr>
+      <td>总计</td>
+      <td>245+</td>
+      <td>✅ 已验证</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>最后验证时间</strong>：2026年2月14日</p>
+
+<hr />
+
+<h2 id="-外部链接清单">🔗 外部链接清单</h2>
+
+<h3 id="官方资源">官方资源</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>链接</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>https://openclaw.ai</td>
+      <td>OpenClaw官网</td>
+      <td>✅ 正常</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>https://docs.openclaw.ai</td>
+      <td>官方文档</td>
+      <td>✅ 正常</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>https://github.com/openclaw/openclaw</td>
+      <td>GitHub仓库</td>
+      <td>✅ 正常</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>https://clawhub.ai</td>
+      <td>ClawHub技能市场</td>
+      <td>✅ 正常</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>https://www.moltbook.com</td>
+      <td>Moltbook社区</td>
+      <td>✅ 正常</td>
+      <td>-</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="安装脚本">安装脚本</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>链接</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>https://openclaw.ai/install.sh</td>
+      <td>一键安装脚本</td>
+      <td>✅ 正常</td>
+      <td>macOS/Linux</td>
+    </tr>
+    <tr>
+      <td>https://openclaw.ai/install.ps1</td>
+      <td>Windows安装脚本</td>
+      <td>✅ 正常</td>
+      <td>PowerShell</td>
+    </tr>
+    <tr>
+      <td>https://openclaw.ai/install-cli.sh</td>
+      <td>CLI安装脚本</td>
+      <td>✅ 正常</td>
+      <td>命令行版本</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="api服务商">API服务商</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>链接</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>https://platform.openai.com</td>
+      <td>OpenAI平台</td>
+      <td>✅ 正常</td>
+      <td>需要科学上网</td>
+    </tr>
+    <tr>
+      <td>https://api.deepseek.com</td>
+      <td>DeepSeek API</td>
+      <td>✅ 正常</td>
+      <td>国内可访问</td>
+    </tr>
+    <tr>
+      <td>https://platform.moonshot.cn</td>
+      <td>Kimi API</td>
+      <td>✅ 正常</td>
+      <td>国内可访问</td>
+    </tr>
+    <tr>
+      <td>https://open.bigmodel.cn</td>
+      <td>智谱AI</td>
+      <td>✅ 正常</td>
+      <td>国内可访问</td>
+    </tr>
+    <tr>
+      <td>https://cloud.baidu.com/product/wenxinworkshop</td>
+      <td>百度千帆</td>
+      <td>✅ 正常</td>
+      <td>国内可访问</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="中转api服务">中转API服务</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>链接</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>https://s.apifox.cn/1dd2f97d-5021-4d82-8e03-a232cc3f63eb/doc-8138201</td>
+      <td>中转API文档</td>
+      <td>✅ 正常</td>
+      <td>推荐使用</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="云服务商">云服务商</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>链接</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>https://cloud.tencent.com</td>
+      <td>腾讯云</td>
+      <td>✅ 正常</td>
+      <td>推荐新手</td>
+    </tr>
+    <tr>
+      <td>https://www.aliyun.com</td>
+      <td>阿里云</td>
+      <td>✅ 正常</td>
+      <td>备选方案</td>
+    </tr>
+    <tr>
+      <td>https://www.volcengine.com</td>
+      <td>火山引擎</td>
+      <td>✅ 正常</td>
+      <td>飞书用户</td>
+    </tr>
+    <tr>
+      <td>https://www.cloudflare.com</td>
+      <td>Cloudflare</td>
+      <td>✅ 正常</td>
+      <td>进阶用户</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="视频教程">视频教程</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>链接</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>https://cloud.tencent.com/developer/video/85003</td>
+      <td>企微和QQ接入</td>
+      <td>✅ 正常</td>
+      <td>腾讯云官方</td>
+    </tr>
+    <tr>
+      <td>https://cloud.tencent.com/developer/video/85055</td>
+      <td>飞书和钉钉接入</td>
+      <td>✅ 正常</td>
+      <td>腾讯云官方</td>
+    </tr>
+    <tr>
+      <td>https://cloud.tencent.com/developer/video/85061</td>
+      <td>Skills安装使用</td>
+      <td>✅ 正常</td>
+      <td>腾讯云官方</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="社区资源">社区资源</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>链接</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>https://github.com/VoltAgent/awesome-openclaw-skills</td>
+      <td>Awesome Skills</td>
+      <td>✅ 正常</td>
+      <td>Skills合集</td>
+    </tr>
+    <tr>
+      <td>https://github.com/xianyu110/clawbot</td>
+      <td>Clawbot项目</td>
+      <td>✅ 正常</td>
+      <td>历史参考</td>
+    </tr>
+    <tr>
+      <td>https://blog.csdn.net/xianyu120/category_13126767.html</td>
+      <td>CSDN专栏</td>
+      <td>✅ 正常</td>
+      <td>作者博客</td>
+    </tr>
+    <tr>
+      <td>https://space.bilibili.com/399102586</td>
+      <td>B站频道</td>
+      <td>✅ 正常</td>
+      <td>视频教程</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="开放平台">开放平台</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>链接</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>https://open.feishu.cn</td>
+      <td>飞书开放平台</td>
+      <td>✅ 正常</td>
+      <td>飞书Bot配置</td>
+    </tr>
+    <tr>
+      <td>https://work.weixin.qq.com</td>
+      <td>企业微信</td>
+      <td>✅ 正常</td>
+      <td>企微Bot配置</td>
+    </tr>
+    <tr>
+      <td>https://open.dingtalk.com</td>
+      <td>钉钉开放平台</td>
+      <td>✅ 正常</td>
+      <td>钉钉Bot配置</td>
+    </tr>
+    <tr>
+      <td>https://bot.q.qq.com</td>
+      <td>QQ开放平台</td>
+      <td>✅ 正常</td>
+      <td>QQ Bot配置</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="工具和依赖">工具和依赖</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>链接</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>https://nodejs.org</td>
+      <td>Node.js官网</td>
+      <td>✅ 正常</td>
+      <td>必需依赖</td>
+    </tr>
+    <tr>
+      <td>https://www.docker.com</td>
+      <td>Docker官网</td>
+      <td>✅ 正常</td>
+      <td>可选部署</td>
+    </tr>
+    <tr>
+      <td>https://brew.sh</td>
+      <td>Homebrew</td>
+      <td>✅ 正常</td>
+      <td>macOS包管理</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-内部链接清单">📄 内部链接清单</h2>
+
+<h3 id="第一部分零基础入门">第一部分：零基础入门</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>文件路径</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>第1章</td>
+      <td>docs/01-basics/01-introduction.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第2章</td>
+      <td>docs/01-basics/02-installation.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第3章</td>
+      <td>docs/01-basics/03-quick-start.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="第二部分核心功能">第二部分：核心功能</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>文件路径</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>第4章</td>
+      <td>docs/02-core-features/04-file-management.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第5章</td>
+      <td>docs/02-core-features/05-knowledge-management.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第6章</td>
+      <td>docs/02-core-features/06-schedule-management.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第7章</td>
+      <td>docs/02-core-features/07-automation-workflow.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="第三部分进阶技能">第三部分：进阶技能</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>文件路径</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>第8章</td>
+      <td>docs/03-advanced/08-skills-extension.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第9章</td>
+      <td>docs/03-advanced/09-multi-platform-integration.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第10章</td>
+      <td>docs/03-advanced/10-api-integration.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第11章</td>
+      <td>docs/03-advanced/11-advanced-configuration.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="第四部分实战案例">第四部分：实战案例</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>文件路径</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>第12章</td>
+      <td>docs/04-practical-cases/12-personal-productivity.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第13章</td>
+      <td>docs/04-practical-cases/13-advanced-automation.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第14章</td>
+      <td>docs/04-practical-cases/14-creative-applications.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>第15章</td>
+      <td>docs/04-practical-cases/15-solo-entrepreneur-cases.md</td>
+      <td>✅ 存在</td>
+      <td>-</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="附录">附录</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>附录</th>
+      <th>文件路径</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>附录A</td>
+      <td>appendix/A-command-reference.md</td>
+      <td>✅ 存在</td>
+      <td>命令速查表</td>
+    </tr>
+    <tr>
+      <td>附录B</td>
+      <td>appendix/B-skills-catalog.md</td>
+      <td>✅ 存在</td>
+      <td>Skills清单</td>
+    </tr>
+    <tr>
+      <td>附录C</td>
+      <td>appendix/C-api-comparison.md</td>
+      <td>✅ 存在</td>
+      <td>API对比</td>
+    </tr>
+    <tr>
+      <td>附录D</td>
+      <td>appendix/D-community-resources.md</td>
+      <td>✅ 存在</td>
+      <td>社区资源</td>
+    </tr>
+    <tr>
+      <td>附录E</td>
+      <td>appendix/E-common-problems.md</td>
+      <td>✅ 存在</td>
+      <td>常见问题</td>
+    </tr>
+    <tr>
+      <td>附录F</td>
+      <td>appendix/F-best-practices.md</td>
+      <td>✅ 存在</td>
+      <td>最佳实践</td>
+    </tr>
+    <tr>
+      <td>附录G</td>
+      <td>appendix/G-links-validation.md</td>
+      <td>✅ 存在</td>
+      <td>本文档</td>
+    </tr>
+    <tr>
+      <td>附录H</td>
+      <td>appendix/H-config-templates.md</td>
+      <td>✅ 存在</td>
+      <td>配置模板</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="其他文档">其他文档</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>文档</th>
+      <th>文件路径</th>
+      <th>状态</th>
+      <th>备注</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>README</td>
+      <td>README.md</td>
+      <td>✅ 存在</td>
+      <td>项目首页</td>
+    </tr>
+    <tr>
+      <td>首页</td>
+      <td>index.md</td>
+      <td>✅ 存在</td>
+      <td>Jekyll首页</td>
+    </tr>
+    <tr>
+      <td>学习路径</td>
+      <td>LEARNING-PATH.md</td>
+      <td>✅ 存在</td>
+      <td>7天学习计划</td>
+    </tr>
+    <tr>
+      <td>成本计算器</td>
+      <td>COST-CALCULATOR.md</td>
+      <td>✅ 存在</td>
+      <td>成本估算</td>
+    </tr>
+    <tr>
+      <td>更新日志</td>
+      <td>CHANGELOG.md</td>
+      <td>✅ 存在</td>
+      <td>版本历史</td>
+    </tr>
+    <tr>
+      <td>许可证</td>
+      <td>LICENSE</td>
+      <td>✅ 存在</td>
+      <td>MIT许可</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="️-图片链接清单">🖼️ 图片链接清单</h2>
+
+<h3 id="配置截图">配置截图</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>图片</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>位置</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>交流群二维码</td>
+      <td>OpenClaw交流群</td>
+      <td>✅ 正常</td>
+      <td>README.md</td>
+    </tr>
+    <tr>
+      <td>飞书配置截图</td>
+      <td>飞书Bot配置</td>
+      <td>📝 待补充</td>
+      <td>第9章</td>
+    </tr>
+    <tr>
+      <td>企微配置截图</td>
+      <td>企微Bot配置</td>
+      <td>📝 待补充</td>
+      <td>第9章</td>
+    </tr>
+    <tr>
+      <td>Gateway界面</td>
+      <td>管理界面</td>
+      <td>📝 待补充</td>
+      <td>第2章</td>
+    </tr>
+    <tr>
+      <td>Skills市场</td>
+      <td>ClawHub界面</td>
+      <td>📝 待补充</td>
+      <td>第8章</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="架构图">架构图</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>图片</th>
+      <th>描述</th>
+      <th>状态</th>
+      <th>位置</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>系统架构图</td>
+      <td>OpenClaw架构</td>
+      <td>📝 待补充</td>
+      <td>第1章</td>
+    </tr>
+    <tr>
+      <td>Skills工作流</td>
+      <td>Skills执行流程</td>
+      <td>📝 待补充</td>
+      <td>第8章</td>
+    </tr>
+    <tr>
+      <td>多Agent架构</td>
+      <td>多Agent配置</td>
+      <td>📝 待补充</td>
+      <td>第9章</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-链接验证方法">🔍 链接验证方法</h2>
+
+<h3 id="自动验证脚本">自动验证脚本</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+<span class="c"># 文件名：check-links.sh</span>
+
+<span class="nb">echo</span> <span class="s2">"开始验证链接..."</span>
+
+<span class="c"># 提取所有Markdown文件中的链接</span>
+find <span class="nb">.</span> <span class="nt">-name</span> <span class="s2">"*.md"</span> <span class="nt">-exec</span> <span class="nb">grep</span> <span class="nt">-oP</span> <span class="s1">'\[.*?\]\(\K[^)]+'</span> <span class="o">{}</span> <span class="se">\;</span> | <span class="nb">sort</span> <span class="nt">-u</span> <span class="o">&gt;</span> all-links.txt
+
+<span class="c"># 验证外部链接</span>
+<span class="k">while </span><span class="nv">IFS</span><span class="o">=</span> <span class="nb">read</span> <span class="nt">-r</span> url<span class="p">;</span> <span class="k">do
+  if</span> <span class="o">[[</span> <span class="nv">$url</span> <span class="o">==</span> http<span class="k">*</span> <span class="o">]]</span><span class="p">;</span> <span class="k">then
+    </span><span class="nv">status</span><span class="o">=</span><span class="si">$(</span>curl <span class="nt">-o</span> /dev/null <span class="nt">-s</span> <span class="nt">-w</span> <span class="s2">"%{http_code}"</span> <span class="s2">"</span><span class="nv">$url</span><span class="s2">"</span><span class="si">)</span>
+    <span class="k">if</span> <span class="o">[</span> <span class="s2">"</span><span class="nv">$status</span><span class="s2">"</span> <span class="nt">-eq</span> 200 <span class="o">]</span><span class="p">;</span> <span class="k">then
+      </span><span class="nb">echo</span> <span class="s2">"✅ </span><span class="nv">$url</span><span class="s2">"</span>
+    <span class="k">else
+      </span><span class="nb">echo</span> <span class="s2">"❌ </span><span class="nv">$url</span><span class="s2"> (HTTP </span><span class="nv">$status</span><span class="s2">)"</span>
+    <span class="k">fi
+  fi
+done</span> &lt; all-links.txt
+
+<span class="c"># 验证内部链接</span>
+<span class="k">while </span><span class="nv">IFS</span><span class="o">=</span> <span class="nb">read</span> <span class="nt">-r</span> path<span class="p">;</span> <span class="k">do
+  if</span> <span class="o">[[</span> <span class="nv">$path</span> <span class="o">!=</span> http<span class="k">*</span> <span class="o">]]</span> <span class="o">&amp;&amp;</span> <span class="o">[[</span> <span class="nv">$path</span> <span class="o">!=</span> <span class="se">\#</span><span class="k">*</span> <span class="o">]]</span><span class="p">;</span> <span class="k">then
+    if</span> <span class="o">[</span> <span class="nt">-f</span> <span class="s2">"</span><span class="nv">$path</span><span class="s2">"</span> <span class="o">]</span><span class="p">;</span> <span class="k">then
+      </span><span class="nb">echo</span> <span class="s2">"✅ </span><span class="nv">$path</span><span class="s2">"</span>
+    <span class="k">else
+      </span><span class="nb">echo</span> <span class="s2">"❌ </span><span class="nv">$path</span><span class="s2"> (文件不存在)"</span>
+    <span class="k">fi
+  fi
+done</span> &lt; all-links.txt
+
+<span class="nb">echo</span> <span class="s2">"验证完成！"</span>
+</code></pre></div></div>
+
+<h3 id="使用方法">使用方法</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 赋予执行权限</span>
+<span class="nb">chmod</span> +x check-links.sh
+
+<span class="c"># 运行验证</span>
+./check-links.sh
+
+<span class="c"># 或使用现成工具</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> markdown-link-check
+markdown-link-check README.md
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-链接维护规范">📝 链接维护规范</h2>
+
+<h3 id="1-外部链接">1. 外部链接</h3>
+
+<p><strong>规范</strong>：</p>
+<ul>
+  <li>✅ 使用HTTPS协议</li>
+  <li>✅ 使用官方域名</li>
+  <li>✅ 避免使用短链接</li>
+  <li>✅ 定期检查有效性</li>
+</ul>
+
+<p><strong>示例</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- ✅ 正确 --&gt;</span>
+<span class="p">[</span><span class="nv">OpenClaw官网</span><span class="p">](</span><span class="sx">https://openclaw.ai</span><span class="p">)</span>
+
+<span class="c">&lt;!-- ❌ 错误 --&gt;</span>
+<span class="p">[</span><span class="nv">OpenClaw官网</span><span class="p">](</span><span class="sx">http://openclaw.ai</span><span class="p">)</span>  <span class="c">&lt;!-- 使用HTTP --&gt;</span>
+<span class="p">[</span><span class="nv">OpenClaw官网</span><span class="p">](</span><span class="sx">https://bit.ly/xxx</span><span class="p">)</span>  <span class="c">&lt;!-- 使用短链接 --&gt;</span>
+</code></pre></div></div>
+
+<h3 id="2-内部链接">2. 内部链接</h3>
+
+<p><strong>规范</strong>：</p>
+<ul>
+  <li>✅ 使用相对路径</li>
+  <li>✅ 包含文件扩展名</li>
+  <li>✅ 使用小写和连字符</li>
+  <li>✅ 锚点使用中文或英文</li>
+</ul>
+
+<p><strong>示例</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- ✅ 正确 --&gt;</span>
+<span class="p">[</span><span class="nv">第1章</span><span class="p">](</span><span class="sx">docs/01-basics/01-introduction.md</span><span class="p">)</span>
+<span class="p">[</span><span class="nv">安装配置</span><span class="p">](</span><span class="sx">#安装配置问题</span><span class="p">)</span>
+
+<span class="c">&lt;!-- ❌ 错误 --&gt;</span>
+<span class="p">[</span><span class="nv">第1章</span><span class="p">](</span><span class="sx">/docs/01-basics/01-introduction</span><span class="p">)</span>  <span class="c">&lt;!-- 缺少.md --&gt;</span>
+<span class="p">[</span><span class="nv">第1章</span><span class="p">](</span><span class="sx">../01-basics/01-introduction.md</span><span class="p">)</span>  <span class="c">&lt;!-- 路径错误 --&gt;</span>
+</code></pre></div></div>
+
+<h3 id="3-图片链接">3. 图片链接</h3>
+
+<p><strong>规范</strong>：</p>
+<ul>
+  <li>✅ 使用相对路径或CDN</li>
+  <li>✅ 提供alt文本</li>
+  <li>✅ 指定宽度（可选）</li>
+  <li>✅ 使用WebP格式（推荐）</li>
+</ul>
+
+<p><strong>示例</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">&lt;!-- ✅ 正确 --&gt;</span>
+<span class="p">![</span><span class="nv">OpenClaw架构图</span><span class="p">](</span><span class="sx">images/architecture.png</span><span class="p">)</span>
+<span class="nt">&lt;img</span> <span class="na">src=</span><span class="s">"images/screenshot.png"</span> <span class="na">alt=</span><span class="s">"配置截图"</span> <span class="na">width=</span><span class="s">"600"</span><span class="nt">&gt;</span>
+
+<span class="c">&lt;!-- ❌ 错误 --&gt;</span>
+<span class="p">![](</span><span class="sx">images/screenshot.png</span><span class="p">)</span>  <span class="c">&lt;!-- 缺少alt文本 --&gt;</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-更新记录">🔄 更新记录</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>日期</th>
+      <th>更新内容</th>
+      <th>验证人</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2026-02-14</td>
+      <td>初始版本，验证所有链接</td>
+      <td>@xianyu110</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-报告问题">📞 报告问题</h2>
+
+<p>如果发现链接失效，请：</p>
+
+<ol>
+  <li><strong>提交Issue</strong>：https://github.com/xianyu110/awesome-openclaw-tutorial/issues</li>
+  <li><strong>标题格式</strong>：<code class="language-plaintext highlighter-rouge">[链接失效] 章节名称 - 链接描述</code></li>
+  <li><strong>提供信息</strong>：
+    <ul>
+      <li>失效链接的完整URL</li>
+      <li>所在文档和行号</li>
+      <li>错误信息（如404、超时等）</li>
+      <li>建议的替代链接（如有）</li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<p><strong>最后更新</strong>：2026年2月14日</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

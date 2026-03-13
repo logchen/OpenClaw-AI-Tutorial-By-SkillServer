@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>📝 更新日志 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>📝 更新日志 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="📝 更新日志" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/CHANGELOG.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/CHANGELOG.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="📝 更新日志" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"📝 更新日志","url":"https://openclaw.indev.cn/CHANGELOG.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>记录教程的所有重要更新和改进</p>
+</blockquote>
+
+<hr />
+
+<h2 id="120---2026-02-13">[1.2.0] - 2026-02-13</h2>
+
+<h3 id="-新增功能">✨ 新增功能</h3>
+
+<ul>
+  <li><strong>OpenClaw Manager可视化管理工具</strong>
+    <ul>
+      <li>添加第9.12节：完整的可视化管理界面教程</li>
+      <li>支持创建、编辑、删除Gateway</li>
+      <li>实时状态监控和服务控制</li>
+      <li>在线人格编辑器</li>
+      <li>项目地址：https://github.com/xianyu110/openclaw-manager</li>
+    </ul>
+  </li>
+  <li><strong>工具安装案例</strong>
+    <ul>
+      <li>第8.10节：1Password CLI安装教程</li>
+      <li>第8.10节：camsnap摄像头捕获工具安装</li>
+      <li>ARM64 Homebrew配置指南</li>
+      <li>完整的故障排查流程</li>
+    </ul>
+  </li>
+  <li><strong>内置技能前提说明</strong>
+    <ul>
+      <li>在第1章、README、index.md添加49个内置技能说明</li>
+      <li>明确教程功能演示基于内置技能</li>
+      <li>引导用户查看第8章了解Skills</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-bug修复">🐛 Bug修复</h3>
+
+<ul>
+  <li><strong>搜索功能优化</strong>
+    <ul>
+      <li>修改为只搜索标题，提升搜索精准度</li>
+      <li>优化搜索结果显示</li>
+      <li>标题高亮显示</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-文档更新">📝 文档更新</h3>
+
+<ul>
+  <li>优化Windows安装教程，新增WSL2详细步骤</li>
+  <li>补充Mac本地部署前提条件说明</li>
+  <li>更新教程目录结构</li>
+</ul>
+
+<hr />
+
+<h2 id="110---2026-02-12">[1.1.0] - 2026-02-12</h2>
+
+<h3 id="-新增功能-1">✨ 新增功能</h3>
+
+<ul>
+  <li><strong>多Agent配置</strong>
+    <ul>
+      <li>第9.1.16节：完整的多Agent配置教程</li>
+      <li>4个专业助手实战配置案例</li>
+      <li>配置错误修复指南</li>
+    </ul>
+  </li>
+  <li><strong>Windows详细安装教程</strong>
+    <ul>
+      <li>WSL2 + Ubuntu部署方式</li>
+      <li>PowerShell原生部署方式</li>
+      <li>完整的7步安装流程</li>
+    </ul>
+  </li>
+  <li><strong>Mac本地部署优化</strong>
+    <ul>
+      <li>将Mac本地部署提到最前面</li>
+      <li>添加详细的10步安装流程</li>
+      <li>强调Mac的系统集成优势</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-文档更新-1">📝 文档更新</h3>
+
+<ul>
+  <li>更新README.md和index.md的前提条件说明</li>
+  <li>优化教程目录，调整章节顺序</li>
+  <li>添加推荐配置和部署方式说明</li>
+</ul>
+
+<hr />
+
+<h2 id="100---2026-02-11">[1.0.0] - 2026-02-11</h2>
+
+<h3 id="-教程完成">🎉 教程完成</h3>
+
+<ul>
+  <li><strong>17章正文</strong>：约267,000字</li>
+  <li><strong>4个附录</strong>：约25,000字</li>
+  <li><strong>总字数</strong>：约292,000字</li>
+  <li><strong>70+实战案例</strong>：可直接应用</li>
+  <li><strong>50+配置截图</strong>：手把手图文教学</li>
+</ul>
+
+<h3 id="核心内容">核心内容</h3>
+
+<h4 id="第一部分零基础入门3章">第一部分：零基础入门（3章）</h4>
+<ul>
+  <li>第1章：认识OpenClaw</li>
+  <li>第2章：环境搭建（多种部署方式）</li>
+  <li>第3章：快速上手</li>
+</ul>
+
+<h4 id="第二部分核心功能4章">第二部分：核心功能（4章）</h4>
+<ul>
+  <li>第4章：文件管理</li>
+  <li>第5章：知识管理</li>
+  <li>第6章：日程管理</li>
+  <li>第7章：自动化工作流</li>
+</ul>
+
+<h4 id="第三部分进阶技能4章">第三部分：进阶技能（4章）</h4>
+<ul>
+  <li>第8章：Skills扩展（1715+技能）</li>
+  <li>第9章：多平台集成（飞书/企微/钉钉/QQ）</li>
+  <li>第10章：API集成</li>
+  <li>第11章：高级配置</li>
+</ul>
+
+<h4 id="第四部分实战案例4章">第四部分：实战案例（4章）</h4>
+<ul>
+  <li>第12章：个人效率提升</li>
+  <li>第13章：高级自动化</li>
+  <li>第14章：创意应用（AI绘画/视频/翻译）</li>
+  <li>第15章：超级个体实战</li>
+</ul>
+
+<h4 id="第五部分问题解决2章">第五部分：问题解决（2章）</h4>
+<ul>
+  <li>第16章：常见问题速查</li>
+  <li>第17章：避坑指南</li>
+</ul>
+
+<h4 id="附录">附录</h4>
+<ul>
+  <li>附录A：命令速查表</li>
+  <li>附录B：必装Skills清单</li>
+  <li>附录C：API服务商对比</li>
+  <li>附录D：社区资源导航</li>
+</ul>
+
+<h3 id="特色功能">特色功能</h3>
+
+<ul>
+  <li>✅ 云端部署优先（降低门槛）</li>
+  <li>✅ 国产模型为主（成本优化）</li>
+  <li>✅ 实战案例丰富（70+案例）</li>
+  <li>✅ 中国本土化（飞书/企微/钉钉）</li>
+  <li>✅ 完整资源导航</li>
+</ul>
+
+<hr />
+
+<h2 id="090---2026-02-10">[0.9.0] - 2026-02-10</h2>
+
+<h3 id="-新增内容">✨ 新增内容</h3>
+
+<ul>
+  <li>AI绘图实战案例（第14章）</li>
+  <li>多Agent头脑风暴（第14章）</li>
+  <li>Gemini图像生成配置（第10章）</li>
+  <li>Skills双幻神实战（第12章）</li>
+</ul>
+
+<hr />
+
+<h2 id="080---2026-02-09">[0.8.0] - 2026-02-09</h2>
+
+<h3 id="-新增内容-1">✨ 新增内容</h3>
+
+<ul>
+  <li>Coding Agent工作流（第13章）</li>
+  <li>百度千帆Skills生态（第8章）</li>
+  <li>云上OpenClaw的5种打开方式（第12章）</li>
+</ul>
+
+<hr />
+
+<h2 id="070---2026-02-08">[0.7.0] - 2026-02-08</h2>
+
+<h3 id="-新增内容-2">✨ 新增内容</h3>
+
+<ul>
+  <li>超级个体实战案例（第15章）</li>
+  <li>一人公司运营完整工作流</li>
+  <li>成本控制策略</li>
+</ul>
+
+<hr />
+
+<h2 id="060---2026-02-07">[0.6.0] - 2026-02-07</h2>
+
+<h3 id="-新增内容-3">✨ 新增内容</h3>
+
+<ul>
+  <li>多平台集成教程（第9章）</li>
+  <li>飞书Bot详细配置</li>
+  <li>企业微信、钉钉、QQ Bot配置</li>
+</ul>
+
+<hr />
+
+<h2 id="050---2026-02-06">[0.5.0] - 2026-02-06</h2>
+
+<h3 id="-新增内容-4">✨ 新增内容</h3>
+
+<ul>
+  <li>Skills扩展系统（第8章）</li>
+  <li>ClawHub技能市场介绍</li>
+  <li>必装Skills Top 10</li>
+</ul>
+
+<hr />
+
+<h2 id="版本说明">版本说明</h2>
+
+<ul>
+  <li><strong>主版本号</strong>：重大功能更新或结构调整</li>
+  <li><strong>次版本号</strong>：新增章节或重要功能</li>
+  <li><strong>修订号</strong>：Bug修复、文档优化、小改进</li>
+</ul>
+
+<hr />
+
+<h2 id="贡献指南">贡献指南</h2>
+
+<p>欢迎提交Issue和Pull Request！</p>
+
+<ul>
+  <li>报告问题：<a href="https://github.com/xianyu110/awesome-openclaw-tutorial/issues">GitHub Issues</a></li>
+  <li>提交改进：<a href="https://github.com/xianyu110/awesome-openclaw-tutorial/pulls">Pull Requests</a></li>
+  <li>讨论交流：<a href="https://github.com/xianyu110/awesome-openclaw-tutorial/discussions">GitHub Discussions</a></li>
+</ul>
+
+<hr />
+
+<p><strong>最后更新</strong>：2026-02-13<br />
+<strong>当前版本</strong>：v1.2.0<br />
+<strong>总字数</strong>：292,000字<br />
+<strong>章节数</strong>：17章 + 4个附录</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第3章：进阶部署 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第3章：进阶部署 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第3章：进阶部署" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/backups/add-numbers-ch2-5-20260220-161637/03-advanced-deployment.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/backups/add-numbers-ch2-5-20260220-161637/03-advanced-deployment.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第3章：进阶部署" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第3章：进阶部署","url":"https://openclaw.indev.cn/backups/add-numbers-ch2-5-20260220-161637/03-advanced-deployment.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>本章介绍Windows、Linux、Docker和Cloudflare Workers等进阶部署方式。</p>
+</blockquote>
+
+<p><img src="https://upload.maynor1024.live/file/1770963301031_attachment_531c0e90-e8a2-469c-b6ec-b9811a55edfa_image.png" alt="进阶部署方案" /></p>
+
+<hr />
+
+<h2 id="-本章导航">📋 本章导航</h2>
+
+<ul>
+  <li><a href="#windows本地部署">Windows本地部署</a></li>
+  <li><a href="#linux本地部署">Linux本地部署</a></li>
+  <li><a href="#国内一键安装完整版">国内一键安装（完整版）</a></li>
+  <li><a href="#cloudflare-workers部署">Cloudflare Workers部署</a></li>
+  <li><a href="#docker部署">Docker部署</a></li>
+</ul>
+
+<p><strong>其他章节</strong>：</p>
+<ul>
+  <li>📖 <strong>快速安装</strong> → <a href="/backups/add-numbers-ch2-5-20260220-161637/02-installation.html">第2章：快速安装</a></li>
+  <li>🔧 <strong>维护升级</strong> → <a href="/backups/add-numbers-ch2-5-20260220-161637/04-maintenance-upgrade.html">第4章：维护升级</a></li>
+</ul>
+
+<hr />
+
+<h2 id="windows本地部署">Windows本地部署</h2>
+
+<blockquote>
+  <p>🪟 <strong>Windows用户</strong>：完全可用，但部分系统集成功能受限。</p>
+</blockquote>
+
+<h3 id="系统要求">系统要求</h3>
+
+<p><strong>硬件要求</strong>：</p>
+<ul>
+  <li>CPU：2核以上</li>
+  <li>内存：4GB以上（推荐8GB）</li>
+  <li>硬盘：10GB以上空闲空间</li>
+</ul>
+
+<p><strong>操作系统</strong>：</p>
+<ul>
+  <li>Windows 10 或 Windows 11</li>
+</ul>
+
+<p><strong>前置软件</strong>：</p>
+<ul>
+  <li>Node.js 22.0.0+</li>
+</ul>
+
+<h3 id="部署方式选择">部署方式选择</h3>
+
+<p>Windows有两种部署方式：</p>
+
+<ol>
+  <li><strong>WSL2 + Ubuntu（强烈推荐）</strong>：官方推荐方式，提供完整Linux环境支持</li>
+  <li><strong>PowerShell原生部署</strong>：纯Windows环境，适合不想使用WSL2的用户</li>
+</ol>
+
+<hr />
+
+<h3 id="方式一wsl2--ubuntu部署强烈推荐">方式一：WSL2 + Ubuntu部署（强烈推荐）</h3>
+
+<p>这是官方推荐的Windows部署方式，提供最完整的Linux环境支持。</p>
+
+<h4 id="第一步启用wsl2">第一步：启用WSL2</h4>
+
+<p><strong>以管理员身份打开PowerShell</strong>，执行：</p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 启用WSL功能</span><span class="w">
+</span><span class="n">dism.exe</span><span class="w"> </span><span class="nx">/online</span><span class="w"> </span><span class="nx">/enable-feature</span><span class="w"> </span><span class="nx">/featurename:Microsoft-Windows-Subsystem-Linux</span><span class="w"> </span><span class="nx">/all</span><span class="w"> </span><span class="nx">/norestart</span><span class="w">
+</span><span class="n">dism.exe</span><span class="w"> </span><span class="nx">/online</span><span class="w"> </span><span class="nx">/enable-feature</span><span class="w"> </span><span class="nx">/featurename:VirtualMachinePlatform</span><span class="w"> </span><span class="nx">/all</span><span class="w"> </span><span class="nx">/norestart</span><span class="w">
+
+</span><span class="c"># 设置WSL 2为默认版本</span><span class="w">
+</span><span class="n">wsl</span><span class="w"> </span><span class="nt">--set-default-version</span><span class="w"> </span><span class="nx">2</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>重启计算机</strong>。</p>
+
+<h4 id="第二步安装ubuntu">第二步：安装Ubuntu</h4>
+
+<p><strong>方法一：Microsoft Store安装（推荐）</strong></p>
+
+<ol>
+  <li>打开Microsoft Store</li>
+  <li>搜索「Ubuntu 22.04 LTS」或「Ubuntu 24.04 LTS」</li>
+  <li>点击「获取」并安装</li>
+  <li>首次启动设置用户名和密码</li>
+</ol>
+
+<h4 id="第三步更新ubuntu系统">第三步：更新Ubuntu系统</h4>
+
+<p>在Ubuntu终端中执行：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 更新软件包列表</span>
+<span class="nb">sudo </span>apt update <span class="o">&amp;&amp;</span> <span class="nb">sudo </span>apt upgrade <span class="nt">-y</span>
+
+<span class="c"># 安装基础工具</span>
+<span class="nb">sudo </span>apt <span class="nb">install</span> <span class="nt">-y</span> curl git wget build-essential
+</code></pre></div></div>
+
+<h4 id="第四步安装nodejs-22">第四步：安装Node.js 22+</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 添加NodeSource仓库</span>
+curl <span class="nt">-fsSL</span> https://deb.nodesource.com/setup_22.x | <span class="nb">sudo</span> <span class="nt">-E</span> bash -
+
+<span class="c"># 安装Node.js</span>
+<span class="nb">sudo </span>apt <span class="nb">install</span> <span class="nt">-y</span> nodejs
+
+<span class="c"># 验证版本（必须≥22.x）</span>
+node <span class="nt">-v</span>
+npm <span class="nt">-v</span>
+</code></pre></div></div>
+
+<p><img src="https://upload.maynor1024.live/file/1771289022495_1dedf21e9d0772afbfc21192bfb4f695.png" alt="3.png" /></p>
+
+<h4 id="第五步安装-openclaw">第五步：安装 OpenClaw</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用一键脚本</span>
+curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | bash
+</code></pre></div></div>
+
+<h4 id="第六步验证安装">第六步：验证安装</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看版本</span>
+openclaw <span class="nt">--version</span>
+
+<span class="c"># 查看帮助</span>
+openclaw <span class="nt">--help</span>
+
+<span class="c"># 查看系统状态</span>
+openclaw status
+</code></pre></div></div>
+
+<h4 id="第七步配置windows访问wsl2服务">第七步：配置Windows访问WSL2服务</h4>
+
+<p>由于OpenClaw运行在WSL2中，需要配置端口转发以便Windows访问。</p>
+
+<p><strong>创建启动脚本</strong> <code class="language-plaintext highlighter-rouge">start-openclaw.bat</code>：</p>
+
+<div class="language-batch highlighter-rouge"><div class="highlight"><pre class="highlight"><code>@echo <span class="na">off</span>
+<span class="nb">echo</span> <span class="kd">Starting</span> <span class="kd">OpenClaw</span> <span class="kd">Gateway</span> <span class="k">in</span> <span class="kd">WSL2</span>...
+<span class="kd">wsl</span> <span class="na">-d </span><span class="kd">Ubuntu</span><span class="o">-</span><span class="m">22</span>.04 <span class="na">-u </span><span class="kd">root</span> <span class="kd">service</span> <span class="kd">openclaw</span> <span class="nb">start</span>
+<span class="nb">timeout</span> <span class="na">/t </span><span class="m">3</span>
+<span class="nb">start</span> <span class="kd">http</span>://localhost:18789
+</code></pre></div></div>
+
+<p>或直接在WSL2中启动：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 在WSL2 Ubuntu终端中</span>
+openclaw gateway run <span class="nt">--port</span> 18789
+</code></pre></div></div>
+
+<p>然后在Windows浏览器访问 <code class="language-plaintext highlighter-rouge">http://localhost:18789</code></p>
+
+<hr />
+
+<h3 id="方式二powershell原生部署">方式二：PowerShell原生部署</h3>
+
+<p>适合不想使用WSL2的纯Windows用户。</p>
+
+<h4 id="第一步安装nodejs-22">第一步：安装Node.js 22+</h4>
+
+<ol>
+  <li>访问 https://nodejs.org/zh-cn</li>
+  <li>下载Windows安装包（LTS版本22.x）</li>
+  <li>运行安装程序，勾选「自动安装必要的工具」</li>
+</ol>
+
+<p><img src="https://upload.maynor1024.live/file/1771289096418_1205021-20260131194900414-968176600.png" alt="img" /></p>
+
+<h4 id="第二步验证nodejs安装">第二步：验证Node.js安装</h4>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 打开PowerShell</span><span class="w">
+</span><span class="n">node</span><span class="w"> </span><span class="nt">-v</span><span class="w">
+</span><span class="n">npm</span><span class="w"> </span><span class="nt">-v</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="第三步以管理员身份安装-openclaw">第三步：以管理员身份安装 OpenClaw</h4>
+
+<p><strong>重要</strong>：必须以<strong>管理员身份</strong>运行PowerShell。</p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装最新稳定版</span><span class="w">
+</span><span class="n">npm</span><span class="w"> </span><span class="nx">install</span><span class="w"> </span><span class="nt">-g</span><span class="w"> </span><span class="nx">openclaw</span><span class="err">@</span><span class="nx">latest</span><span class="w">
+
+</span><span class="c"># 或安装汉化版</span><span class="w">
+</span><span class="n">npm</span><span class="w"> </span><span class="nx">install</span><span class="w"> </span><span class="nt">-g</span><span class="w"> </span><span class="err">@</span><span class="nx">qingchencloud/openclaw-zh</span><span class="err">@</span><span class="nx">latest</span><span class="w">
+</span></code></pre></div></div>
+
+<p><img src="https://upload.maynor1024.live/file/1771289122746_1205021-20260131194900472-1442678342.png" alt="img" /></p>
+
+<h4 id="第四步解决安装权限问题">第四步：解决安装权限问题</h4>
+
+<p>如果遇到权限错误：</p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 方法A：启用PowerShell脚本执行</span><span class="w">
+</span><span class="n">Set-ExecutionPolicy</span><span class="w"> </span><span class="nt">-ExecutionPolicy</span><span class="w"> </span><span class="nx">RemoteSigned</span><span class="w"> </span><span class="nt">-Scope</span><span class="w"> </span><span class="nx">CurrentUser</span><span class="w">
+
+</span><span class="c"># 方法B：修改npm安装目录</span><span class="w">
+</span><span class="n">npm</span><span class="w"> </span><span class="nx">config</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">prefix</span><span class="w"> </span><span class="s2">"C:\npm"</span><span class="w">
+</span><span class="n">npm</span><span class="w"> </span><span class="nx">config</span><span class="w"> </span><span class="nx">set</span><span class="w"> </span><span class="nx">cache</span><span class="w"> </span><span class="s2">"C:\npm-cache"</span><span class="w">
+
+</span><span class="c"># 将目录添加到PATH</span><span class="w">
+</span><span class="p">[</span><span class="n">Environment</span><span class="p">]::</span><span class="n">SetEnvironmentVariable</span><span class="p">(</span><span class="s2">"Path"</span><span class="p">,</span><span class="w"> </span><span class="nv">$</span><span class="nn">env</span><span class="p">:</span><span class="nv">Path</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s2">";C:\npm"</span><span class="p">,</span><span class="w"> </span><span class="s2">"User"</span><span class="p">)</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="第五步验证安装">第五步：验证安装</h4>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="n">openclaw</span><span class="w"> </span><span class="nt">--version</span><span class="w">
+</span><span class="n">openclaw</span><span class="w"> </span><span class="nt">--help</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="第六步解决常见问题">第六步：解决常见问题</h4>
+
+<p><strong>问题：sharp模块加载失败</strong></p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 清理npm缓存</span><span class="w">
+</span><span class="n">npm</span><span class="w"> </span><span class="nx">cache</span><span class="w"> </span><span class="nx">clean</span><span class="w"> </span><span class="nt">--force</span><span class="w">
+
+</span><span class="c"># 重新安装</span><span class="w">
+</span><span class="n">npm</span><span class="w"> </span><span class="nx">install</span><span class="w"> </span><span class="nt">-g</span><span class="w"> </span><span class="nx">openclaw</span><span class="err">@</span><span class="nx">latest</span><span class="w"> </span><span class="nt">--force</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>问题：Windows Defender阻止</strong></p>
+
+<p>将OpenClaw安装目录添加到Windows Defender排除项：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">C:\Users\你的用户名\AppData\Roaming\npm</code></li>
+  <li><code class="language-plaintext highlighter-rouge">C:\Users\你的用户名\.openclaw</code></li>
+</ul>
+
+<hr />
+
+<h3 id="初始化配置">初始化配置</h3>
+
+<p>安装完成后，需要运行初始化向导。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw onboard <span class="nt">--install-daemon</span>
+</code></pre></div></div>
+
+<p>配置向导会引导你完成：</p>
+<ul>
+  <li>✅ 选择网关模式</li>
+  <li>✅ 配置 AI 模型</li>
+  <li>✅ 配置聊天平台（可选）</li>
+  <li>✅ 安装后台服务</li>
+</ul>
+
+<h3 id="windows常用命令速查">Windows常用命令速查</h3>
+
+<p><strong>系统管理</strong>：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>命令</th>
+      <th>功能</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openclaw --version</code></td>
+      <td>查看版本</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openclaw status</code></td>
+      <td>查看系统状态</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openclaw health</code></td>
+      <td>健康检查</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openclaw update</code></td>
+      <td>更新OpenClaw</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openclaw doctor</code></td>
+      <td>诊断系统问题</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>配置管理</strong>：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>命令</th>
+      <th>功能</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openclaw onboard</code></td>
+      <td>初始化向导</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openclaw configure</code></td>
+      <td>交互式配置</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openclaw config get &lt;key&gt;</code></td>
+      <td>查看配置项</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openclaw config set &lt;key&gt; &lt;value&gt;</code></td>
+      <td>修改配置项</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openclaw config unset &lt;key&gt;</code></td>
+      <td>删除配置项</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="linux本地部署">Linux本地部署</h2>
+
+<blockquote>
+  <p>🐧 <strong>Linux用户</strong>：适合开发者，配置灵活。</p>
+</blockquote>
+
+<h3 id="系统要求-1">系统要求</h3>
+
+<p><strong>推荐发行版</strong>：</p>
+<ul>
+  <li>Ubuntu 20.04+</li>
+  <li>Debian 11+</li>
+  <li>CentOS 8+</li>
+</ul>
+
+<h3 id="安装步骤">安装步骤</h3>
+
+<h4 id="第一步安装nodejs">第一步：安装Node.js</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Ubuntu/Debian</span>
+curl <span class="nt">-fsSL</span> https://deb.nodesource.com/setup_22.x | <span class="nb">sudo</span> <span class="nt">-E</span> bash -
+<span class="nb">sudo </span>apt-get <span class="nb">install</span> <span class="nt">-y</span> nodejs
+
+<span class="c"># 验证安装</span>
+node <span class="nt">--version</span>
+</code></pre></div></div>
+
+<h4 id="第二步安装-openclaw">第二步：安装 OpenClaw</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | bash
+</code></pre></div></div>
+
+<h4 id="第三步验证安装">第三步：验证安装</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw <span class="nt">--version</span>
+</code></pre></div></div>
+
+<h4 id="第四步初始化配置">第四步：初始化配置</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw onboard
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="国内一键安装完整版">国内一键安装（完整版）</h2>
+
+<blockquote>
+  <p>🇨🇳 <strong>国内用户推荐</strong>：使用官方中文版一键安装脚本，速度快、配置简单。</p>
+</blockquote>
+
+<h3 id="为什么选择国内版">为什么选择国内版？</h3>
+
+<p><strong>优势</strong>：</p>
+<ul>
+  <li>⚡ <strong>速度快</strong>：使用国内镜像源，下载速度快</li>
+  <li>🇨🇳 <strong>中文友好</strong>：完整中文界面和提示</li>
+  <li>📦 <strong>一键安装</strong>：自动配置所有依赖</li>
+  <li>🎯 <strong>开箱即用</strong>：预配置国内常用服务</li>
+  <li>💰 <strong>成本优化</strong>：默认配置国产模型</li>
+</ul>
+
+<p><img src="https://upload.maynor1024.live/file/1770956917086_image-20260213122830687.png" alt="国内版安装界面" /></p>
+
+<h3 id="前置要求">前置要求</h3>
+
+<p><strong>必需环境</strong>：</p>
+<ul>
+  <li>Node.js 22.0.0+（必需）</li>
+  <li>pnpm（可选，推荐用于源码构建）</li>
+</ul>
+
+<p><strong>推荐配置</strong>：</p>
+<ul>
+  <li>Brave Search API 密钥（用于网络搜索）</li>
+  <li>可通过 <code class="language-plaintext highlighter-rouge">openclaw-cn configure --section web</code> 配置</li>
+</ul>
+
+<p><strong>系统要求</strong>：</p>
+<ul>
+  <li>macOS：需要 Xcode / Command Line Tools</li>
+  <li>Windows：强烈推荐使用 WSL2（Ubuntu）</li>
+  <li>Linux：Ubuntu 20.04+、Debian、CentOS</li>
+</ul>
+
+<h3 id="快速开始">快速开始</h3>
+
+<h4 id="macoslinux-安装">macOS/Linux 安装</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用国内官方安装脚本</span>
+curl <span class="nt">-fsSL</span> https://clawd.org.cn/install.sh | bash
+</code></pre></div></div>
+
+<h4 id="windows-安装">Windows 安装</h4>
+
+<p>使用 PowerShell（管理员权限）：</p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用国内官方安装脚本</span><span class="w">
+</span><span class="n">iwr</span><span class="w"> </span><span class="nt">-useb</span><span class="w"> </span><span class="nx">https://clawd.org.cn/install.ps1</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">iex</span><span class="w">
+</span></code></pre></div></div>
+
+<blockquote>
+  <p>⚠️ <strong>Windows 用户注意</strong>：强烈推荐使用 WSL2（Ubuntu）。</p>
+</blockquote>
+
+<p><strong>WSL2 安装步骤</strong>：</p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 1. 安装 WSL2</span><span class="w">
+</span><span class="n">wsl</span><span class="w"> </span><span class="nt">--install</span><span class="w">
+
+</span><span class="c"># 2. 重启电脑</span><span class="w">
+
+</span><span class="c"># 3. 在 WSL2 中运行 Linux 安装命令</span><span class="w">
+</span><span class="n">curl</span><span class="w"> </span><span class="nt">-fsSL</span><span class="w"> </span><span class="nx">https://clawd.org.cn/install.sh</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">bash</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="全局安装替代方案">全局安装（替代方案）</h4>
+
+<p>如果一键脚本失败，可以使用 npm 全局安装：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用 npm</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> openclaw-cn@latest
+
+<span class="c"># 或使用 pnpm（推荐）</span>
+pnpm add <span class="nt">-g</span> openclaw-cn@latest
+</code></pre></div></div>
+
+<h3 id="运行入门向导">运行入门向导</h3>
+
+<p>安装完成后，运行配置向导：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行入门向导并安装后台服务</span>
+openclaw-cn onboard <span class="nt">--install-daemon</span>
+</code></pre></div></div>
+
+<h3 id="配置向导流程">配置向导流程</h3>
+
+<p>向导会引导你完成以下配置：</p>
+
+<p><strong>1. 选择网关模式</strong>：</p>
+<ul>
+  <li>本地网关（推荐）：Gateway 运行在本机</li>
+  <li>远程网关：Gateway 运行在服务器</li>
+</ul>
+
+<p><strong>2. 配置认证</strong>：</p>
+<ul>
+  <li>OpenAI Code（Codex）订阅（OAuth）</li>
+  <li>API 密钥（推荐用于 Anthropic）
+：</li>
+</ul>
+
+<p>本地回环地址：<code class="language-plaintext highlighter-rouge">http://127.0.0.1:18789/</code></p>
+
+<h3 id="快速验证">快速验证</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查状态</span>
+openclaw-cn status
+
+<span class="c"># 健康检查</span>
+openclaw-cn health
+</code></pre></div></div>
+
+<h3 id="配对--连接聊天界面">配对 + 连接聊天界面</h3>
+
+<blockquote>
+  <p>💡 提示：可以通过飞书、企微、钉钉、QQ等平台接入OpenClaw。具体配置方法请参考<a href="../03-advanced/11-multi-platform-integration.md">第11章：多平台集成</a>。</p>
+</blockquote>
+
+<hr />
+
+<h3 id="从源码运行开发">从源码运行（开发）</h3>
+
+<p>如果需要修改 OpenClaw 本身，可以从源码运行：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 克隆仓库</span>
+git clone https://github.com/clawdbot/clawdbot.git
+<span class="nb">cd </span>clawdbot
+
+<span class="c"># 安装依赖</span>
+pnpm <span class="nb">install</span>
+
+<span class="c"># 构建 UI</span>
+pnpm ui:build
+
+<span class="c"># 构建项目</span>
+pnpm build
+
+<span class="c"># 运行入门向导</span>
+openclaw-cn onboard <span class="nt">--install-daemon</span>
+</code></pre></div></div>
+
+<p><strong>从源码运行 Gateway</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>node dist/entry.js gateway <span class="nt">--port</span> 18789 <span class="nt">--verbose</span>
+</code></pre></div></div>
+
+<h3 id="配置文件位置">配置文件位置</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 主配置文件</span>
+~/.openclaw/openclaw.json
+
+<span class="c"># 认证配置</span>
+~/.openclaw/agents/&lt;agentId&gt;/agent/auth-profiles.json
+
+<span class="c"># OAuth 凭据（旧版）</span>
+~/.openclaw/credentials/oauth.json
+
+<span class="c"># 日志文件</span>
+~/.openclaw/logs/gateway.log
+</code></pre></div></div>
+
+<h3 id="国内版特色功能">国内版特色功能</h3>
+
+<p><strong>1. 预配置国产模型</strong>：</p>
+<ul>
+  <li>Kimi（月之暗面）</li>
+  <li>DeepSeek（深度求索）</li>
+  <li>GLM-4（智谱 AI）</li>
+  <li>通义千问（阿里）</li>
+  <li>文心一言（百度）</li>
+</ul>
+
+<p><strong>2. 国内平台集成</strong>：</p>
+<ul>
+  <li>飞书（字节跳动）</li>
+  <li>企业微信（腾讯）</li>
+  <li>钉钉（阿里）</li>
+  <li>QQ（腾讯）</li>
+</ul>
+
+<p><strong>3. 优化的网络配置</strong>：</p>
+<ul>
+  <li>使用国内镜像源</li>
+  <li>优化 API 访问速度</li>
+  <li>支持代理配置</li>
+</ul>
+
+<h3 id="常见问题">常见问题</h3>
+
+<p><strong>Q1: 安装失败怎么办？</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查 Node.js 版本（需要 22+）</span>
+node <span class="nt">--version</span>
+
+<span class="c"># 如果版本过低，使用 nvm 升级</span>
+nvm <span class="nb">install </span>22
+nvm use 22
+</code></pre></div></div>
+
+<p><strong>Q2: 如何更新到最新版本？</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 重新运行安装脚本</span>
+curl <span class="nt">-fsSL</span> https://clawd.org.cn/install.sh | bash
+</code></pre></div></div>
+
+<p><strong>Q3: 如何卸载？</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 停止服务</span>
+openclaw-cn gateway stop
+
+<span class="c"># 卸载</span>
+npm uninstall <span class="nt">-g</span> openclaw-cn
+
+<span class="c"># 删除配置（可选）</span>
+<span class="nb">rm</span> <span class="nt">-rf</span> ~/.openclaw
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="cloudflare-workers部署">Cloudflare Workers部署</h2>
+
+<blockquote>
+  <p>☁️ <strong>全球 CDN 加速</strong>：使用 Cloudflare Workers 部署 OpenClaw，享受全球边缘网络加速。</p>
+</blockquote>
+
+<h3 id="为什么选择-cloudflare-workers">为什么选择 Cloudflare Workers？</h3>
+
+<p><strong>优势</strong>：</p>
+<ul>
+  <li>🌍 <strong>全球加速</strong>：部署在 Cloudflare 全球边缘网络</li>
+  <li>💰 <strong>成本可控</strong>：5美元/月起步，24小时在线</li>
+  <li>🔒 <strong>安全可靠</strong>：内置 Zero Trust 安全认证</li>
+  <li>⚡ <strong>快速部署</strong>：一键部署，10分钟完成</li>
+  <li>📦 <strong>无需服务器</strong>：Serverless 架构，无需维护</li>
+</ul>
+
+<h3 id="前置要求-1">前置要求</h3>
+
+<p><strong>必需条件</strong>：</p>
+<ul>
+  <li>Cloudflare 账号</li>
+  <li>Workers Paid 计划（5美元/月）</li>
+  <li>信用卡（用于订阅付费计划）</li>
+</ul>
+
+<p><strong>成本说明</strong>：</p>
+<ul>
+  <li>基础费用：5美元/月（起步价）</li>
+  <li>高频使用可能产生额外费用</li>
+  <li>作为 24 小时在线的 AI 服务，月成本在可接受范围内</li>
+</ul>
+
+<h3 id="部署流程">部署流程</h3>
+
+<h4 id="第一步一键部署-moltworker">第一步：一键部署 Moltworker</h4>
+
+<ol>
+  <li>
+    <p><strong>点击部署按钮</strong>：https://deploy.workers.cloudflare.com/?url=https://github.com/cloudflare/moltworker</p>
+  </li>
+  <li>
+    <p><strong>配置 Gateway Token</strong>：</p>
+    <ul>
+      <li>务必修改并妥善保存 <code class="language-plaintext highlighter-rouge">MOLTBOT_GATEWAY_TOKEN</code></li>
+      <li>这是后续进入管理后台的唯一凭证</li>
+      <li>建议使用强密码生成器</li>
+    </ul>
+  </li>
+</ol>
+
+<p><img src="https://upload.maynor1024.live/file/1770956993044_webp" alt="Cloudflare Workers 部署" /></p>
+
+<h4 id="第二步等待构建">第二步：等待构建</h4>
+
+<ul>
+  <li>部署过程约需 10 分钟</li>
+  <li>可点击「继续处理项目」跳过等待页面</li>
+  <li>构建完成后会自动跳转到项目页面</li>
+</ul>
+
+<h4 id="第三步配置-accesszero-trust">第三步：配置 Access（Zero Trust）</h4>
+
+<p>访问网页界面需要配置 <code class="language-plaintext highlighter-rouge">CF_ACCESS_AUD</code> 和 <code class="language-plaintext highlighter-rouge">CF_ACCESS_TEAM_DOMAIN</code> 两个变量。</p>
+
+<p><strong>1. 创建应用</strong>：</p>
+<ul>
+  <li>进入 Zero Trust → Access → Applications</li>
+  <li>添加一个 Self-hosted 应用</li>
+</ul>
+
+<p><strong>2. 设置域名</strong>：</p>
+<ul>
+  <li>子域默认为 <code class="language-plaintext highlighter-rouge">moltbot-sandbox</code></li>
+  <li>域名可使用 Cloudflare 分配的 Worker 域名或自定义域名</li>
+  <li>Session Duration（会话时间）建议设置长一些</li>
+</ul>
+
+<p><strong>3. 配置策略</strong>：</p>
+<ul>
+  <li>系统会自动创建 <code class="language-plaintext highlighter-rouge">moltbot-sandbox - Production</code> 策略</li>
+  <li>默认通过邮箱验证码登录</li>
+</ul>
+
+<p><strong>4. 获取配置变量</strong>：</p>
+
+<p><strong>CF_ACCESS_AUD</strong>：</p>
+<ul>
+  <li>保存应用后，点击右侧「⋮」编辑</li>
+  <li>在应用程序受众（AUD）标签页找到 Application Audience (AUD)</li>
+</ul>
+
+<p><strong>CF_ACCESS_TEAM_DOMAIN</strong>：</p>
+<ul>
+  <li>进入 Zero Trust → Settings</li>
+  <li>团队域名格式：<code class="language-plaintext highlighter-rouge">xxxxxx.cloudflareaccess.com</code></li>
+</ul>
+
+<h4 id="第四步配置-r2-对象存储">第四步：配置 R2 对象存储</h4>
+
+<p>OpenClaw 需要 R2 来存储状态，需配置以下三个变量：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">CF_ACCOUNT_ID</code></li>
+  <li><code class="language-plaintext highlighter-rouge">R2_ACCESS_KEY_ID</code></li>
+  <li><code class="language-plaintext highlighter-rouge">R2_SECRET_ACCESS_KEY</code></li>
+</ul>
+
+<p><strong>操作步骤</strong>：</p>
+
+<p><strong>1. 获取 Account ID</strong>：</p>
+<ul>
+  <li>在 Cloudflare 侧边栏进入 R2 → Overview</li>
+  <li>右侧 Account Details 中的 Account ID 即为 <code class="language-plaintext highlighter-rouge">CF_ACCOUNT_ID</code></li>
+</ul>
+
+<p><strong>2. 创建 API 令牌</strong>：</p>
+<ul>
+  <li>点击 Manage R2 API Tokens</li>
+  <li>选择 Create API Token</li>
+</ul>
+
+<p><strong>3. 设置权限</strong>：</p>
+<ul>
+  <li>权限选择 Object Read &amp; Write</li>
+  <li>建议范围通过 Specific Bucket 限制在 <code class="language-plaintext highlighter-rouge">moltbot-data</code></li>
+</ul>
+
+<p><strong>4. 保存密钥</strong>：</p>
+<ul>
+  <li>创建成功后，记录 Access Key ID 和 Secret Access Key</li>
+</ul>
+
+<blockquote>
+  <p>⚠️ <strong>重要提示</strong>：修改 Token 时请务必核对变量名称。</p>
+</blockquote>
+
+<h4 id="第五步注入变量并重启">第五步：注入变量并重启</h4>
+
+<ol>
+  <li>
+    <p><strong>进入设置</strong>：Workers → Settings → Variables and Secrets</p>
+  </li>
+  <li><strong>填入变量</strong>：
+    <ul>
+      <li><code class="language-plaintext highlighter-rouge">MOLTBOT_GATEWAY_TOKEN</code></li>
+      <li><code class="language-plaintext highlighter-rouge">CF_ACCESS_AUD</code></li>
+      <li><code class="language-plaintext highlighter-rouge">CF_ACCESS_TEAM_DOMAIN</code></li>
+      <li><code class="language-plaintext highlighter-rouge">CF_ACCOUNT_ID</code></li>
+      <li><code class="language-plaintext highlighter-rouge">R2_ACCESS_KEY_ID</code></li>
+      <li><code class="language-plaintext highlighter-rouge">R2_SECRET_ACCESS_KEY</code></li>
+    </ul>
+  </li>
+  <li><strong>重新部署</strong>：点击 Deploy 重新部署</li>
+</ol>
+
+<h3 id="访问与管理">访问与管理</h3>
+
+<p>部署完成后，可通过以下地址访问：</p>
+
+<p><strong>访问 Worker</strong>（需要 token）：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://moltbot-sandbox.xxxxxxxx.workers.dev?token=MOLTBOT_GATEWAY_TOKEN
+</code></pre></div></div>
+
+<p><strong>管理后台</strong>（需要邮箱验证）：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://moltbot-sandbox.xxxxxxxx.workers.dev/_admin/
+</code></pre></div></div>
+
+<h3 id="基础使用">基础使用</h3>
+
+<h4 id="查看或切换模型">查看或切换模型</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看当前模型</span>
+/model
+
+<span class="c"># 切换模型</span>
+/model minimax/MiniMax-M2.1
+</code></pre></div></div>
+
+<h4 id="设置开机自启命令">设置开机自启命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">set </span>model minimax/MiniMax-M2.1
+</code></pre></div></div>
+
+<h4 id="远程终端连接">远程终端连接</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 登录到 Gateway</span>
+openclaw gateway login <span class="nt">--url</span> https://moltbot-sandbox.xxxxxxxx.workers.dev
+
+<span class="c"># 配置 Skills</span>
+openclaw configure <span class="nt">--section</span> skills
+</code></pre></div></div>
+
+<h3 id="成本估算">成本估算</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目</th>
+      <th>费用</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Workers Paid 计划</td>
+      <td>5美元/月</td>
+      <td>基础费用</td>
+    </tr>
+    <tr>
+      <td>额外请求费用</td>
+      <td>按量计费</td>
+      <td>高频使用时产生</td>
+    </tr>
+    <tr>
+      <td>R2 存储</td>
+      <td>免费额度内</td>
+      <td>通常不会超出</td>
+    </tr>
+    <tr>
+      <td>总计</td>
+      <td>5-10美元/月</td>
+      <td>取决于使用频率</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="docker部署">Docker部署</h2>
+
+<blockquote>
+  <p>🐳 <strong>开发者选项</strong>：Docker 部署适合需要环境隔离的场景。</p>
+</blockquote>
+
+<h3 id="为什么选择-docker">为什么选择 Docker？</h3>
+
+<p><strong>优势</strong>：</p>
+<ul>
+  <li>🔒 <strong>环境隔离</strong>：不影响系统环境，干净整洁</li>
+  <li>📦 <strong>一键部署</strong>：无需配置依赖，开箱即用</li>
+  <li>🔄 <strong>易于更新</strong>：一条命令完成更新</li>
+  <li>🌐 <strong>跨平台</strong>：Windows/macOS/Linux 统一方案</li>
+  <li>🚀 <strong>快速启动</strong>：5分钟完成部署</li>
+</ul>
+
+<h3 id="前置要求-2">前置要求</h3>
+
+<p><strong>安装 Docker</strong>：</p>
+
+<p><strong>macOS</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 下载 Docker Desktop</span>
+<span class="c"># 访问：https://www.docker.com/products/docker-desktop</span>
+
+<span class="c"># 或使用 Homebrew</span>
+brew <span class="nb">install</span> <span class="nt">--cask</span> docker
+</code></pre></div></div>
+
+<p><strong>Windows</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 下载 Docker Desktop</span>
+<span class="c"># 访问：https://www.docker.com/products/docker-desktop</span>
+
+<span class="c"># 安装 WSL2（如果还没安装）</span>
+wsl <span class="nt">--install</span>
+</code></pre></div></div>
+
+<p><strong>Linux (Ubuntu)</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装 Docker</span>
+curl <span class="nt">-fsSL</span> https://get.docker.com | sh
+
+<span class="c"># 启动 Docker 服务</span>
+<span class="nb">sudo </span>systemctl start docker
+<span class="nb">sudo </span>systemctl <span class="nb">enable </span>docker
+
+<span class="c"># 添加当前用户到 docker 组</span>
+<span class="nb">sudo </span>usermod <span class="nt">-aG</span> docker <span class="nv">$USER</span>
+</code></pre></div></div>
+
+<p><strong>验证安装</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker <span class="nt">--version</span>
+<span class="c"># 应显示：Docker version 24.x.x</span>
+</code></pre></div></div>
+
+<h3 id="快速开始-1">快速开始</h3>
+
+<h4 id="方式一一键脚本部署推荐新手">方式一：一键脚本部署（推荐新手）</h4>
+
+<p>最简单的方式，一条命令搞定所有配置！</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-fsSL</span> https://clawd.org.cn/install.sh | bash
+</code></pre></div></div>
+
+<p><strong>这个脚本会自动：</strong></p>
+<ul>
+  <li>✅ 检查 Docker 环境</li>
+  <li>✅ 下载镜像（使用国内镜像：<code class="language-plaintext highlighter-rouge">jiulingyun803/openclaw-cn:latest</code>）</li>
+  <li>✅ 配置环境变量</li>
+  <li>✅ 启动容器</li>
+  <li>✅ 运行配置向导</li>
+  <li>✅ 生成网关令牌</li>
+</ul>
+
+<p>完成后，在浏览器打开 <code class="language-plaintext highlighter-rouge">http://127.0.0.1:18789/</code> 即可使用。</p>
+
+<h4 id="方式二手动-docker-compose-部署适合进阶用户">方式二：手动 Docker Compose 部署（适合进阶用户）</h4>
+
+<p><strong>步骤 1：创建工作目录</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">mkdir</span> <span class="nt">-p</span> ~/openclaw-docker
+<span class="nb">cd</span> ~/openclaw-docker
+</code></pre></div></div>
+
+<p><strong>步骤 2：创建 <code class="language-plaintext highlighter-rouge">.env</code> 环境文件</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cat</span> <span class="o">&gt;</span> .env <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+# 镜像配置（使用国内镜像）
+OPENCLAW_IMAGE=jiulingyun803/openclaw-cn:latest
+
+# 数据目录
+OPENCLAW_CONFIG_DIR=./data/.openclaw
+OPENCLAW_WORKSPACE_DIR=./data/clawd
+
+# 网关配置
+OPENCLAW_GATEWAY_PORT=18789
+OPENCLAW_BRIDGE_PORT=18790
+OPENCLAW_GATEWAY_BIND=lan
+OPENCLAW_GATEWAY_TOKEN=your-secure-token-here
+</span><span class="no">EOF
+</span></code></pre></div></div>
+
+<p><strong>步骤 3：创建 <code class="language-plaintext highlighter-rouge">docker-compose.yml</code> 文件</strong></p>
+
+<div class="language-yaml highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="na">services</span><span class="pi">:</span>
+  <span class="na">openclaw-cn-gateway</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">${OPENCLAW_IMAGE:-jiulingyun803/openclaw-cn:latest}</span>
+    <span class="na">user</span><span class="pi">:</span> <span class="s">node:node</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">HOME</span><span class="pi">:</span> <span class="s">/home/node</span>
+      <span class="na">TERM</span><span class="pi">:</span> <span class="s">xterm-256color</span>
+      <span class="na">OPENCLAW_GATEWAY_TOKEN</span><span class="pi">:</span> <span class="s">${OPENCLAW_GATEWAY_TOKEN}</span>
+    <span class="na">volumes</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">${OPENCLAW_CONFIG_DIR:-./data/.openclaw}:/home/node/.openclaw</span>
+      <span class="pi">-</span> <span class="s">${OPENCLAW_WORKSPACE_DIR:-./data/clawd}:/home/node/clawd</span>
+    <span class="na">ports</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s2">"</span><span class="s">${OPENCLAW_GATEWAY_PORT:-18789}:18789"</span>
+      <span class="pi">-</span> <span class="s2">"</span><span class="s">${OPENCLAW_BRIDGE_PORT:-18790}:18790"</span>
+    <span class="na">init</span><span class="pi">:</span> <span class="no">true</span>
+    <span class="na">restart</span><span class="pi">:</span> <span class="s">unless-stopped</span>
+    <span class="na">command</span><span class="pi">:</span>
+      <span class="pi">[</span>
+        <span class="s2">"</span><span class="s">node"</span><span class="pi">,</span>
+        <span class="s2">"</span><span class="s">dist/index.js"</span><span class="pi">,</span>
+        <span class="s2">"</span><span class="s">gateway"</span><span class="pi">,</span>
+        <span class="s2">"</span><span class="s">--bind"</span><span class="pi">,</span>
+        <span class="s2">"</span><span class="s">${OPENCLAW_GATEWAY_BIND:-lan}"</span><span class="pi">,</span>
+        <span class="s2">"</span><span class="s">--port"</span><span class="pi">,</span>
+        <span class="s2">"</span><span class="s">${OPENCLAW_GATEWAY_PORT:-18789}"</span>
+      <span class="pi">]</span>
+
+  <span class="na">openclaw-cn-cli</span><span class="pi">:</span>
+    <span class="na">image</span><span class="pi">:</span> <span class="s">${OPENCLAW_IMAGE:-jiulingyun803/openclaw-cn:latest}</span>
+    <span class="na">user</span><span class="pi">:</span> <span class="s">node:node</span>
+    <span class="na">environment</span><span class="pi">:</span>
+      <span class="na">HOME</span><span class="pi">:</span> <span class="s">/home/node</span>
+      <span class="na">TERM</span><span class="pi">:</span> <span class="s">xterm-256color</span>
+      <span class="na">BROWSER</span><span class="pi">:</span> <span class="s">echo</span>
+    <span class="na">volumes</span><span class="pi">:</span>
+      <span class="pi">-</span> <span class="s">${OPENCLAW_CONFIG_DIR:-./data/.openclaw}:/home/node/.openclaw</span>
+      <span class="pi">-</span> <span class="s">${OPENCLAW_WORKSPACE_DIR:-./data/clawd}:/home/node/clawd</span>
+    <span class="na">stdin_open</span><span class="pi">:</span> <span class="no">true</span>
+    <span class="na">tty</span><span class="pi">:</span> <span class="no">true</span>
+    <span class="na">init</span><span class="pi">:</span> <span class="no">true</span>
+    <span class="na">entrypoint</span><span class="pi">:</span> <span class="pi">[</span><span class="s2">"</span><span class="s">node"</span><span class="pi">,</span> <span class="s2">"</span><span class="s">dist/index.js"</span><span class="pi">]</span>
+</code></pre></div></div>
+
+<p><strong>步骤 4：启动容器</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 拉取最新镜像</span>
+docker compose pull
+
+<span class="c"># 启动网关（后台运行）</span>
+docker compose up <span class="nt">-d</span> openclaw-cn-gateway
+
+<span class="c"># 查看日志（可选）</span>
+docker compose logs <span class="nt">-f</span> openclaw-cn-gateway
+</code></pre></div></div>
+
+<p><strong>步骤 5：运行配置向导</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>docker compose run <span class="nt">--rm</span> openclaw-cn-cli onboard
+</code></pre></div></div>
+
+<p><strong>步骤 6：访问 Web UI</strong></p>
+
+<p>打开浏览器访问：<code class="language-plaintext highlighter-rouge">http://127.0.0.1:18789/</code></p>
+
+<h3 id="常用操作">常用操作</h3>
+
+<h4 id="查看网关状态">查看网关状态</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查容器是否运行</span>
+docker compose ps
+
+<span class="c"># 查看网关日志</span>
+docker compose logs openclaw-cn-gateway
+
+<span class="c"># 实时查看日志</span>
+docker compose logs <span class="nt">-f</span> openclaw-cn-gateway
+</code></pre></div></div>
+
+<h4 id="配置渠道">配置渠道</h4>
+
+<blockquote>
+  <p>💡 提示：Docker部署后，可以通过飞书、企微、钉钉、QQ等平台接入OpenClaw。具体配置方法请参考<a href="../03-advanced/11-multi-platform-integration.md">第11章：多平台集成</a>。</p>
+</blockquote>
+
+<hr />
+
+<h4 id="重启网关">重启网关</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 重启网关容器</span>
+docker compose restart openclaw-cn-gateway
+
+<span class="c"># 停止网关</span>
+docker compose down
+
+<span class="c"># 重新启动</span>
+docker compose up <span class="nt">-d</span> openclaw-cn-gateway
+</code></pre></div></div>
+
+<h4 id="更新到最新版本">更新到最新版本</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 拉取最新镜像</span>
+docker compose pull
+
+<span class="c"># 重启容器（自动使用新镜像）</span>
+docker compose up <span class="nt">-d</span> openclaw-cn-gateway
+</code></pre></div></div>
+
+<h3 id="数据持久化">数据持久化</h3>
+
+<p>Docker 容器的数据存储在工作目录的 <code class="language-plaintext highlighter-rouge">data</code> 文件夹：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>~/openclaw-docker/data/
+├── .openclaw/         <span class="c"># 配置文件</span>
+│   ├── openclaw.json  <span class="c"># 主配置</span>
+│   └── logs/          <span class="c"># 日志文件</span>
+└── clawd/             <span class="c"># 工作空间</span>
+    └── workspace/     <span class="c"># 代理工作文件</span>
+</code></pre></div></div>
+
+<p><strong>备份数据</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 备份配置和数据</span>
+<span class="nb">tar</span> <span class="nt">-czf</span> openclaw-backup-<span class="si">$(</span><span class="nb">date</span> +%Y%m%d<span class="si">)</span>.tar.gz ./data
+
+<span class="c"># 恢复数据</span>
+<span class="nb">tar</span> <span class="nt">-xzf</span> openclaw-backup-20260210.tar.gz
+</code></pre></div></div>
+
+<h3 id="docker-部署常见问题">Docker 部署常见问题</h3>
+
+<p><strong>Q1: 容器无法启动</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看详细错误日志</span>
+docker compose logs openclaw-cn-gateway
+
+<span class="c"># 检查端口是否被占用</span>
+<span class="nb">sudo </span>netstat <span class="nt">-ltnp</span> | <span class="nb">grep </span>18789
+<span class="c"># macOS 使用：lsof -i :18789</span>
+</code></pre></div></div>
+
+<p><strong>Q2: 权限拒绝</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 确保数据目录存在且权限正确</span>
+<span class="nb">mkdir</span> <span class="nt">-p</span> ./data/.openclaw ./data/clawd
+<span class="nb">chmod </span>755 ./data/.openclaw ./data/clawd
+</code></pre></div></div>
+
+<p><strong>Q3: 无法访问 Web UI</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查容器是否运行</span>
+docker compose ps
+
+<span class="c"># 检查网关日志</span>
+docker compose logs openclaw-cn-gateway
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="本章小结">本章小结</h2>
+
+<p>本章介绍了OpenClaw的进阶部署方式：</p>
+
+<ol>
+  <li><strong>Windows本地部署</strong>：WSL2+Ubuntu（推荐）或PowerShell原生部署</li>
+  <li><strong>Linux本地部署</strong>：适合开发者，配置灵活</li>
+  <li><strong>国内一键安装</strong>：完整版功能，包含源码构建选项</li>
+  <li><strong>Cloudflare Workers</strong>：全球CDN加速，Serverless架构</li>
+  <li><strong>Docker部署</strong>：环境隔离，跨平台统一方案</li>
+</ol>
+
+<h3 id="下一步">下一步</h3>
+
+<ul>
+  <li>📖 <strong>快速安装</strong> → <a href="/backups/add-numbers-ch2-5-20260220-161637/02-installation.html">第2章：快速安装</a></li>
+  <li>🔧 <strong>维护升级</strong> → <a href="/backups/add-numbers-ch2-5-20260220-161637/04-maintenance-upgrade.html">第4章：维护升级</a></li>
+  <li>🚀 <strong>快速上手</strong> → <a href="/backups/add-numbers-ch2-5-20260220-161637/05-quick-start.html">第5章：快速上手</a></li>
+  <li>🔗 <strong>平台集成</strong> → <a href="../03-advanced/11-multi-platform-integration.md">第11章：多平台集成</a></li>
+</ul>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>💰 OpenClaw 成本计算器 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>💰 OpenClaw 成本计算器 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="💰 OpenClaw 成本计算器" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/COST-CALCULATOR.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/COST-CALCULATOR.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="💰 OpenClaw 成本计算器" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"💰 OpenClaw 成本计算器","url":"https://openclaw.indev.cn/COST-CALCULATOR.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>💡 <strong>透明计费</strong>：了解使用OpenClaw的真实成本，与其他AI工具对比</p>
+</blockquote>
+
+<hr />
+
+<h2 id="-快速对比">📊 快速对比</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>工具</th>
+      <th>月费用</th>
+      <th>年费用</th>
+      <th>节省（vs ChatGPT Plus）</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>OpenClaw（本地）</strong></td>
+      <td>5-30元</td>
+      <td>60-360元</td>
+      <td>节省 1,320-1,620元/年（78%-96%）</td>
+    </tr>
+    <tr>
+      <td><strong>OpenClaw（云端）</strong></td>
+      <td>25-50元</td>
+      <td>300-600元</td>
+      <td>节省 1,080-1,380元/年（64%-81%）</td>
+    </tr>
+    <tr>
+      <td>ChatGPT Plus</td>
+      <td>140元</td>
+      <td>1,680元</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>Claude Pro</td>
+      <td>140元</td>
+      <td>1,680元</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>GitHub Copilot</td>
+      <td>70元</td>
+      <td>840元</td>
+      <td>-</td>
+    </tr>
+    <tr>
+      <td>Cursor</td>
+      <td>140元</td>
+      <td>1,680元</td>
+      <td>-</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-详细成本计算">🧮 详细成本计算</h2>
+
+<h3 id="方案一本地部署推荐有mac用户">方案一：本地部署（推荐有Mac用户）</h3>
+
+<h4 id="成本构成">成本构成</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目</th>
+      <th>费用</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>服务器</strong></td>
+      <td>0元</td>
+      <td>使用自己的电脑</td>
+    </tr>
+    <tr>
+      <td><strong>API费用</strong></td>
+      <td>5-30元/月</td>
+      <td>根据使用量</td>
+    </tr>
+    <tr>
+      <td><strong>总计</strong></td>
+      <td><strong>5-30元/月</strong></td>
+      <td><strong>60-360元/年</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="api费用详解">API费用详解</h4>
+
+<p><strong>轻度使用</strong>（5元/月）：</p>
+<ul>
+  <li>每天对话：10-20次</li>
+  <li>文件处理：5-10个</li>
+  <li>自动化任务：2-3个</li>
+  <li>推荐模型：DeepSeek（0.001元/千tokens）</li>
+</ul>
+
+<p><strong>中度使用</strong>（15元/月）：</p>
+<ul>
+  <li>每天对话：30-50次</li>
+  <li>文件处理：20-30个</li>
+  <li>自动化任务：5-10个</li>
+  <li>推荐模型：DeepSeek + Kimi</li>
+</ul>
+
+<p><strong>重度使用</strong>（30元/月）：</p>
+<ul>
+  <li>每天对话：50-100次</li>
+  <li>文件处理：50+个</li>
+  <li>自动化任务：10+个</li>
+  <li>推荐模型：DeepSeek + Kimi + Claude</li>
+</ul>
+
+<h4 id="优势">优势</h4>
+
+<p>✅ <strong>成本最低</strong>：只需API费用<br />
+✅ <strong>隐私最好</strong>：数据完全本地<br />
+✅ <strong>性能最快</strong>：无网络延迟<br />
+✅ <strong>功能最全</strong>：支持所有系统集成</p>
+
+<h4 id="劣势">劣势</h4>
+
+<p>⚠️ <strong>需要Mac</strong>：Windows/Linux功能受限<br />
+⚠️ <strong>不能24小时运行</strong>：关机后无法使用<br />
+⚠️ <strong>需要配置</strong>：有一定技术门槛</p>
+
+<hr />
+
+<h3 id="方案二云端部署推荐无mac用户">方案二：云端部署（推荐无Mac用户）</h3>
+
+<h4 id="成本构成-1">成本构成</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目</th>
+      <th>费用</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>服务器</strong></td>
+      <td>20元/月</td>
+      <td>腾讯云/火山引擎</td>
+    </tr>
+    <tr>
+      <td><strong>API费用</strong></td>
+      <td>5-30元/月</td>
+      <td>根据使用量</td>
+    </tr>
+    <tr>
+      <td><strong>总计</strong></td>
+      <td><strong>25-50元/月</strong></td>
+      <td><strong>300-600元/年</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="服务器选择">服务器选择</h4>
+
+<p><strong>腾讯云Lighthouse</strong>（推荐）：</p>
+<ul>
+  <li>配置：2核2G，20M带宽</li>
+  <li>价格：20元/月，240元/年</li>
+  <li>优势：稳定可靠，速度快</li>
+  <li>链接：<a href="https://cloud.tencent.com/">腾讯云官网</a></li>
+</ul>
+
+<p><strong>火山引擎</strong>（最便宜）：</p>
+<ul>
+  <li>配置：2核2G，3M带宽</li>
+  <li>价格：9.9元/月，118.8元/年</li>
+  <li>优势：价格最低，适合飞书用户</li>
+  <li>链接：<a href="https://www.volcengine.com/">火山引擎官网</a></li>
+</ul>
+
+<p><strong>阿里云</strong>：</p>
+<ul>
+  <li>配置：2核2G，5M带宽</li>
+  <li>价格：约20元/月</li>
+  <li>优势：一键镜像，部署简单</li>
+</ul>
+
+<h4 id="优势-1">优势</h4>
+
+<p>✅ <strong>24小时运行</strong>：随时随地使用<br />
+✅ <strong>手机可用</strong>：通过飞书/企微访问<br />
+✅ <strong>无需Mac</strong>：任何设备都能用<br />
+✅ <strong>稳定可靠</strong>：不受本地电脑影响</p>
+
+<h4 id="劣势-1">劣势</h4>
+
+<p>⚠️ <strong>有服务器费用</strong>：每月20元左右<br />
+⚠️ <strong>系统集成受限</strong>：无法操作本地文件<br />
+⚠️ <strong>需要配置</strong>：需要一定技术基础</p>
+
+<hr />
+
+<h2 id="-成本优化策略">💡 成本优化策略</h2>
+
+<h3 id="1-选择国产模型">1. 选择国产模型</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>模型</th>
+      <th>价格</th>
+      <th>适用场景</th>
+      <th>月成本估算</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>DeepSeek</strong></td>
+      <td>0.001元/千tokens</td>
+      <td>日常对话、代码生成</td>
+      <td>5-15元</td>
+    </tr>
+    <tr>
+      <td><strong>Kimi</strong></td>
+      <td>0.003元/千tokens</td>
+      <td>长文本处理</td>
+      <td>10-20元</td>
+    </tr>
+    <tr>
+      <td><strong>GLM-4</strong></td>
+      <td>0.005元/千tokens</td>
+      <td>通用任务</td>
+      <td>15-30元</td>
+    </tr>
+    <tr>
+      <td>Claude Sonnet</td>
+      <td>0.015元/千tokens</td>
+      <td>复杂任务</td>
+      <td>50-100元</td>
+    </tr>
+    <tr>
+      <td>GPT-4</td>
+      <td>0.03元/千tokens</td>
+      <td>最强能力</td>
+      <td>100-200元</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>推荐组合</strong>：</p>
+<ul>
+  <li>日常对话：DeepSeek（便宜）</li>
+  <li>代码生成：DeepSeek（专业）</li>
+  <li>长文本：Kimi（性价比高）</li>
+  <li>复杂任务：Claude（按需使用）</li>
+</ul>
+
+<h3 id="2-使用中转api">2. 使用中转API</h3>
+
+<p><strong>什么是中转API？</strong></p>
+<ul>
+  <li>一个地址访问300+模型</li>
+  <li>统一计费，价格更低</li>
+  <li>国内访问速度快</li>
+</ul>
+
+<p><strong>成本对比</strong>：</p>
+<ul>
+  <li>官方API：100元/月</li>
+  <li>中转API：50-70元/月</li>
+  <li>节省：30-50元/月</li>
+</ul>
+
+<p><strong>推荐服务商</strong>：</p>
+<ul>
+  <li><a href="https://s.apifox.cn/1dd2f97d-5021-4d82-8e03-a232cc3f63eb/doc-8138201">中转API文档</a></li>
+</ul>
+
+<h3 id="3-合理使用模型">3. 合理使用模型</h3>
+
+<p><strong>省钱技巧</strong>：</p>
+
+<ol>
+  <li><strong>任务分级</strong>
+    <ul>
+      <li>简单任务：DeepSeek（0.001元/千tokens）</li>
+      <li>中等任务：Kimi（0.003元/千tokens）</li>
+      <li>复杂任务：Claude（0.015元/千tokens）</li>
+    </ul>
+  </li>
+  <li><strong>批量处理</strong>
+    <ul>
+      <li>一次处理多个文件</li>
+      <li>减少API调用次数</li>
+      <li>使用缓存机制</li>
+    </ul>
+  </li>
+  <li><strong>定时任务优化</strong>
+    <ul>
+      <li>合并相似任务</li>
+      <li>避免频繁调用</li>
+      <li>使用低成本模型</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="4-监控使用量">4. 监控使用量</h3>
+
+<p><strong>如何监控</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看API使用统计</span>
+openclaw stats
+
+<span class="c"># 查看本月费用</span>
+openclaw cost <span class="nt">--month</span>
+
+<span class="c"># 设置费用上限</span>
+openclaw config <span class="nb">set </span>cost.limit 50
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-实际使用案例">📈 实际使用案例</h2>
+
+<h3 id="案例1知识工作者轻度使用">案例1：知识工作者（轻度使用）</h3>
+
+<p><strong>使用场景</strong>：</p>
+<ul>
+  <li>每天对话：15次</li>
+  <li>文档处理：10个</li>
+  <li>网页剪藏：5篇</li>
+  <li>自动化任务：3个</li>
+</ul>
+
+<p><strong>成本计算</strong>：</p>
+<ul>
+  <li>服务器：20元/月（云端）</li>
+  <li>API费用：8元/月（DeepSeek）</li>
+  <li>总计：28元/月，336元/年</li>
+</ul>
+
+<p><strong>对比ChatGPT Plus</strong>：</p>
+<ul>
+  <li>ChatGPT Plus：140元/月，1,680元/年</li>
+  <li>节省：112元/月，1,344元/年（80%）</li>
+</ul>
+
+<h3 id="案例2程序员中度使用">案例2：程序员（中度使用）</h3>
+
+<p><strong>使用场景</strong>：</p>
+<ul>
+  <li>每天对话：40次</li>
+  <li>代码生成：30次</li>
+  <li>文档处理：20个</li>
+  <li>自动化任务：10个</li>
+</ul>
+
+<p><strong>成本计算</strong>：</p>
+<ul>
+  <li>服务器：20元/月（云端）</li>
+  <li>API费用：20元/月（DeepSeek + Kimi）</li>
+  <li>总计：40元/月，480元/年</li>
+</ul>
+
+<p><strong>对比Cursor + Copilot</strong>：</p>
+<ul>
+  <li>Cursor：140元/月</li>
+  <li>Copilot：70元/月</li>
+  <li>总计：210元/月，2,520元/年</li>
+  <li>节省：170元/月，2,040元/年（81%）</li>
+</ul>
+
+<h3 id="案例3内容创作者重度使用">案例3：内容创作者（重度使用）</h3>
+
+<p><strong>使用场景</strong>：</p>
+<ul>
+  <li>每天对话：80次</li>
+  <li>文章生成：10篇</li>
+  <li>AI绘图：20张</li>
+  <li>自动化任务：20个</li>
+</ul>
+
+<p><strong>成本计算</strong>：</p>
+<ul>
+  <li>服务器：20元/月（云端）</li>
+  <li>API费用：50元/月（DeepSeek + Kimi + Claude）</li>
+  <li>绘图费用：30元/月（Gemini）</li>
+  <li>总计：100元/月，1,200元/年</li>
+</ul>
+
+<p><strong>对比ChatGPT Plus + Midjourney</strong>：</p>
+<ul>
+  <li>ChatGPT Plus：140元/月</li>
+  <li>Midjourney：70元/月</li>
+  <li>总计：210元/月，2,520元/年</li>
+  <li>节省：110元/月，1,320元/年（52%）</li>
+</ul>
+
+<hr />
+
+<h2 id="-成本决策指南">🎯 成本决策指南</h2>
+
+<h3 id="如何选择部署方式">如何选择部署方式？</h3>
+
+<p><strong>选择本地部署，如果你</strong>：</p>
+<ul>
+  <li>✅ 有Mac电脑</li>
+  <li>✅ 注重隐私安全</li>
+  <li>✅ 需要系统集成功能</li>
+  <li>✅ 想要最低成本</li>
+</ul>
+
+<p><strong>选择云端部署，如果你</strong>：</p>
+<ul>
+  <li>✅ 没有Mac或想24小时运行</li>
+  <li>✅ 需要手机随时使用</li>
+  <li>✅ 不需要本地文件访问</li>
+  <li>✅ 愿意支付服务器费用</li>
+</ul>
+
+<h3 id="如何选择模型">如何选择模型？</h3>
+
+<p><strong>DeepSeek（强烈推荐）</strong>：</p>
+<ul>
+  <li>💰 价格：0.001元/千tokens</li>
+  <li>🎯 适合：日常对话、代码生成</li>
+  <li>⭐ 性价比：★★★★★</li>
+</ul>
+
+<p><strong>Kimi</strong>：</p>
+<ul>
+  <li>💰 价格：0.003元/千tokens</li>
+  <li>🎯 适合：长文本处理、文档分析</li>
+  <li>⭐ 性价比：★★★★☆</li>
+</ul>
+
+<p><strong>Claude Sonnet</strong>：</p>
+<ul>
+  <li>💰 价格：0.015元/千tokens</li>
+  <li>🎯 适合：复杂任务、创意工作</li>
+  <li>⭐ 性价比：★★★☆☆</li>
+</ul>
+
+<p><strong>GPT-4</strong>：</p>
+<ul>
+  <li>💰 价格：0.03元/千tokens</li>
+  <li>🎯 适合：最复杂的任务</li>
+  <li>⭐ 性价比：★★☆☆☆</li>
+</ul>
+
+<hr />
+
+<h2 id="-省钱小贴士">💡 省钱小贴士</h2>
+
+<ol>
+  <li><strong>优先使用DeepSeek</strong>
+    <ul>
+      <li>日常对话完全够用</li>
+      <li>代码生成能力强</li>
+      <li>价格只有Claude的1/15</li>
+    </ul>
+  </li>
+  <li><strong>合理使用缓存</strong>
+    <ul>
+      <li>相同问题不重复问</li>
+      <li>使用历史对话记录</li>
+      <li>批量处理相似任务</li>
+    </ul>
+  </li>
+  <li><strong>定期检查费用</strong>
+    <ul>
+      <li>每周查看使用统计</li>
+      <li>及时调整使用策略</li>
+      <li>避免费用超支</li>
+    </ul>
+  </li>
+  <li><strong>使用中转API</strong>
+    <ul>
+      <li>价格比官方便宜30%-50%</li>
+      <li>国内访问速度快</li>
+      <li>统一管理更方便</li>
+    </ul>
+  </li>
+  <li><strong>选择合适的服务器</strong>
+    <ul>
+      <li>火山引擎最便宜（9.9元/月）</li>
+      <li>腾讯云最稳定（20元/月）</li>
+      <li>根据需求选择配置</li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<h2 id="-需要帮助">📞 需要帮助？</h2>
+
+<ul>
+  <li>📖 <a href="/README.html">查看完整教程</a></li>
+  <li>💬 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial/discussions">GitHub Discussions</a></li>
+  <li>🐛 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial/issues">报告问题</a></li>
+</ul>
+
+<hr />
+
+<p><strong>最后更新</strong>：2026-02-13<br />
+<strong>版本</strong>：v1.0</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

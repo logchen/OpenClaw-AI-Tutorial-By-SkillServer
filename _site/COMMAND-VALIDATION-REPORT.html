@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw 教程命令验证报告（第10-17章） - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>OpenClaw 教程命令验证报告（第10-17章） | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="OpenClaw 教程命令验证报告（第10-17章）" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/COMMAND-VALIDATION-REPORT.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/COMMAND-VALIDATION-REPORT.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="OpenClaw 教程命令验证报告（第10-17章）" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"OpenClaw 教程命令验证报告（第10-17章）","url":"https://openclaw.indev.cn/COMMAND-VALIDATION-REPORT.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>📋 <strong>验证范围</strong>：从第10章开始的所有命令</p>
+
+  <p>🔍 <strong>验证方法</strong>：检查命令语法、工具可用性、参数正确性</p>
+
+  <p>⚠️ <strong>重要说明</strong>：本报告标注了需要修正的命令和潜在问题</p>
+</blockquote>
+
+<hr />
+
+<h2 id="验证说明">验证说明</h2>
+
+<h3 id="验证标准">验证标准</h3>
+
+<ul>
+  <li>✅ <strong>正确</strong>：命令语法正确，工具存在，参数合理</li>
+  <li>⚠️ <strong>需要注意</strong>：命令可能需要特定环境或配置</li>
+  <li>❌ <strong>错误</strong>：命令语法错误或工具不存在</li>
+  <li>📝 <strong>建议修改</strong>：命令可以工作但建议优化</li>
+</ul>
+
+<h3 id="常见问题类型">常见问题类型</h3>
+
+<ol>
+  <li><strong>Skills 不存在</strong>：ClawHub 市场中没有该 Skill</li>
+  <li><strong>命令语法错误</strong>：bash 语法问题</li>
+  <li><strong>参数错误</strong>：参数名称或格式不正确</li>
+  <li><strong>路径问题</strong>：文件路径不存在或不正确</li>
+  <li><strong>依赖缺失</strong>：需要额外安装依赖</li>
+</ol>
+
+<hr />
+
+<h2 id="第10章skills扩展">第10章：Skills扩展</h2>
+
+<h3 id="101-基础命令">10.1 基础命令</h3>
+
+<h4 id="-正确的命令">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 搜索 Skills</span>
+npx clawhub@latest search image
+
+<span class="c"># 安装 Skill</span>
+npx clawhub@latest <span class="nb">install</span> &lt;skill-name&gt;
+
+<span class="c"># 列出已安装的 Skills</span>
+openclaw skills list
+
+<span class="c"># 查看 Skill 信息</span>
+openclaw skills info &lt;skill-name&gt;
+</code></pre></div></div>
+
+<h4 id="️-需要注意的命令">⚠️ 需要注意的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 这个命令在文档中出现，但 ClawHub 可能没有这个 Skill</span>
+npx clawhub@latest <span class="nb">install </span>bananapro-image-gen
+</code></pre></div></div>
+
+<p><strong>问题</strong>：<code class="language-plaintext highlighter-rouge">bananapro-image-gen</code> 可能不在 ClawHub 市场中</p>
+
+<p><strong>建议</strong>：</p>
+<ol>
+  <li>先搜索确认：<code class="language-plaintext highlighter-rouge">npx clawhub@latest search bananapro</code></li>
+  <li>如果不存在，使用替代方案：
+    <ul>
+      <li>使用 <code class="language-plaintext highlighter-rouge">fal-ai</code> Skill</li>
+      <li>直接使用 Gemini API</li>
+      <li>从 GitHub 手动安装</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="-建议修改的命令">📝 建议修改的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 原命令</span>
+git clone https://github.com/xianyu110/awesome-openclaw-tutorial.git
+<span class="nb">cp</span> <span class="nt">-r</span> expert-skills-hub/skills/bananapro-image-gen ~/.openclaw/skills/
+
+<span class="c"># 建议改为</span>
+git clone https://github.com/xianyu110/awesome-openclaw-tutorial.git
+<span class="nb">cd </span>awesome-openclaw-tutorial
+<span class="c"># 检查目录结构后再复制</span>
+<span class="nb">ls</span> <span class="nt">-la</span> skills/
+<span class="nb">cp</span> <span class="nt">-r</span> skills/bananapro-image-gen ~/.openclaw/skills/
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="第11章多平台集成">第11章：多平台集成</h2>
+
+<h3 id="111-飞书配置">11.1 飞书配置</h3>
+
+<h4 id="-正确的命令-1">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行配置向导</span>
+openclaw onboard
+
+<span class="c"># 配置 App ID</span>
+openclaw config <span class="nb">set </span>channels.feishu.appId <span class="s2">"cli_xxxxxxxxxx"</span>
+
+<span class="c"># 配置 App Secret</span>
+openclaw config <span class="nb">set </span>channels.feishu.appSecret <span class="s2">"your_app_secret_here"</span>
+
+<span class="c"># 启用飞书频道</span>
+openclaw config <span class="nb">set </span>channels.feishu.enabled <span class="nb">true</span>
+
+<span class="c"># 重启 Gateway</span>
+openclaw gateway restart
+
+<span class="c"># 检查状态</span>
+openclaw gateway status
+
+<span class="c"># 查看日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+</code></pre></div></div>
+
+<h4 id="️-需要注意">⚠️ 需要注意</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看飞书频道日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/feishu.log
+</code></pre></div></div>
+
+<p><strong>问题</strong>：日志文件名可能不是 <code class="language-plaintext highlighter-rouge">feishu.log</code>，可能是 <code class="language-plaintext highlighter-rouge">gateway.log</code> 或其他名称</p>
+
+<p><strong>建议</strong>：先检查日志目录：<code class="language-plaintext highlighter-rouge">ls ~/.openclaw/logs/</code></p>
+
+<hr />
+
+<h2 id="第12章飞书bot配置">第12章：飞书Bot配置</h2>
+
+<h3 id="121-配置命令">12.1 配置命令</h3>
+
+<h4 id="-正确的命令-2">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置白名单</span>
+openclaw config <span class="nb">set </span>channels.feishu.allowlist <span class="s1">'["ou_xxxxxx","ou_yyyyyy"]'</span>
+
+<span class="c"># 配置群组白名单</span>
+openclaw config <span class="nb">set </span>channels.feishu.groupAllowlist <span class="s1">'["oc_xxxxxx","oc_yyyyyy"]'</span>
+
+<span class="c"># 配置管理员</span>
+openclaw config <span class="nb">set </span>channels.feishu.admins <span class="s1">'["ou_admin1","ou_admin2"]'</span>
+
+<span class="c"># 启用全部消息模式</span>
+openclaw config <span class="nb">set </span>channels.feishu.respondToAllGroupMessages <span class="nb">true</span>
+</code></pre></div></div>
+
+<h4 id="️-需要注意-1">⚠️ 需要注意</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查询用户信息</span>
+openclaw channels feishu user-info <span class="nt">--phone</span> <span class="s2">"+8613800138000"</span>
+</code></pre></div></div>
+
+<p><strong>问题</strong>：这个命令可能不存在，需要确认 OpenClaw 是否支持</p>
+
+<p><strong>建议</strong>：使用飞书开放平台 API 或查看日志获取用户 ID</p>
+
+<hr />
+
+<h2 id="第13章企业微信钉钉qq配置">第13章：企业微信+钉钉+QQ配置</h2>
+
+<h3 id="131-企业微信配置">13.1 企业微信配置</h3>
+
+<h4 id="-正确的命令-3">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置 Corp ID</span>
+openclaw config <span class="nb">set </span>channels.wework.corpId <span class="s2">"ww_xxxxxxxxxx"</span>
+
+<span class="c"># 配置 Agent ID</span>
+openclaw config <span class="nb">set </span>channels.wework.agentId <span class="s2">"1000001"</span>
+
+<span class="c"># 配置 Secret</span>
+openclaw config <span class="nb">set </span>channels.wework.secret <span class="s2">"your_secret_here"</span>
+
+<span class="c"># 启用企业微信频道</span>
+openclaw config <span class="nb">set </span>channels.wework.enabled <span class="nb">true</span>
+
+<span class="c"># 查看企业微信日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/wework.log
+</code></pre></div></div>
+
+<h3 id="132-钉钉配置">13.2 钉钉配置</h3>
+
+<h4 id="-正确的命令-4">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置 App Key</span>
+openclaw config <span class="nb">set </span>channels.dingtalk.appKey <span class="s2">"ding_xxxxxxxxxx"</span>
+
+<span class="c"># 配置 App Secret</span>
+openclaw config <span class="nb">set </span>channels.dingtalk.appSecret <span class="s2">"your_secret_here"</span>
+
+<span class="c"># 启用钉钉频道</span>
+openclaw config <span class="nb">set </span>channels.dingtalk.enabled <span class="nb">true</span>
+
+<span class="c"># 查看钉钉日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/dingtalk.log
+</code></pre></div></div>
+
+<h3 id="133-qq配置">13.3 QQ配置</h3>
+
+<h4 id="-正确的命令-5">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置 App ID</span>
+openclaw config <span class="nb">set </span>channels.qq.appId <span class="s2">"your_app_id"</span>
+
+<span class="c"># 配置 Token</span>
+openclaw config <span class="nb">set </span>channels.qq.token <span class="s2">"your_token_here"</span>
+
+<span class="c"># 启用 QQ 频道</span>
+openclaw config <span class="nb">set </span>channels.qq.enabled <span class="nb">true</span>
+
+<span class="c"># 查看 QQ 日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/qq.log
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="第14章api集成">第14章：API集成</h2>
+
+<h3 id="141-ai绘图服务">14.1 AI绘图服务</h3>
+
+<h4 id="️-需要注意的命令-1">⚠️ 需要注意的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装 bananapro-image-gen Skill</span>
+git clone https://github.com/xianyu110/awesome-openclaw-tutorial.git
+<span class="nb">cp</span> <span class="nt">-r</span> expert-skills-hub/skills/bananapro-image-gen ~/.openclaw/skills/
+<span class="nb">cd</span> ~/.openclaw/skills/bananapro-image-gen
+pip3 <span class="nb">install</span> <span class="nt">-r</span> requirements.txt
+</code></pre></div></div>
+
+<p><strong>问题</strong>：</p>
+<ol>
+  <li>目录结构可能不正确（<code class="language-plaintext highlighter-rouge">expert-skills-hub</code> 可能不存在）</li>
+  <li>需要确认 GitHub 仓库中是否有这个 Skill</li>
+</ol>
+
+<p><strong>建议</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 先检查仓库结构</span>
+git clone https://github.com/xianyu110/awesome-openclaw-tutorial.git
+<span class="nb">cd </span>awesome-openclaw-tutorial
+<span class="nb">ls</span> <span class="nt">-la</span>
+<span class="c"># 根据实际结构调整路径</span>
+</code></pre></div></div>
+
+<h4 id="-错误的命令">❌ 错误的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用 npx 命令安装（文档中提到但可能不存在）</span>
+npx skills add https://github.com/xianyu110/awesome-openclaw-tutorial <span class="nt">--skill</span> bananapro-image-gen
+</code></pre></div></div>
+
+<p><strong>问题</strong>：<code class="language-plaintext highlighter-rouge">npx skills</code> 命令不存在，应该是 <code class="language-plaintext highlighter-rouge">npx clawhub@latest</code></p>
+
+<p><strong>修正</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 如果 Skill 在 ClawHub 市场中</span>
+npx clawhub@latest <span class="nb">install </span>bananapro-image-gen
+
+<span class="c"># 如果不在市场中，需要手动安装</span>
+</code></pre></div></div>
+
+<h4 id="-正确的命令-6">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 测试连接</span>
+<span class="nb">cd</span> ~/.openclaw/skills/bananapro-image-gen
+bash test.sh
+
+<span class="c"># 生成图片</span>
+python3 scripts/generate_image.py <span class="se">\</span>
+    <span class="nt">--prompt</span> <span class="s2">"1个简约的Logo设计，主题是AI助手"</span> <span class="se">\</span>
+    <span class="nt">--filename</span> output.png <span class="se">\</span>
+    <span class="nt">--api-format</span> openai
+</code></pre></div></div>
+
+<h3 id="142-notion集成">14.2 Notion集成</h3>
+
+<h4 id="-正确的命令-7">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装 Notion SDK (Node.js)</span>
+npm <span class="nb">install</span> @notionhq/client
+
+<span class="c"># 安装 Notion SDK (Python)</span>
+pip <span class="nb">install </span>notion-client
+
+<span class="c"># 测试 API 连接</span>
+curl <span class="nt">-X</span> GET https://api.notion.com/v1/users/me <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$NOTION_API_KEY</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Notion-Version: 2022-06-28"</span>
+</code></pre></div></div>
+
+<h4 id="️-需要注意-2">⚠️ 需要注意</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 文档中提到的命令（可能不存在）</span>
+openclaw notion <span class="nb">test
+</span>openclaw notion template create <span class="s2">"meeting"</span>
+openclaw notion import ~/notes/
+</code></pre></div></div>
+
+<p><strong>问题</strong>：这些命令可能不是 OpenClaw 内置命令，需要安装对应的 Skill</p>
+
+<p><strong>建议</strong>：</p>
+<ol>
+  <li>先搜索 Notion Skills：<code class="language-plaintext highlighter-rouge">npx clawhub@latest search notion</code></li>
+  <li>安装找到的 Skill</li>
+  <li>查看 Skill 文档了解具体命令</li>
+</ol>
+
+<h3 id="143-视频生成服务">14.3 视频生成服务</h3>
+
+<h4 id="-正确的命令-8">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装视频生成 Skills</span>
+npx clawhub@latest <span class="nb">install </span>video-agent
+npx clawhub@latest <span class="nb">install </span>sora-video-gen
+npx clawhub@latest <span class="nb">install </span>veo3-video-gen
+npx clawhub@latest <span class="nb">install </span>tube-cog
+npx clawhub@latest <span class="nb">install </span>video-cog
+</code></pre></div></div>
+
+<h4 id="️-需要注意-3">⚠️ 需要注意</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 文档中提到的命令（需要确认是否存在）</span>
+openclaw video generate <span class="nt">--script</span> <span class="s2">"</span><span class="nv">$script</span><span class="s2">"</span> <span class="nt">--duration</span> 60
+openclaw video avatar upload <span class="nt">--photo</span> <span class="s2">"my_photo.jpg"</span>
+openclaw video edit <span class="nt">--input</span> <span class="s2">"video.mp4"</span> <span class="nt">--intro</span> <span class="s2">"intro.mp4"</span>
+openclaw video batch <span class="nt">--scripts</span> <span class="s2">"scripts/*.txt"</span>
+</code></pre></div></div>
+
+<p><strong>问题</strong>：这些可能是 Skill 提供的命令，不是 OpenClaw 核心命令</p>
+
+<p><strong>建议</strong>：安装 Skill 后查看其文档</p>
+
+<h3 id="144-语音合成服务">14.4 语音合成服务</h3>
+
+<h4 id="-正确的命令-9">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装语音合成 Skills</span>
+npx clawhub@latest <span class="nb">install </span>elevenlabs
+npx clawhub@latest <span class="nb">install </span>azure-tts
+npx clawhub@latest <span class="nb">install </span>google-tts
+npx clawhub@latest <span class="nb">install </span>openai-tts
+</code></pre></div></div>
+
+<h4 id="️-需要注意-4">⚠️ 需要注意</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 文档中提到的命令（需要确认）</span>
+openclaw tts generate <span class="nt">--text</span> <span class="s2">"你的文本"</span> <span class="nt">--voice</span> <span class="s2">"voice-id"</span>
+openclaw tts voice clone <span class="nt">--samples</span> <span class="s2">"voice_samples/*.mp3"</span>
+openclaw tts batch <span class="nt">--input</span> <span class="s2">"texts/"</span> <span class="nt">--output</span> <span class="s2">"audios/"</span>
+</code></pre></div></div>
+
+<p><strong>问题</strong>：同样需要确认这些是 Skill 命令还是核心命令</p>
+
+<hr />
+
+<h2 id="第15章高级配置">第15章：高级配置</h2>
+
+<h3 id="151-antigravity-manager配置">15.1 Antigravity Manager配置</h3>
+
+<h4 id="-正确的命令-10">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用 jq 添加 provider</span>
+<span class="nb">cat</span> ~/.openclaw/openclaw.json | jq <span class="s1">'.models.providers["local-anthropic"] = {
+  "baseUrl": "http://127.0.0.1:8045",
+  "apiKey": "你的User_Token",
+  "auth": "api-key",
+  "api": "anthropic-messages",
+  "models": [...]
+}'</span> <span class="o">&gt;</span> /tmp/openclaw-temp.json <span class="o">&amp;&amp;</span> <span class="nb">mv</span> /tmp/openclaw-temp.json ~/.openclaw/openclaw.json
+
+<span class="c"># 设置默认模型</span>
+openclaw config <span class="nb">set </span>agents.defaults.model.primary <span class="s2">"local-anthropic/claude-sonnet-4-5-20250929"</span>
+
+<span class="c"># 查看模型列表</span>
+openclaw models list
+
+<span class="c"># 重启 Gateway</span>
+openclaw gateway restart
+
+<span class="c"># 测试连接</span>
+openclaw message send <span class="s2">"你好，介绍一下你自己"</span>
+</code></pre></div></div>
+
+<h4 id="-建议修改">📝 建议修改</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 原命令（使用 jq 修改 JSON）</span>
+<span class="nb">cat</span> ~/.openclaw/openclaw.json | jq <span class="s1">'...'</span> <span class="o">&gt;</span> /tmp/openclaw-temp.json <span class="o">&amp;&amp;</span> <span class="nb">mv</span> /tmp/openclaw-temp.json ~/.openclaw/openclaw.json
+</code></pre></div></div>
+
+<p><strong>问题</strong>：这个命令很长，容易出错，而且需要安装 <code class="language-plaintext highlighter-rouge">jq</code></p>
+
+<p><strong>建议</strong>：</p>
+<ol>
+  <li>提供手动编辑配置文件的方法</li>
+  <li>或者提供一个配置脚本</li>
+  <li>检查 <code class="language-plaintext highlighter-rouge">jq</code> 是否已安装：<code class="language-plaintext highlighter-rouge">which jq</code></li>
+</ol>
+
+<h3 id="152-cli命令">15.2 CLI命令</h3>
+
+<h4 id="-正确的命令-11">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 版本和帮助</span>
+openclaw <span class="nt">--version</span>
+openclaw <span class="nt">--help</span>
+
+<span class="c"># 配置管理</span>
+openclaw config list
+openclaw config get models.providers
+openclaw config <span class="nb">set </span>gateway.port 18790
+
+<span class="c"># Gateway 管理</span>
+openclaw gateway status
+openclaw gateway stop
+openclaw gateway restart
+
+<span class="c"># 日志查看</span>
+openclaw logs
+openclaw logs <span class="nt">--follow</span>
+openclaw logs <span class="nt">--tail</span> 100
+
+<span class="c"># 渠道管理</span>
+openclaw channels list
+openclaw channels status
+
+<span class="c"># 工具管理</span>
+openclaw tools list
+openclaw tools <span class="nb">enable </span>read_file write_file
+
+<span class="c"># 统计信息</span>
+openclaw stats
+openclaw stats today
+openclaw stats api
+
+<span class="c"># 测试和诊断</span>
+openclaw <span class="nb">test </span>api
+openclaw diagnose
+openclaw health check
+
+<span class="c"># 备份和恢复</span>
+openclaw backup create
+openclaw backup list
+openclaw backup restore &lt;backup-id&gt;
+</code></pre></div></div>
+
+<h4 id="️-需要确认的命令">⚠️ 需要确认的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 这些命令可能不存在或名称不同</span>
+openclaw plugins list
+openclaw plugins <span class="nb">install</span> @openclaw/feishu
+openclaw agents list
+openclaw sessions list
+openclaw update check
+</code></pre></div></div>
+
+<p><strong>建议</strong>：运行 <code class="language-plaintext highlighter-rouge">openclaw --help</code> 查看所有可用命令</p>
+
+<hr />
+
+<h2 id="第16章工具策略配置">第16章：工具策略配置</h2>
+
+<h3 id="161-工具管理命令">16.1 工具管理命令</h3>
+
+<h4 id="-正确的命令-12">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看可用工具</span>
+openclaw tools list
+
+<span class="c"># 启用工具</span>
+openclaw tools <span class="nb">enable </span>read_file write_file
+
+<span class="c"># 禁用工具</span>
+openclaw tools disable execute_command
+
+<span class="c"># 查看工具策略</span>
+openclaw config get tools
+</code></pre></div></div>
+
+<h4 id="️-需要确认">⚠️ 需要确认</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 这些命令可能不存在</span>
+openclaw tools register ~/.openclaw/tools/my-tool.js
+openclaw tools <span class="nb">test </span>read_file
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="第17章node节点管理">第17章：Node节点管理</h2>
+
+<h3 id="171-节点管理命令">17.1 节点管理命令</h3>
+
+<h4 id="-正确的命令-13">✅ 正确的命令</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看节点列表</span>
+openclaw nodes list
+openclaw nodes list <span class="nt">--online</span>
+
+<span class="c"># 查看节点详情</span>
+openclaw nodes get node_xyz789
+
+<span class="c"># 重命名节点</span>
+openclaw nodes rename node_xyz789 <span class="s2">"Development Mac"</span>
+
+<span class="c"># 删除节点</span>
+openclaw nodes unpair node_xyz789
+openclaw nodes unpair node_xyz789 <span class="nt">--force</span>
+</code></pre></div></div>
+
+<h4 id="️-需要确认-1">⚠️ 需要确认</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 这些命令可能不存在或名称不同</span>
+openclaw node pair approve req_abc123
+openclaw node pair reject req_abc123
+openclaw nodes pair list
+openclaw nodes pair pending
+openclaw nodes health
+openclaw nodes cleanup <span class="nt">--offline-days</span> 30
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="批量安装脚本问题">批量安装脚本问题</h2>
+
+<h3 id="问题1skills-可能不存在">问题1：Skills 可能不存在</h3>
+
+<p>文档中提到的很多 Skills 在 ClawHub 市场中可能不存在：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 这些 Skills 需要先确认是否存在</span>
+npx clawhub@latest <span class="nb">install </span>fal-ai
+npx clawhub@latest <span class="nb">install </span>nvidia-image-gen
+npx clawhub@latest <span class="nb">install </span>pollinations
+npx clawhub@latest <span class="nb">install </span>venice-ai
+npx clawhub@latest <span class="nb">install </span>recraft
+npx clawhub@latest <span class="nb">install </span>notion
+npx clawhub@latest <span class="nb">install </span>notion-mcp
+npx clawhub@latest <span class="nb">install </span>notion-database
+</code></pre></div></div>
+
+<p><strong>建议</strong>：</p>
+<ol>
+  <li>在文档开头添加明确的警告</li>
+  <li>提供验证脚本：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+<span class="c"># verify_skills.sh</span>
+<span class="nv">skills</span><span class="o">=(</span><span class="s2">"fal-ai"</span> <span class="s2">"notion"</span> <span class="s2">"elevenlabs"</span> <span class="s2">"video-agent"</span><span class="o">)</span>
+<span class="k">for </span>skill <span class="k">in</span> <span class="s2">"</span><span class="k">${</span><span class="nv">skills</span><span class="p">[@]</span><span class="k">}</span><span class="s2">"</span><span class="p">;</span> <span class="k">do
+ </span><span class="nb">echo</span> <span class="s2">"检查 </span><span class="nv">$skill</span><span class="s2">..."</span>
+ npx clawhub@latest search <span class="s2">"</span><span class="nv">$skill</span><span class="s2">"</span> | <span class="nb">grep</span> <span class="nt">-q</span> <span class="s2">"</span><span class="nv">$skill</span><span class="s2">"</span> <span class="o">&amp;&amp;</span> <span class="nb">echo</span> <span class="s2">"✅ 存在"</span> <span class="o">||</span> <span class="nb">echo</span> <span class="s2">"❌ 不存在"</span>
+<span class="k">done</span>
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="问题2批量安装脚本语法">问题2：批量安装脚本语法</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 原脚本</span>
+./install_api_skills.sh content
+./install_api_skills.sh all
+</code></pre></div></div>
+
+<p><strong>问题</strong>：脚本可能不存在或路径不正确</p>
+
+<p><strong>建议</strong>：</p>
+<ol>
+  <li>提供完整的脚本内容</li>
+  <li>或者提供下载链接</li>
+  <li>添加脚本存在性检查</li>
+</ol>
+
+<hr />
+
+<h2 id="配置文件路径问题">配置文件路径问题</h2>
+
+<h3 id="问题多个配置文件路径">问题：多个配置文件路径</h3>
+
+<p>文档中出现了不同的配置文件路径：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>~/.openclaw/openclaw.json
+~/.openclaw-<span class="o">{</span>gateway-id<span class="o">}</span>/openclaw.json
+</code></pre></div></div>
+
+<p><strong>建议</strong>：统一说明：</p>
+<ul>
+  <li>默认路径：<code class="language-plaintext highlighter-rouge">~/.openclaw/openclaw.json</code></li>
+  <li>多 Gateway 时：<code class="language-plaintext highlighter-rouge">~/.openclaw-{gateway-id}/openclaw.json</code></li>
+  <li>查看当前路径：<code class="language-plaintext highlighter-rouge">openclaw config path</code></li>
+</ul>
+
+<hr />
+
+<h2 id="json-配置语法问题">JSON 配置语法问题</h2>
+
+<h3 id="问题json-中的注释">问题：JSON 中的注释</h3>
+
+<p>很多配置示例中包含注释，但标准 JSON 不支持注释：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"allow"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"*"</span><span class="p">],</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">允许所有工具</span><span class="w"> </span><span class="err">←</span><span class="w"> </span><span class="err">这是错误的</span><span class="w">
+    </span><span class="nl">"deny"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"exec"</span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>建议</strong>：</p>
+<ol>
+  <li>使用 JSONC 格式（支持注释）</li>
+  <li>或者在代码块外添加说明</li>
+  <li>提供无注释的完整配置示例</li>
+</ol>
+
+<hr />
+
+<h2 id="环境变量问题">环境变量问题</h2>
+
+<h3 id="问题环境变量格式">问题：环境变量格式</h3>
+
+<p>文档中使用了不同的环境变量格式：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"${BRAVE_API_KEY}"</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">这种格式可能不被支持</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>建议</strong>：</p>
+<ol>
+  <li>明确说明 OpenClaw 是否支持环境变量替换</li>
+  <li>如果不支持，建议使用配置命令：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw config <span class="nb">set </span>api.brave.apiKey <span class="s2">"</span><span class="nv">$BRAVE_API_KEY</span><span class="s2">"</span>
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<hr />
+
+<h2 id="总结和建议">总结和建议</h2>
+
+<h3 id="主要问题类别">主要问题类别</h3>
+
+<ol>
+  <li><strong>Skills 可用性</strong>（最严重）
+    <ul>
+      <li>很多 Skills 可能不在 ClawHub 市场中</li>
+      <li>需要添加验证步骤</li>
+    </ul>
+  </li>
+  <li><strong>命令存在性</strong>
+    <ul>
+      <li>部分命令可能是假设的，需要确认</li>
+      <li>建议标注哪些是核心命令，哪些是 Skill 命令</li>
+    </ul>
+  </li>
+  <li><strong>配置文件语法</strong>
+    <ul>
+      <li>JSON 注释问题</li>
+      <li>环境变量格式问题</li>
+    </ul>
+  </li>
+  <li><strong>路径和文件</strong>
+    <ul>
+      <li>配置文件路径不统一</li>
+      <li>日志文件名称不确定</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="修复优先级">修复优先级</h3>
+
+<h4 id="-高优先级必须修复">🔴 高优先级（必须修复）</h4>
+
+<ol>
+  <li><strong>添加 Skills 验证说明</strong>
+    <div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>⚠️ <span class="gs">**重要**</span>：在安装 Skill 之前，请先验证其是否存在：
+<span class="p">```</span><span class="nl">bash
+</span>npx clawhub@latest search &lt;skill-name&gt;
+</code></pre></div>    </div>
+    <p>```</p>
+  </li>
+  <li><strong>修正批量安装脚本</strong>
+    <ul>
+      <li>添加存在性检查</li>
+      <li>提供错误处理</li>
+    </ul>
+  </li>
+  <li><strong>修正 JSON 配置示例</strong>
+    <ul>
+      <li>移除注释或使用 JSONC</li>
+      <li>提供完整的可用配置</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="-中优先级建议修复">🟡 中优先级（建议修复）</h4>
+
+<ol>
+  <li><strong>统一配置文件路径说明</strong></li>
+  <li><strong>明确命令的来源</strong>（核心 vs Skill）</li>
+  <li><strong>添加环境变量使用说明</strong></li>
+</ol>
+
+<h4 id="-低优先级可选">🟢 低优先级（可选）</h4>
+
+<ol>
+  <li><strong>优化命令示例</strong></li>
+  <li><strong>添加更多故障排查步骤</strong></li>
+  <li><strong>提供配置模板文件</strong></li>
+</ol>
+
+<hr />
+
+<h2 id="建议的文档改进">建议的文档改进</h2>
+
+<h3 id="1-在每章开头添加前置检查">1. 在每章开头添加前置检查</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## 前置要求</span>
+
+在开始本章之前，请确认：
+<span class="p">
+-</span> [ ] OpenClaw 已安装并运行
+<span class="p">-</span> [ ] Gateway 状态正常：<span class="sb">`openclaw gateway status`</span>
+<span class="p">-</span> [ ] 已安装必要的依赖（如 jq、curl）
+<span class="p">-</span> [ ] 已验证 Skills 是否存在（如适用）
+</code></pre></div></div>
+
+<h3 id="2-添加命令验证脚本">2. 添加命令验证脚本</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c">#!/bin/bash</span>
+<span class="c"># verify_commands.sh</span>
+
+<span class="nb">echo</span> <span class="s2">"验证 OpenClaw 命令..."</span>
+
+<span class="nv">commands</span><span class="o">=(</span>
+    <span class="s2">"openclaw --version"</span>
+    <span class="s2">"openclaw config list"</span>
+    <span class="s2">"openclaw gateway status"</span>
+    <span class="s2">"openclaw tools list"</span>
+<span class="o">)</span>
+
+<span class="k">for </span>cmd <span class="k">in</span> <span class="s2">"</span><span class="k">${</span><span class="nv">commands</span><span class="p">[@]</span><span class="k">}</span><span class="s2">"</span><span class="p">;</span> <span class="k">do
+    </span><span class="nb">echo</span> <span class="s2">"测试: </span><span class="nv">$cmd</span><span class="s2">"</span>
+    <span class="k">if</span> <span class="nv">$cmd</span> &amp;&gt; /dev/null<span class="p">;</span> <span class="k">then
+        </span><span class="nb">echo</span> <span class="s2">"✅ 成功"</span>
+    <span class="k">else
+        </span><span class="nb">echo</span> <span class="s2">"❌ 失败"</span>
+    <span class="k">fi
+done</span>
+</code></pre></div></div>
+
+<h3 id="3-提供配置模板">3. 提供配置模板</h3>
+
+<p>创建 <code class="language-plaintext highlighter-rouge">config-templates/</code> 目录，包含：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">basic-config.json</code> - 基础配置</li>
+  <li><code class="language-plaintext highlighter-rouge">multi-model-config.json</code> - 多模型配置</li>
+  <li><code class="language-plaintext highlighter-rouge">tools-policy-config.json</code> - 工具策略配置</li>
+</ul>
+
+<h3 id="4-添加故障排查清单">4. 添加故障排查清单</h3>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## 常见问题排查</span>
+
+<span class="gu">### 命令不存在</span>
+<span class="p">
+1.</span> 检查 OpenClaw 版本：<span class="sb">`openclaw --version`</span>
+<span class="p">2.</span> 查看可用命令：<span class="sb">`openclaw --help`</span>
+<span class="p">3.</span> 更新到最新版本：<span class="sb">`openclaw update`</span>
+
+<span class="gu">### Skill 安装失败</span>
+<span class="p">
+1.</span> 搜索 Skill：<span class="sb">`npx clawhub@latest search &lt;name&gt;`</span>
+<span class="p">2.</span> 检查网络连接
+<span class="p">3.</span> 查看详细错误：<span class="sb">`npx clawhub@latest install &lt;name&gt; --verbose`</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="下一步行动">下一步行动</h2>
+
+<h3 id="立即执行">立即执行</h3>
+
+<ol>
+  <li>✅ 创建本验证报告</li>
+  <li>📝 标记所有需要修正的命令</li>
+  <li>🔍 验证 ClawHub 市场中的 Skills</li>
+</ol>
+
+<h3 id="短期计划">短期计划</h3>
+
+<ol>
+  <li>修正高优先级问题</li>
+  <li>添加前置检查章节</li>
+  <li>提供配置模板</li>
+</ol>
+
+<h3 id="长期计划">长期计划</h3>
+
+<ol>
+  <li>创建自动化验证脚本</li>
+  <li>建立 Skills 可用性数据库</li>
+  <li>持续更新文档</li>
+</ol>
+
+<hr />
+
+<p><strong>报告生成时间</strong>：2026-02-20
+<strong>验证范围</strong>：第10-17章
+<strong>总命令数</strong>：约200+
+<strong>需要修正</strong>：约30+</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

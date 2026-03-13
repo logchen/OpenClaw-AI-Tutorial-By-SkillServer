@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>章节编号问题汇总 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>章节编号问题汇总 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="章节编号问题汇总" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/SECTION-NUMBERING-ISSUES.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/SECTION-NUMBERING-ISSUES.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="章节编号问题汇总" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"章节编号问题汇总","url":"https://openclaw.indev.cn/SECTION-NUMBERING-ISSUES.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h2 id="-发现的问题">📋 发现的问题</h2>
+
+<p>根据图书出版规范，章节内的二级标题不应该使用数字编号（如”1.1”、”8.1”等），应该只使用描述性标题。</p>
+
+<hr />
+
+<h2 id="-需要修复的文件">🔍 需要修复的文件</h2>
+
+<h3 id="1-第1章openclaw简介">1. 第1章：OpenClaw简介</h3>
+<p><strong>文件</strong>：<code class="language-plaintext highlighter-rouge">docs/01-basics/01-introduction.md</code></p>
+
+<p><strong>当前编号</strong>：</p>
+<ul>
+  <li>
+    <h2 id="11-什么是openclaw">1.1 什么是OpenClaw</h2>
+  </li>
+  <li>
+    <h2 id="12-为什么选择openclaw">1.2 为什么选择OpenClaw</h2>
+  </li>
+  <li>
+    <h2 id="13-openclaw-vs-主流ai工具">1.3 OpenClaw vs 主流AI工具</h2>
+  </li>
+  <li>
+    <h2 id="14-适用场景">1.4 适用场景</h2>
+  </li>
+  <li>
+    <h2 id="15-openclaw-vs-其他ai工具能力对比">1.5 OpenClaw vs 其他AI工具能力对比</h2>
+  </li>
+</ul>
+
+<p><strong>应该改为</strong>：</p>
+<ul>
+  <li>
+    <h2 id="什么是openclaw">什么是OpenClaw</h2>
+  </li>
+  <li>
+    <h2 id="为什么选择openclaw">为什么选择OpenClaw</h2>
+  </li>
+  <li>
+    <h2 id="openclaw-vs-主流ai工具">OpenClaw vs 主流AI工具</h2>
+  </li>
+  <li>
+    <h2 id="适用场景">适用场景</h2>
+  </li>
+  <li>
+    <h2 id="openclaw-vs-其他ai工具能力对比">OpenClaw vs 其他AI工具能力对比</h2>
+  </li>
+</ul>
+
+<hr />
+
+<h3 id="2-第10章skills扩展">2. 第10章：Skills扩展</h3>
+<p><strong>文件</strong>：<code class="language-plaintext highlighter-rouge">docs/03-advanced/10-skills-extension.md</code></p>
+
+<p><strong>当前编号</strong>：</p>
+<ul>
+  <li>
+    <h2 id="80-skills本质ai的操作说明书">8.0 Skills本质：AI的”操作说明书”</h2>
+  </li>
+  <li>
+    <h2 id="81-内置skills无需安装">8.1 内置Skills（无需安装）</h2>
+  </li>
+  <li>
+    <h2 id="82-clawhub技能市场">8.2 ClawHub技能市场</h2>
+  </li>
+  <li>
+    <h2 id="82-必装skills推荐重复编号">8.2 必装Skills推荐（重复编号！）</h2>
+  </li>
+  <li>
+    <h2 id="83-skills-安装方法详解">8.3 Skills 安装方法详解</h2>
+  </li>
+  <li>… 更多</li>
+</ul>
+
+<p><strong>问题</strong>：</p>
+<ol>
+  <li>使用了”8.x”编号（应该是”10.x”或者不用编号）</li>
+  <li>存在重复编号（两个8.2）</li>
+  <li>编号混乱</li>
+</ol>
+
+<p><strong>应该改为</strong>：</p>
+<ul>
+  <li>
+    <h2 id="skills本质ai的操作说明书">Skills本质：AI的”操作说明书”</h2>
+  </li>
+  <li>
+    <h2 id="内置skills无需安装">内置Skills（无需安装）</h2>
+  </li>
+  <li>
+    <h2 id="clawhub技能市场">ClawHub技能市场</h2>
+  </li>
+  <li>
+    <h2 id="必装skills推荐">必装Skills推荐</h2>
+  </li>
+  <li>
+    <h2 id="skills-安装方法详解">Skills 安装方法详解</h2>
+  </li>
+  <li>… 更多</li>
+</ul>
+
+<hr />
+
+<h3 id="3-第12章飞书bot配置">3. 第12章：飞书Bot配置</h3>
+<p><strong>文件</strong>：<code class="language-plaintext highlighter-rouge">docs/03-advanced/12-feishu-bot.md</code></p>
+
+<p><strong>当前编号</strong>：</p>
+<ul>
+  <li>
+    <h2 id="911-飞书机器人介绍">9.1.1 飞书机器人介绍</h2>
+  </li>
+  <li>
+    <h2 id="912-快速开始">9.1.2 快速开始</h2>
+  </li>
+  <li>
+    <h2 id="913-创建飞书应用">9.1.3 创建飞书应用</h2>
+  </li>
+  <li>
+    <h2 id="914-配置openclaw">9.1.4 配置OpenClaw</h2>
+  </li>
+  <li>
+    <h2 id="915-启动并测试">9.1.5 启动并测试</h2>
+  </li>
+</ul>
+
+<p><strong>问题</strong>：</p>
+<ol>
+  <li>使用了”9.1.x”编号（应该是”12.x”或者不用编号）</li>
+  <li>三级编号不符合规范</li>
+</ol>
+
+<p><strong>应该改为</strong>：</p>
+<ul>
+  <li>
+    <h2 id="飞书机器人介绍">飞书机器人介绍</h2>
+  </li>
+  <li>
+    <h2 id="快速开始">快速开始</h2>
+  </li>
+  <li>
+    <h2 id="创建飞书应用">创建飞书应用</h2>
+  </li>
+  <li>
+    <h2 id="配置openclaw">配置OpenClaw</h2>
+  </li>
+  <li>
+    <h2 id="启动并测试">启动并测试</h2>
+  </li>
+</ul>
+
+<hr />
+
+<h3 id="4-第13章企微钉钉qq配置">4. 第13章：企微+钉钉+QQ配置</h3>
+<p><strong>文件</strong>：<code class="language-plaintext highlighter-rouge">docs/03-advanced/13-wework-dingtalk-qq.md</code></p>
+
+<p><strong>当前编号</strong>：</p>
+<ul>
+  <li>
+    <h2 id="131-企业微信bot配置">13.1 企业微信Bot配置</h2>
+  </li>
+  <li>
+    <h2 id="132-钉钉bot配置">13.2 钉钉Bot配置</h2>
+  </li>
+  <li>
+    <h2 id="133-qq-bot配置">13.3 QQ Bot配置</h2>
+  </li>
+</ul>
+
+<p><strong>应该改为</strong>：</p>
+<ul>
+  <li>
+    <h2 id="企业微信bot配置">企业微信Bot配置</h2>
+  </li>
+  <li>
+    <h2 id="钉钉bot配置">钉钉Bot配置</h2>
+  </li>
+  <li>
+    <h2 id="qq-bot配置">QQ Bot配置</h2>
+  </li>
+</ul>
+
+<hr />
+
+<h3 id="5-第14章api集成">5. 第14章：API集成</h3>
+<p><strong>文件</strong>：<code class="language-plaintext highlighter-rouge">docs/03-advanced/14-api-integration.md</code></p>
+
+<p><strong>当前编号</strong>：</p>
+<ul>
+  <li>
+    <h2 id="101-ai绘图服务集成">10.1 AI绘图服务集成</h2>
+  </li>
+  <li>
+    <h2 id="102-notion数据同步封装">10.2 Notion数据同步封装</h2>
+  </li>
+  <li>
+    <h2 id="103-视频生成服务">10.3 视频生成服务</h2>
+  </li>
+  <li>
+    <h2 id="104-语音合成接入">10.4 语音合成接入</h2>
+  </li>
+</ul>
+
+<p><strong>问题</strong>：使用了”10.x”编号（应该是”14.x”或者不用编号）</p>
+
+<p><strong>应该改为</strong>：</p>
+<ul>
+  <li>
+    <h2 id="ai绘图服务集成">AI绘图服务集成</h2>
+  </li>
+  <li>
+    <h2 id="notion数据同步封装">Notion数据同步封装</h2>
+  </li>
+  <li>
+    <h2 id="视频生成服务">视频生成服务</h2>
+  </li>
+  <li>
+    <h2 id="语音合成接入">语音合成接入</h2>
+  </li>
+</ul>
+
+<hr />
+
+<h3 id="6-第15章高级配置">6. 第15章：高级配置</h3>
+<p><strong>文件</strong>：<code class="language-plaintext highlighter-rouge">docs/03-advanced/15-advanced-configuration.md</code></p>
+
+<p><strong>当前编号</strong>：</p>
+<ul>
+  <li>
+    <h2 id="111-antigravity-manager完全配置指南">11.1 Antigravity Manager完全配置指南</h2>
+  </li>
+  <li>
+    <h2 id="112-多模型切换策略">11.2 多模型切换策略</h2>
+  </li>
+  <li>
+    <h2 id="113-记忆搜索配置memory-search">11.3 记忆搜索配置（Memory Search）</h2>
+  </li>
+  <li>
+    <h2 id="114-成本优化方案">11.4 成本优化方案</h2>
+  </li>
+  <li>
+    <h2 id="115-性能调优技巧">11.5 性能调优技巧</h2>
+  </li>
+</ul>
+
+<p><strong>问题</strong>：使用了”11.x”编号（应该是”15.x”或者不用编号）</p>
+
+<p><strong>应该改为</strong>：</p>
+<ul>
+  <li>
+    <h2 id="antigravity-manager完全配置指南">Antigravity Manager完全配置指南</h2>
+  </li>
+  <li>
+    <h2 id="多模型切换策略">多模型切换策略</h2>
+  </li>
+  <li>
+    <h2 id="记忆搜索配置memory-search">记忆搜索配置（Memory Search）</h2>
+  </li>
+  <li>
+    <h2 id="成本优化方案">成本优化方案</h2>
+  </li>
+  <li>
+    <h2 id="性能调优技巧">性能调优技巧</h2>
+  </li>
+</ul>
+
+<hr />
+
+<h3 id="7-第15-18章实战案例">7. 第15-18章：实战案例</h3>
+<p><strong>文件</strong>：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">docs/04-practical-cases/15-personal-productivity.md</code></li>
+  <li><code class="language-plaintext highlighter-rouge">docs/04-practical-cases/16-advanced-automation.md</code></li>
+  <li><code class="language-plaintext highlighter-rouge">docs/04-practical-cases/17-creative-applications.md</code></li>
+  <li><code class="language-plaintext highlighter-rouge">docs/04-practical-cases/18-solo-entrepreneur-cases.md</code></li>
+</ul>
+
+<p><strong>需要检查</strong>：是否也存在类似的子编号问题</p>
+
+<hr />
+
+<h2 id="-修复方案">🎯 修复方案</h2>
+
+<h3 id="方案1完全移除子编号推荐">方案1：完全移除子编号（推荐）</h3>
+
+<p><strong>优点</strong>：</p>
+<ul>
+  <li>符合图书出版规范</li>
+  <li>简洁明了</li>
+  <li>便于维护</li>
+</ul>
+
+<p><strong>缺点</strong>：</p>
+<ul>
+  <li>失去了章节内的层次结构</li>
+</ul>
+
+<p><strong>示例</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># 第10章 Skills扩展</span>
+
+<span class="gu">## Skills本质</span>
+<span class="gu">## 内置Skills</span>
+<span class="gu">## ClawHub技能市场</span>
+<span class="gu">## 必装Skills推荐</span>
+</code></pre></div></div>
+
+<h3 id="方案2保留但统一编号">方案2：保留但统一编号</h3>
+
+<p><strong>优点</strong>：</p>
+<ul>
+  <li>保持章节内的层次结构</li>
+  <li>便于交叉引用</li>
+</ul>
+
+<p><strong>缺点</strong>：</p>
+<ul>
+  <li>不符合图书出版规范</li>
+  <li>需要大量修改</li>
+</ul>
+
+<p><strong>示例</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># 第10章 Skills扩展</span>
+
+<span class="gu">## 10.1 Skills本质</span>
+<span class="gu">## 10.2 内置Skills</span>
+<span class="gu">## 10.3 ClawHub技能市场</span>
+<span class="gu">## 10.4 必装Skills推荐</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-建议">📝 建议</h2>
+
+<p>根据之前的修复经验（第5章已经移除了子编号），建议：</p>
+
+<ol>
+  <li><strong>采用方案1</strong>：完全移除所有子编号</li>
+  <li><strong>保持一致性</strong>：所有章节使用相同的格式</li>
+  <li><strong>使用描述性标题</strong>：让标题本身就能说明内容</li>
+</ol>
+
+<hr />
+
+<h2 id="-批量修复命令">🔧 批量修复命令</h2>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 第1章</span>
+<span class="nb">sed</span> <span class="nt">-i</span> <span class="s1">''</span> <span class="s1">'s/^## 1\.\([1-5]\) /## /g'</span> docs/01-basics/01-introduction.md
+
+<span class="c"># 第10章（需要手动处理，因为编号混乱）</span>
+<span class="c"># 建议手动修复</span>
+
+<span class="c"># 第12章</span>
+<span class="nb">sed</span> <span class="nt">-i</span> <span class="s1">''</span> <span class="s1">'s/^## 9\.1\.\([1-5]\) /## /g'</span> docs/03-advanced/12-feishu-bot.md
+
+<span class="c"># 第13章</span>
+<span class="nb">sed</span> <span class="nt">-i</span> <span class="s1">''</span> <span class="s1">'s/^## 13\.\([1-3]\) /## /g'</span> docs/03-advanced/13-wework-dingtalk-qq.md
+
+<span class="c"># 第14章</span>
+<span class="nb">sed</span> <span class="nt">-i</span> <span class="s1">''</span> <span class="s1">'s/^## 10\.\([1-4]\) /## /g'</span> docs/03-advanced/14-api-integration.md
+
+<span class="c"># 第15章</span>
+<span class="nb">sed</span> <span class="nt">-i</span> <span class="s1">''</span> <span class="s1">'s/^## 11\.\([1-5]\) /## /g'</span> docs/03-advanced/15-advanced-configuration.md
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-已修复的文件">✅ 已修复的文件</h2>
+
+<ul>
+  <li>✅ 第2章：02-installation.md</li>
+  <li>✅ 第3章：03-advanced-deployment.md</li>
+  <li>✅ 第4章：04-maintenance-upgrade.md</li>
+  <li>✅ 第5章：05-quick-start.md</li>
+  <li>✅ 第6章：06-file-management.md</li>
+  <li>✅ 第7章：07-knowledge-management.md</li>
+  <li>✅ 第8章：08-schedule-management.md</li>
+  <li>✅ 第9章：09-automation-workflow.md</li>
+</ul>
+
+<hr />
+
+<h2 id="️-待修复的文件">⚠️ 待修复的文件</h2>
+
+<ul>
+  <li>⚠️ 第1章：01-introduction.md</li>
+  <li>⚠️ 第10章：10-skills-extension.md（编号混乱，需要手动处理）</li>
+  <li>⚠️ 第12章：12-feishu-bot.md</li>
+  <li>⚠️ 第13章：13-wework-dingtalk-qq.md</li>
+  <li>⚠️ 第14章：14-api-integration.md</li>
+  <li>⚠️ 第15章：15-advanced-configuration.md</li>
+  <li>⚠️ 第15-18章：实战案例（待检查）</li>
+</ul>
+
+<hr />
+
+<p><strong>创建时间</strong>：2026-02-17<br />
+<strong>状态</strong>：待修复<br />
+<strong>优先级</strong>：P1（中优先级）</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

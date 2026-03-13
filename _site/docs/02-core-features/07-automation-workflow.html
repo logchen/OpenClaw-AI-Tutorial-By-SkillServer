@@ -1,0 +1,1606 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第7章 自动化工作流 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第7章 自动化工作流 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第7章 自动化工作流" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/docs/02-core-features/07-automation-workflow.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/docs/02-core-features/07-automation-workflow.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第7章 自动化工作流" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第7章 自动化工作流","url":"https://openclaw.indev.cn/docs/02-core-features/07-automation-workflow.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>💡 <strong>本章目标</strong>：学会使用 OpenClaw构建自动化工作流，实现定时任务、网站监控、日报推送和循环任务配置。</p>
+</blockquote>
+
+<h2 id="-本章内容">🤖 本章内容</h2>
+
+<ul>
+  <li>7.1 定时任务设置</li>
+  <li>7.2 网站监控实战</li>
+  <li>7.3 日报自动推送</li>
+  <li>7.4 循环任务配置</li>
+</ul>
+
+<hr />
+
+<h2 id="71-定时任务设置">7.1 定时任务设置</h2>
+
+<h3 id="711-什么是定时任务">7.1.1 什么是定时任务</h3>
+
+<p><strong>定义</strong>：
+定时任务是指在指定时间自动执行的任务，无需人工干预。</p>
+
+<p><strong>OpenClaw的独特优势</strong>：</p>
+<ul>
+  <li>✅ <strong>心跳机制</strong>：可以主动发起对话</li>
+  <li>✅ <strong>智能调度</strong>：自动管理任务执行</li>
+  <li>✅ <strong>灵活配置</strong>：支持多种时间模式</li>
+  <li>✅ <strong>可靠执行</strong>：失败自动重试</li>
+</ul>
+
+<p>OpenClaw 与其他 AI 工具在自动化能力上的对比如表 7-1 所示。</p>
+
+<p><strong>表 7-1 OpenClaw 与其他 AI 工具自动化能力对比</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>特性</th>
+      <th>OpenClaw</th>
+      <th>ChatGPT</th>
+      <th>Claude</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>主动对话</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>定时任务</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>本地执行</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+    <tr>
+      <td>系统操作</td>
+      <td>✅</td>
+      <td>❌</td>
+      <td>❌</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="712-心跳机制原理">7.1.2 心跳机制原理</h3>
+
+<p><strong>OpenClaw的心跳机制</strong>：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌─────────────┐
+│  OpenClaw   │
+│   守护进程   │
+└──────┬──────┘
+       │
+       ├─ 每分钟检查一次
+       ├─ 匹配定时任务
+       ├─ 执行任务逻辑
+       └─ 发送消息/执行操作
+</code></pre></div></div>
+
+<p><strong>工作流程</strong>：</p>
+<ol>
+  <li>OpenClaw后台运行</li>
+  <li>每分钟检查任务列表</li>
+  <li>到达设定时间时触发</li>
+  <li>执行任务并发送结果</li>
+  <li>记录执行日志</li>
+</ol>
+
+<h3 id="713-实战案例1简单提醒">7.1.3 实战案例1：简单提醒</h3>
+
+<p><strong>场景</strong>：你想在每天早上8点收到一条问候消息。</p>
+
+<p><strong>OpenClaw操作</strong>：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你：帮我设置1个定时提醒：
+每天早上8点，发送早安问候
+
+OpenClaw：好的，我来设置定时提醒！
+
+⏰ 定时任务详情：
+- 任务名称：早安问候
+- 执行时间：每天 08:00
+- 任务内容：发送早安消息
+- 推送方式：飞书消息
+
+任务预览：
+"☀️ 早安！新的一天开始了！
+今天是2026年2月10日，星期二
+天气：晴，15-25°C
+今日提醒：
+- 10:00 团队周会
+- 14:00 客户拜访
+- 16:00 项目复盘
+
+加油，祝你今天工作顺利！💪"
+
+已设置定时任务 ✅
+首次执行：明天 08:00
+</code></pre></div></div>
+
+<p><img src="https://upload.maynor1024.live/file/1770910047044_image-20260212232722747.png" alt="image-20260212232722747" /></p>
+
+<p><strong>第二天早上8点</strong>：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>OpenClaw：☀️ 早安！新的一天开始了！
+
+今天是2026年2月11日，星期三
+天气：晴，15-25°C
+
+📅 今日日程：
+- 10:00 团队周会（会议室A）
+- 14:00 客户拜访（客户公司）
+- 16:00 项目复盘（线上会议）
+
+✅ 待办事项：
+- 完成项目报告
+- 回复客户邮件
+- 准备周会材料
+
+💡 今日建议：
+- 提前准备客户拜访材料
+- 预留路上时间（约30分钟）
+
+加油，祝你今天工作顺利！💪
+</code></pre></div></div>
+
+<h3 id="714-实战案例2每周报告">7.1.4 实战案例2：每周报告</h3>
+
+<p><strong>场景</strong>：你想每周五下午5点收到本周工作总结。</p>
+
+<p><strong>OpenClaw操作</strong>：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你：帮我设置每周五下午5点，
+生成本周工作总结并发送给我
+
+OpenClaw：好的，我来设置周报任务！
+
+⏰ 定时任务详情：
+- 任务名称：周报生成
+- 执行时间：每周五 17:00
+- 任务内容：生成本周工作总结
+- 推送方式：飞书消息 + 邮件
+
+报告内容：
+1. 本周完成的任务
+2. 本周参加的会议
+3. 本周学习的内容
+4. 下周计划
+5. 需要关注的事项
+
+数据来源：
+- 日历事件
+- 备忘录笔记
+- 任务完成记录
+
+已设置定时任务 ✅
+首次执行：本周五 17:00
+</code></pre></div></div>
+
+<p><strong>周五下午5点</strong>：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>OpenClaw：📊 本周工作总结（2026-02-10 至 2026-02-14）
+
+## 📋 完成任务（8项）
+✅ 完成产品需求文档
+✅ 完成技术方案设计
+✅ 完成代码审查（3次）
+✅ 完成客户拜访（2次）
+✅ 完成团队分享
+✅ 完成项目复盘
+✅ 完成周报撰写
+✅ 完成学习笔记整理
+
+## 📅 参加会议（12场）
+- 团队周会：2次
+- 项目讨论：4次
+- 客户拜访：2次
+- 技术分享：2次
+- 项目复盘：2次
+
+## 📚 学习内容
+- 阅读技术文章：5篇
+- 学习新技术：React 19
+- 完成课程：2节
+
+## 📝 下周计划
+- 完成产品原型设计
+- 开始开发工作
+- 准备技术分享
+- 客户需求调研
+
+## ⚠️ 需要关注
+- 项目进度略有延迟
+- 需要增加开发资源
+- 客户需求需要确认
+
+已发送到：
+- 飞书消息 ✅
+- 邮箱 ✅
+</code></pre></div></div>
+
+<h3 id="715-实战案例3每月总结">7.1.5 实战案例3：每月总结</h3>
+
+<p><strong>场景</strong>：你想每月最后一天生成月度总结。</p>
+
+<p><strong>OpenClaw操作</strong>：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你：帮我设置每月最后一天晚上8点，
+生成月度总结
+
+OpenClaw：好的，我来设置月报任务！
+
+⏰ 定时任务详情：
+- 任务名称：月度总结
+- 执行时间：每月最后一天 20:00
+- 任务内容：生成月度工作总结
+- 推送方式：飞书消息 + 邮件 + 备忘录
+
+报告内容：
+1. 月度目标完成情况
+2. 重要项目进展
+3. 个人成长与学习
+4. 数据统计分析
+5. 下月计划与目标
+
+已设置定时任务 ✅
+首次执行：2026-02-28 20:00
+</code></pre></div></div>
+
+<h3 id="716-cron表达式详解">7.1.6 Cron表达式详解</h3>
+
+<p><strong>什么是Cron表达式</strong>：</p>
+
+<p>Cron表达式是一种时间表达式，用于精确控制任务执行时间。</p>
+
+<p><strong>基本格式</strong>：</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>分钟 小时 日期 月份 星期
+
+* * * * *
+│ │ │ │ │
+│ │ │ │ └─ 星期 (0-7, 0和7都表示周日)
+│ │ │ └─── 月份 (1-12)
+│ │ └───── 日期 (1-31)
+│ └─────── 小时 (0-23)
+└───────── 分钟 (0-59)
+</code></pre></div></div>
+
+<p><strong>常用示例</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 每天早上8点</span>
+0 8 <span class="k">*</span> <span class="k">*</span> <span class="k">*</span>
+
+<span class="c"># 每周一上午10点</span>
+0 10 <span class="k">*</span> <span class="k">*</span> 1
+
+<span class="c"># 每月1号上午9点</span>
+0 9 1 <span class="k">*</span> <span class="k">*</span>
+
+<span class="c"># 每天中午12点和下午6点</span>
+0 12,18 <span class="k">*</span> <span class="k">*</span> <span class="k">*</span>
+
+<span class="c"># 每小时执行一次</span>
+0 <span class="k">*</span> <span class="k">*</span> <span class="k">*</span> <span class="k">*</span>
+
+<span class="c"># 每30分钟执行一次</span>
+<span class="k">*</span>/30 <span class="k">*</span> <span class="k">*</span> <span class="k">*</span> <span class="k">*</span>
+
+<span class="c"># 工作日早上9点</span>
+0 9 <span class="k">*</span> <span class="k">*</span> 1-5
+
+<span class="c"># 周末上午10点</span>
+0 10 <span class="k">*</span> <span class="k">*</span> 0,6
+<span class="sb">```</span>text
+<span class="k">**</span>OpenClaw使用Cron<span class="k">**</span>：
+
+</code></pre></div></div>
+<p>你：帮我设置1个定时任务：
+每天早上8点、中午12点、晚上8点提醒我喝水</p>
+
+<p>OpenClaw：好的，我来设置！</p>
+
+<p>⏰ Cron表达式：0 8,12,20 * * *</p>
+
+<p>解释：</p>
+<ul>
+  <li>0：在整点执行</li>
+  <li>8,12,20：早上8点、中午12点、晚上8点</li>
+  <li>
+    <ul>
+      <li>
+        <ul>
+          <li>*：每天、每月、每周</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+</ul>
+
+<p>任务内容：
+“💧 该喝水了！
+保持每天8杯水，身体更健康！
+今天已喝：[X]杯”</p>
+
+<p>已设置定时任务 ✅</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>---
+
+## 7.2 网站监控实战
+
+### 7.2.1 为什么需要网站监控
+
+**常见需求**：
+
+1. **技术博客更新**
+   - 关注的博主发新文章
+   - 及时学习新知识
+
+2. **产品价格变化**
+   - 电商商品降价
+   - 及时购买省钱
+
+3. **招聘信息更新**
+   - 心仪公司发布职位
+   - 第一时间投递
+
+4. **新闻资讯监控**
+   - 行业动态更新
+   - 及时了解趋势
+
+5. **开源项目更新**
+   - GitHub项目发布新版本
+   - 及时跟进学习
+
+**传统做法**：
+- 手动定期检查
+- 容易遗漏
+- 效率低下
+
+**OpenClaw做法**：
+- 自动监控
+- 实时通知
+- 高效便捷
+
+### 7.2.2 网站变化检测原理
+
+**OpenClaw的监控机制**：
+
+</code></pre></div></div>
+<p>定时检查 → 抓取网页 → 对比变化 → 发送通知</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**检测方式**：
+
+1. **全文对比**
+   - 检测整个页面变化
+   - 适合小型页面
+
+2. **关键内容对比**
+   - 只检测特定区域
+   - 适合大型页面
+
+3. **RSS订阅**
+   - 使用RSS源
+   - 最稳定可靠
+
+### 7.2.3 实战案例1：博客更新监控
+
+**场景**：你想监控某个技术博客的更新。
+
+**OpenClaw操作**：
+
+</code></pre></div></div>
+<p>你：帮我监控这个博客的更新：
+https://example-blog.com
+每天检查2次，有新文章就通知我</p>
+
+<p>OpenClaw：好的，我来设置博客监控！</p>
+
+<p>🔍 监控配置：</p>
+<ul>
+  <li>网站：https://example-blog.com</li>
+  <li>检查频率：每天2次（09:00, 18:00）</li>
+  <li>监控内容：新文章标题和链接</li>
+  <li>通知方式：飞书消息</li>
+</ul>
+
+<p>监控规则：</p>
+<ul>
+  <li>检测文章列表变化</li>
+  <li>提取新文章信息</li>
+  <li>生成摘要</li>
+  <li>发送通知</li>
+</ul>
+
+<p>已设置监控任务 ✅
+首次检查：明天 09:00</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>![image-20260212232752122](https://upload.maynor1024.live/file/1770910079191_image-20260212232752122.png)
+
+**发现更新时**：
+
+</code></pre></div></div>
+<p>OpenClaw：📰 博客更新提醒！</p>
+
+<p>网站：Example Blog
+检查时间：2026-02-11 09:00</p>
+
+<p>🆕 发现1篇新文章：</p>
+
+<p>标题：《React 19新特性详解》
+作者：张三
+发布时间：2026-02-10 20:00
+链接：https://example-blog.com/react-19</p>
+
+<p>文章摘要：
+React 19带来了多项重要更新，包括：</p>
+<ol>
+  <li>新的编译器优化</li>
+  <li>改进的并发渲染</li>
+  <li>更好的TypeScript支持
+…</li>
+</ol>
+
+<p>阅读时长：约10分钟
+推荐指数：⭐⭐⭐⭐⭐</p>
+
+<p>是否保存到备忘录？</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 7.2.4 实战案例2：产品价格监控
+
+**场景**：你想买1个商品，等它降价时购买。
+
+**OpenClaw操作**：
+
+</code></pre></div></div>
+<p>你：帮我监控这个商品的价格：
+https://shop.com/product/12345
+目标价格：低于500元就通知我</p>
+
+<p>OpenClaw：好的，我来设置价格监控！</p>
+
+<p>🔍 监控配置：</p>
+<ul>
+  <li>商品：iPhone 15 Pro</li>
+  <li>当前价格：¥5999</li>
+  <li>目标价格：≤ ¥5000</li>
+  <li>检查频率：每小时一次</li>
+  <li>通知方式：飞书消息 + 短信</li>
+</ul>
+
+<p>价格历史：</p>
+<ul>
+  <li>最高价：¥6999（2026-01-01）</li>
+  <li>最低价：¥5499（2026-01-20）</li>
+  <li>平均价：¥5899</li>
+</ul>
+
+<p>预测：
+根据历史数据，预计2周内可能降至目标价格</p>
+
+<p>已设置监控任务 ✅</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**价格达到目标时**：
+
+</code></pre></div></div>
+<p>OpenClaw：🎉 价格提醒！</p>
+
+<p>商品：iPhone 15 Pro
+当前价格：¥4999 ✅</p>
+
+<p>价格变化：</p>
+<ul>
+  <li>原价：¥5999</li>
+  <li>现价：¥4999</li>
+  <li>降价：¥1000（16.7%）</li>
+</ul>
+
+<p>购买建议：
+✅ 已达到目标价格
+✅ 近期最低价
+✅ 建议立即购买</p>
+
+<p>购买链接：https://shop.com/product/12345</p>
+
+<p>是否需要我帮你下单？</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 7.2.5 实战案例3：招聘信息监控
+
+**场景**：你想关注某公司的招聘信息。
+
+**OpenClaw操作**：
+
+</code></pre></div></div>
+<p>你：帮我监控这个公司的招聘页面：
+https://company.com/careers
+关键词：前端工程师、React
+有匹配的职位就通知我</p>
+
+<p>OpenClaw：好的，我来设置招聘监控！</p>
+
+<p>🔍 监控配置：</p>
+<ul>
+  <li>公司：Example Company</li>
+  <li>页面：https://company.com/careers</li>
+  <li>关键词：前端工程师、React</li>
+  <li>检查频率：每天3次（09:00, 14:00, 20:00）</li>
+  <li>通知方式：飞书消息 + 邮件</li>
+</ul>
+
+<p>当前职位：</p>
+<ul>
+  <li>后端工程师（3个）</li>
+  <li>产品经理（2个）</li>
+  <li>UI设计师（1个）</li>
+</ul>
+
+<p>暂无匹配职位，持续监控中…</p>
+
+<p>已设置监控任务 ✅</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**发现匹配职位时**：
+
+</code></pre></div></div>
+<p>OpenClaw：💼 招聘信息提醒！</p>
+
+<p>公司：Example Company
+检查时间：2026-02-11 14:00</p>
+
+<p>🆕 发现1个匹配职位：</p>
+
+<p>职位：高级前端工程师
+技术栈：React、TypeScript、Next.js
+薪资：25k-40k
+地点：北京
+经验：3-5年</p>
+
+<p>职位要求：
+✅ 精通React和TypeScript
+✅ 熟悉Next.js框架
+✅ 有大型项目经验
+✅ 良好的代码规范</p>
+
+<p>职位亮点：</p>
+<ul>
+  <li>弹性工作制</li>
+  <li>股票期权</li>
+  <li>技术氛围好</li>
+  <li>成长空间大</li>
+</ul>
+
+<p>发布时间：2小时前
+申请人数：12人</p>
+
+<p>建议：
+⚡ 职位刚发布，建议尽快投递
+⚡ 已帮你准备好简历</p>
+
+<p>是否立即投递？</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 7.2.6 监控频率优化
+
+不同类型的监控任务需要不同的检查频率，如表 7-2 所示。
+
+**表 7-2 不同监控类型的推荐频率**
+
+| 监控类型 | 推荐频率 | 理由 |
+|---------|---------|------|
+| 博客更新 | 每天2次 | 更新不频繁 |
+| 新闻资讯 | 每小时1次 | 更新较频繁 |
+| 价格监控 | 每小时1次 | 价格变化快 |
+| 招聘信息 | 每天3次 | 更新适中 |
+| GitHub更新 | 每天1次 | 更新不频繁 |
+
+**注意事项**：
+
+</code></pre></div></div>
+<p>⚠️ 避免过度监控：</p>
+<ul>
+  <li>频率过高可能被网站封禁</li>
+  <li>消耗过多资源</li>
+  <li>产生大量无用通知</li>
+</ul>
+
+<p>✅ 推荐做法：</p>
+<ul>
+  <li>根据网站更新频率调整</li>
+  <li>使用RSS源（如果有）</li>
+  <li>设置合理的检查间隔</li>
+  <li>添加随机延迟
+```text
+—</li>
+</ul>
+
+<h2 id="73-日报自动推送">7.3 日报自动推送</h2>
+
+<h3 id="731-为什么需要日报">7.3.1 为什么需要日报</h3>
+
+<p><strong>日报的价值</strong>：</p>
+
+<ol>
+  <li><strong>信息聚合</strong>
+    <ul>
+      <li>一次性获取所有重要信息</li>
+      <li>节省时间</li>
+    </ul>
+  </li>
+  <li><strong>保持更新</strong>
+    <ul>
+      <li>及时了解行业动态</li>
+      <li>不错过重要信息</li>
+    </ul>
+  </li>
+  <li><strong>知识积累</strong>
+    <ul>
+      <li>系统化学习</li>
+      <li>形成知识体系</li>
+    </ul>
+  </li>
+  <li><strong>工作规划</strong>
+    <ul>
+      <li>了解今日安排</li>
+      <li>提前做好准备</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="732-日报内容设计">7.3.2 日报内容设计</h3>
+
+<p><strong>一份好的日报应该包含</strong>：</p>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># AI行业日报（2026-02-11）</span>
+
+<span class="gu">## 📰 今日要闻（3-5条）</span>
+<span class="p">-</span> 重要新闻
+<span class="p">-</span> 行业动态
+<span class="p">-</span> 技术突破
+
+<span class="gu">## 🔥 热门话题（3-5个）</span>
+<span class="p">-</span> 社区讨论
+<span class="p">-</span> 技术趋势
+<span class="p">-</span> 产品发布
+
+<span class="gu">## 📚 精选文章（3-5篇）</span>
+<span class="p">-</span> 技术教程
+<span class="p">-</span> 深度分析
+<span class="p">-</span> 实战案例
+
+<span class="gu">## 🛠️ 开源项目（2-3个）</span>
+<span class="p">-</span> 新项目推荐
+<span class="p">-</span> 项目更新
+<span class="p">-</span> 实用工具
+
+<span class="gu">## 📅 今日日程</span>
+<span class="p">-</span> 会议安排
+<span class="p">-</span> 任务提醒
+<span class="p">-</span> 重要事项
+
+<span class="gu">## 💡 每日一句</span>
+<span class="p">-</span> 励志名言
+<span class="p">-</span> 技术感悟
+<span class="p">```</span><span class="nl">text
+</span>### 7.3.3 实战案例1：AI行业日报
+
+**OpenClaw操作**：
+
+</code></pre></div></div>
+<p>你：帮我设置AI行业日报，
+每天早上8点推送，内容包括：</p>
+<ul>
+  <li>AI新闻（5条）</li>
+  <li>热门GitHub项目（3个）</li>
+  <li>精选技术文章（3篇）</li>
+  <li>今日日程</li>
+</ul>
+
+<p>OpenClaw：好的，我来设置AI日报！</p>
+
+<p>⏰ 定时任务详情：</p>
+<ul>
+  <li>任务名称：AI行业日报</li>
+  <li>执行时间：每天 08:00</li>
+  <li>推送方式：飞书云文档</li>
+  <li>数据来源：
+    <ul>
+      <li>Hacker News</li>
+      <li>GitHub Trending</li>
+      <li>技术博客RSS</li>
+      <li>个人日历</li>
+    </ul>
+  </li>
+</ul>
+
+<p>已设置定时任务 ✅
+首次推送：明天 08:00</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>![设置日报推送](https://upload.maynor1024.live/file/1770176303922_image_25.jpg)
+
+**第二天早上8点**：
+
+![日报推送示例](https://upload.maynor1024.live/file/1770176310383_image_27.jpg)
+
+</code></pre></div></div>
+<p>OpenClaw：📊 AI行业日报（2026-02-11）</p>
+
+<h2 id="-今日要闻">📰 今日要闻</h2>
+
+<ol>
+  <li><strong>OpenAI发布GPT-5预览版</strong>
+    <ul>
+      <li>性能提升50%</li>
+      <li>支持更长上下文</li>
+      <li>来源：OpenAI Blog</li>
+    </ul>
+  </li>
+  <li><strong>Google Gemini 3.0正式发布</strong>
+    <ul>
+      <li>多模态能力增强</li>
+      <li>免费额度提升</li>
+      <li>来源：Google AI Blog</li>
+    </ul>
+  </li>
+  <li><strong>Meta开源新一代LLaMA模型</strong>
+    <ul>
+      <li>参数规模达700B</li>
+      <li>性能接近GPT-4</li>
+      <li>来源：Meta AI</li>
+    </ul>
+  </li>
+  <li><strong>Anthropic推出Claude Code</strong>
+    <ul>
+      <li>专注代码生成</li>
+      <li>集成VSCode</li>
+      <li>来源：Anthropic</li>
+    </ul>
+  </li>
+  <li><strong>DeepMind突破蛋白质折叠难题</strong>
+    <ul>
+      <li>AlphaFold 3发布</li>
+      <li>准确率提升至95%</li>
+      <li>来源：Nature</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="-热门github项目">🔥 热门GitHub项目</h2>
+
+<ol>
+  <li><strong>awesome-ai-tools</strong> ⭐ 15.2k
+    <ul>
+      <li>AI工具集合</li>
+      <li>每日更新</li>
+      <li>链接：github.com/…</li>
+    </ul>
+  </li>
+  <li><strong>llama-cpp</strong> ⭐ 8.5k
+    <ul>
+      <li>本地运行大模型</li>
+      <li>性能优化</li>
+      <li>链接：github.com/…</li>
+    </ul>
+  </li>
+  <li><strong>chatgpt-web</strong> ⭐ 12.3k
+    <ul>
+      <li>ChatGPT网页版</li>
+      <li>开源免费</li>
+      <li>链接：github.com/…</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="-精选文章">📚 精选文章</h2>
+
+<ol>
+  <li><strong>《大模型提示词工程实战》</strong>
+    <ul>
+      <li>作者：张三</li>
+      <li>阅读时长：15分钟</li>
+      <li>推荐指数：⭐⭐⭐⭐⭐</li>
+    </ul>
+  </li>
+  <li><strong>《如何用AI提升工作效率》</strong>
+    <ul>
+      <li>作者：李四</li>
+      <li>阅读时长：10分钟</li>
+      <li>推荐指数：⭐⭐⭐⭐</li>
+    </ul>
+  </li>
+  <li><strong>《OpenClaw实战指南》</strong>
+    <ul>
+      <li>作者：王五</li>
+      <li>阅读时长：20分钟</li>
+      <li>推荐指数：⭐⭐⭐⭐⭐</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="-今日日程">📅 今日日程</h2>
+
+<ul>
+  <li>10:00 团队周会（会议室A）</li>
+  <li>14:00 客户拜访（客户公司）</li>
+  <li>16:00 项目复盘（线上会议）</li>
+</ul>
+
+<h2 id="-每日一句">💡 每日一句</h2>
+
+<p>“AI不会取代你，但会用AI的人会取代你。”</p>
+
+<hr />
+
+<p>完整日报已保存到：飞书云文档 &gt; AI日报 &gt; 2026-02-11</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 7.3.4 实战案例2：技术资讯日报
+
+**场景**：你是前端开发者，想每天了解前端技术动态。
+
+**OpenClaw操作**：
+
+</code></pre></div></div>
+<p>你：帮我设置前端技术日报，
+每天早上9点推送，内容包括：</p>
+<ul>
+  <li>React/Vue/Angular最新动态</li>
+  <li>前端工具和库更新</li>
+  <li>技术文章推荐</li>
+  <li>Stack Overflow热门问题</li>
+</ul>
+
+<p>OpenClaw：好的，我来设置前端日报！</p>
+
+<p>⏰ 定时任务详情：</p>
+<ul>
+  <li>任务名称：前端技术日报</li>
+  <li>执行时间：每天 09:00</li>
+  <li>推送方式：飞书消息</li>
+  <li>数据来源：
+    <ul>
+      <li>GitHub Trending (JavaScript)</li>
+      <li>Dev.to前端标签</li>
+      <li>Medium前端专栏</li>
+      <li>Stack Overflow</li>
+    </ul>
+  </li>
+</ul>
+
+<p>已设置定时任务 ✅</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 7.3.5 实战案例3：个人工作日报
+
+**场景**：你想每天晚上收到今日工作总结。
+
+**OpenClaw操作**：
+
+</code></pre></div></div>
+<p>你：帮我设置个人工作日报，
+每天晚上8点推送，内容包括：</p>
+<ul>
+  <li>今日完成的任务</li>
+  <li>今日参加的会议</li>
+  <li>今日学习的内容</li>
+  <li>明日待办事项</li>
+</ul>
+
+<p>OpenClaw：好的，我来设置工作日报！</p>
+
+<p>⏰ 定时任务详情：</p>
+<ul>
+  <li>任务名称：个人工作日报</li>
+  <li>执行时间：每天 20:00</li>
+  <li>推送方式：飞书消息 + 备忘录</li>
+  <li>数据来源：
+    <ul>
+      <li>日历事件</li>
+      <li>任务完成记录</li>
+      <li>备忘录笔记</li>
+      <li>学习记录</li>
+    </ul>
+  </li>
+</ul>
+
+<p>已设置定时任务 ✅</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**晚上8点推送**：
+
+</code></pre></div></div>
+<p>OpenClaw：📊 今日工作总结（2026-02-11）</p>
+
+<h2 id="-完成任务5项">✅ 完成任务（5项）</h2>
+<ul>
+  <li>完成产品需求文档</li>
+  <li>完成代码审查</li>
+  <li>完成客户拜访</li>
+  <li>完成技术分享</li>
+  <li>完成学习笔记</li>
+</ul>
+
+<h2 id="-参加会议3场">📅 参加会议（3场）</h2>
+<ul>
+  <li>10:00 团队周会（1小时）</li>
+  <li>14:00 客户拜访（1.5小时）</li>
+  <li>16:00 项目复盘（1小时）</li>
+</ul>
+
+<h2 id="-学习内容">📚 学习内容</h2>
+<ul>
+  <li>阅读《React 19新特性》</li>
+  <li>学习Next.js 14</li>
+  <li>完成TypeScript练习</li>
+</ul>
+
+<h2 id="-明日待办">📝 明日待办</h2>
+<ul>
+  <li>完成产品原型设计</li>
+  <li>准备技术分享PPT</li>
+  <li>回复客户邮件</li>
+  <li>代码重构</li>
+</ul>
+
+<h2 id="-今日数据">📊 今日数据</h2>
+<ul>
+  <li>工作时长：8小时</li>
+  <li>会议时长：3.5小时</li>
+  <li>专注时长：4.5小时</li>
+  <li>学习时长：1小时</li>
+</ul>
+
+<h2 id="-今日感悟">💭 今日感悟</h2>
+<p>今天效率不错，完成了预定的所有任务。
+明天继续加油！💪</p>
+
+<p>已保存到备忘录 ✅</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 7.3.6 推送渠道选择
+
+不同的推送渠道各有优劣，如表 7-3 所示。
+
+**表 7-3 不同推送渠道对比**
+
+| 推送方式 | 优势 | 劣势 | 适合场景 |
+|---------|------|------|----------|
+| **飞书消息** | 即时、便捷 | 容易被忽略 | 紧急提醒 |
+| **飞书云文档** | 结构化、可搜索 | 需要打开 | 详细报告 |
+| **邮件** | 正式、存档 | 不够即时 | 重要通知 |
+| **备忘录** | 跨设备同步 | 不够醒目 | 长期保存 |
+| **企业微信** | 工作场景 | 需要配置 | 团队协作 |
+
+**推荐组合**：
+
+</code></pre></div></div>
+<p>日常提醒：飞书消息
+详细报告：飞书云文档
+重要通知：飞书消息 + 邮件
+长期保存：备忘录
+团队分享：企业微信</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>---
+
+## 7.4 循环任务配置
+
+### 7.4.1 什么是循环任务
+
+**定义**：
+循环任务是指按照一定规律重复执行的任务。
+
+定时任务与循环任务的区别如表 7-4 所示。
+
+**表 7-4 定时任务与循环任务对比**
+
+| 特性 | 定时任务 | 循环任务 |
+|------|---------|---------|
+| 执行时间 | 固定时间点 | 固定间隔 |
+| 示例 | 每天8点 | 每隔2小时 |
+| 适用场景 | 日报、提醒 | 监控、检查 |
+
+### 7.4.2 循环任务类型
+
+**类型1：固定间隔**
+</code></pre></div></div>
+<p>每隔X分钟/小时/天执行一次</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**类型2：条件触发**
+</code></pre></div></div>
+<p>当满足某个条件时执行</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**类型3：依赖任务**
+</code></pre></div></div>
+<p>任务A完成后执行任务B</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 7.4.3 实战案例1：数据备份
+
+**场景**：你想每隔6小时备份一次重要数据。
+
+**OpenClaw操作**：
+
+</code></pre></div></div>
+<p>你：帮我设置数据备份任务，
+每隔6小时备份一次备忘录和日历</p>
+
+<p>OpenClaw：好的，我来设置备份任务！</p>
+
+<p>⏰ 循环任务详情：</p>
+<ul>
+  <li>任务名称：数据备份</li>
+  <li>执行间隔：每6小时</li>
+  <li>执行时间：00:00, 06:00, 12:00, 18:00</li>
+  <li>备份内容：
+    <ul>
+      <li>备忘录（所有笔记）</li>
+      <li>日历（所有事件）</li>
+      <li>任务列表</li>
+    </ul>
+  </li>
+  <li>备份位置：~/Documents/Backups/</li>
+</ul>
+
+<p>备份策略：</p>
+<ul>
+  <li>保留最近7天的备份</li>
+  <li>自动压缩</li>
+  <li>加密存储</li>
+</ul>
+
+<p>已设置循环任务 ✅
+首次执行：今天 18:00</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 7.4.4 实战案例2：健康提醒
+
+**场景**：你想每隔1小时提醒自己休息一下。
+
+**OpenClaw操作**：
+
+</code></pre></div></div>
+<p>你：帮我设置健康提醒，
+工作日每隔1小时提醒我休息，
+周末不提醒</p>
+
+<p>OpenClaw：好的，我来设置健康提醒！</p>
+
+<p>⏰ 循环任务详情：</p>
+<ul>
+  <li>任务名称：健康提醒</li>
+  <li>执行间隔：每1小时</li>
+  <li>执行时间：工作日 09:00-18:00</li>
+  <li>提醒内容：
+    <ul>
+      <li>站起来活动5分钟</li>
+      <li>眺望远方放松眼睛</li>
+      <li>喝一杯水</li>
+    </ul>
+  </li>
+</ul>
+
+<p>提醒方式：</p>
+<ul>
+  <li>飞书消息</li>
+  <li>Mac通知</li>
+</ul>
+
+<p>已设置循环任务 ✅
+下次提醒：10:00</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**每小时提醒**：
+
+</code></pre></div></div>
+<p>OpenClaw：💪 健康提醒</p>
+
+<p>已经工作1小时了，该休息一下啦！</p>
+
+<p>建议活动：
+✓ 站起来走动5分钟
+✓ 眺望远方，放松眼睛
+✓ 喝一杯水（今天已喝3杯）
+✓ 做几个拉伸动作</p>
+
+<p>下次提醒：1小时后</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 7.4.5 任务依赖管理
+
+**场景**：你想设置一系列有依赖关系的任务。
+
+**OpenClaw操作**：
+
+</code></pre></div></div>
+<p>你：帮我设置任务链：</p>
+<ol>
+  <li>每天早上7点，检查天气</li>
+  <li>如果下雨，提醒带伞</li>
+  <li>如果气温低于10度，提醒多穿衣服</li>
+  <li>然后推送今日日程</li>
+</ol>
+
+<p>OpenClaw：好的，我来设置任务链！</p>
+
+<p>⏰ 任务链配置：</p>
+
+<p>任务1：检查天气</p>
+<ul>
+  <li>执行时间：每天 07:00</li>
+  <li>数据来源：天气API</li>
+  <li>下一步：根据天气决定</li>
+</ul>
+
+<p>任务2：天气提醒（条件触发）</p>
+<ul>
+  <li>触发条件：下雨 或 气温&lt;10°C</li>
+  <li>提醒内容：
+    <ul>
+      <li>下雨 → 记得带伞☂️</li>
+      <li>气温低 → 多穿衣服🧥</li>
+    </ul>
+  </li>
+</ul>
+
+<p>任务3：推送日程</p>
+<ul>
+  <li>执行时机：任务2完成后</li>
+  <li>推送内容：今日日程安排</li>
+</ul>
+
+<p>已设置任务链 ✅
+首次执行：明天 07:00</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 7.4.6 错误重试机制
+
+**OpenClaw的容错机制**：
+
+</code></pre></div></div>
+<p>任务执行失败 → 等待1分钟 → 重试
+重试失败 → 等待5分钟 → 再次重试
+再次失败 → 等待15分钟 → 最后重试
+最后失败 → 发送错误通知 → 停止任务</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**错误通知示例**：
+
+</code></pre></div></div>
+<p>OpenClaw：⚠️ 任务执行失败</p>
+
+<p>任务名称：AI行业日报
+失败时间：2026-02-11 08:00
+失败原因：网络连接超时</p>
+
+<p>已尝试重试：3次
+重试结果：全部失败</p>
+
+<p>建议：</p>
+<ol>
+  <li>检查网络连接</li>
+  <li>检查数据源是否可用</li>
+  <li>手动执行任务</li>
+</ol>
+
+<p>是否需要我继续重试？
+```</p>
+
+<hr />
+
+<h2 id="-本章小结">📝 本章小结</h2>
+
+<p>本章学习了OpenClaw的自动化工作流功能：</p>
+
+<h3 id="核心功能">核心功能</h3>
+
+<ol>
+  <li><strong>定时任务设置</strong>
+    <ul>
+      <li>心跳机制原理</li>
+      <li>简单提醒</li>
+      <li>周报月报</li>
+      <li>Cron表达式</li>
+    </ul>
+  </li>
+  <li><strong>网站监控实战</strong>
+    <ul>
+      <li>博客更新监控</li>
+      <li>价格监控</li>
+      <li>招聘信息监控</li>
+      <li>监控频率优化</li>
+    </ul>
+  </li>
+  <li><strong>日报自动推送</strong>
+    <ul>
+      <li>日报内容设计</li>
+      <li>AI行业日报</li>
+      <li>技术资讯日报</li>
+      <li>个人工作日报</li>
+    </ul>
+  </li>
+  <li><strong>循环任务配置</strong>
+    <ul>
+      <li>固定间隔任务</li>
+      <li>条件触发任务</li>
+      <li>任务依赖管理</li>
+      <li>错误重试机制</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="实战技巧">实战技巧</h3>
+
+<ul>
+  <li>✅ 合理设置任务频率</li>
+  <li>✅ 选择合适的推送方式</li>
+  <li>✅ 设计有价值的日报内容</li>
+  <li>✅ 建立任务依赖关系</li>
+  <li>✅ 配置错误重试机制</li>
+</ul>
+
+<h3 id="下一步">下一步</h3>
+
+<ul>
+  <li>学习第8章：Skills扩展</li>
+  <li>掌握ClawHub技能市场</li>
+  <li>学习自定义Skills开发</li>
+  <li>构建个人技能库</li>
+</ul>
+
+<hr />
+
+<h2 id="-实战练习">🎯 实战练习</h2>
+
+<h3 id="练习1设置早安提醒">练习1：设置早安提醒</h3>
+<ol>
+  <li>设置每天早上8点的早安提醒</li>
+  <li>包含天气、日程、待办事项</li>
+  <li>推送到飞书</li>
+</ol>
+
+<h3 id="练习2监控技术博客">练习2：监控技术博客</h3>
+<ol>
+  <li>选择3个你关注的技术博客</li>
+  <li>设置更新监控</li>
+  <li>有新文章时通知你</li>
+</ol>
+
+<h3 id="练习3创建个人日报">练习3：创建个人日报</h3>
+<ol>
+  <li>设计你的日报内容</li>
+  <li>设置每天推送时间</li>
+  <li>选择合适的推送方式</li>
+</ol>
+
+<hr />
+
+<h2 id="-常见问题">💡 常见问题</h2>
+
+<p><strong>Q1：定时任务没有执行？</strong>
+A：检查OpenClaw是否在后台运行，查看任务日志。</p>
+
+<p><strong>Q2：网站监控被封禁？</strong>
+A：降低监控频率，添加随机延迟，使用代理。</p>
+
+<p><strong>Q3：日报内容不准确？</strong>
+A：检查数据源，调整内容筛选规则。</p>
+
+<p><strong>Q4：循环任务占用资源？</strong>
+A：优化任务逻辑，减少不必要的操作。</p>
+
+<p><strong>Q5：如何停止某个任务？</strong>
+A：告诉OpenClaw”停止XX任务”即可。</p>
+
+<hr />
+
+<p><strong>下一章预告</strong>：第8章将学习Skills扩展，包括ClawHub技能市场、必装Skills推荐、自定义Skills开发等内容。</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw 示例集合 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>OpenClaw 示例集合 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="OpenClaw 示例集合" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/examples/README.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/examples/README.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="OpenClaw 示例集合" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"OpenClaw 示例集合","url":"https://openclaw.indev.cn/examples/README.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>📦 <strong>开箱即用</strong>：这里包含了各种配置文件、脚本和Skills示例</p>
+</blockquote>
+
+<hr />
+
+<h2 id="-目录结构">📁 目录结构</h2>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>examples/
+├── configs/              # 配置文件示例
+│   ├── basic-config.json
+│   ├── multi-model-config.json
+│   ├── multi-agent-config.json
+│   └── feishu-config.json
+├── automation/           # 自动化脚本
+│   ├── daily-report.sh
+│   ├── backup-config.sh
+│   ├── batch-process-files.sh
+│   └── website-monitor.sh
+├── skills/              # Skills开发示例
+│   ├── custom-skill-template.js
+│   ├── weather-skill-example.js
+│   └── package.json
+└── README.md           # 本文件
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-配置文件示例">🎯 配置文件示例</h2>
+
+<h3 id="1-基础配置-basic-configjson">1. 基础配置 (basic-config.json)</h3>
+
+<p><strong>适用场景</strong>：新手入门，最小化配置</p>
+
+<p><strong>使用方法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 复制到配置目录</span>
+<span class="nb">cp </span>examples/configs/basic-config.json ~/.openclaw/config.json
+
+<span class="c"># 编辑API密钥</span>
+nano ~/.openclaw/config.json
+
+<span class="c"># 启动Gateway</span>
+openclaw gateway run
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="2-多模型配置-multi-model-configjson">2. 多模型配置 (multi-model-config.json)</h3>
+
+<p><strong>适用场景</strong>：需要使用多个AI模型</p>
+
+<p><strong>特点</strong>：</p>
+<ul>
+  <li>支持DeepSeek、Kimi、GPT-4等多个模型</li>
+  <li>根据任务类型自动选择模型</li>
+  <li>优化成本和性能</li>
+</ul>
+
+<p><strong>使用方法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cp </span>examples/configs/multi-model-config.json ~/.openclaw/config.json
+<span class="c"># 编辑所有API密钥</span>
+nano ~/.openclaw/config.json
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="3-多agent配置-multi-agent-configjson">3. 多Agent配置 (multi-agent-config.json)</h3>
+
+<p><strong>适用场景</strong>：需要不同的AI助手处理不同类型的任务</p>
+
+<p><strong>特点</strong>：</p>
+<ul>
+  <li>工作助手：处理工作任务</li>
+  <li>个人助手：处理生活问题</li>
+  <li>代码助手：专注编程</li>
+</ul>
+
+<p><strong>使用方法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cp </span>examples/configs/multi-agent-config.json ~/.openclaw/config.json
+<span class="c"># 根据需要调整配置</span>
+nano ~/.openclaw/config.json
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="4-飞书bot配置-feishu-configjson">4. 飞书Bot配置 (feishu-config.json)</h3>
+
+<p><strong>适用场景</strong>：接入飞书平台</p>
+
+<p><strong>使用方法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 合并到主配置</span>
+jq <span class="nt">-s</span> <span class="s1">'.[0] * .[1]'</span> ~/.openclaw/config.json examples/configs/feishu-config.json <span class="o">&gt;</span> ~/.openclaw/config.json.new
+<span class="nb">mv</span> ~/.openclaw/config.json.new ~/.openclaw/config.json
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-自动化脚本">🤖 自动化脚本</h2>
+
+<h3 id="1-每日ai日报-daily-reportsh">1. 每日AI日报 (daily-report.sh)</h3>
+
+<p><strong>功能</strong>：每天自动生成并推送AI行业日报</p>
+
+<p><strong>使用方法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 赋予执行权限</span>
+<span class="nb">chmod</span> +x examples/automation/daily-report.sh
+
+<span class="c"># 测试运行</span>
+./examples/automation/daily-report.sh
+
+<span class="c"># 添加到crontab（每天9点执行）</span>
+crontab <span class="nt">-e</span>
+<span class="c"># 添加：0 9 * * * ~/awesome-openclaw-tutorial/examples/automation/daily-report.sh</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="2-配置备份-backup-configsh">2. 配置备份 (backup-config.sh)</h3>
+
+<p><strong>功能</strong>：自动备份OpenClaw配置文件</p>
+
+<p><strong>使用方法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">chmod</span> +x examples/automation/backup-config.sh
+
+<span class="c"># 手动备份</span>
+./examples/automation/backup-config.sh
+
+<span class="c"># 自动备份（每天凌晨2点）</span>
+crontab <span class="nt">-e</span>
+<span class="c"># 添加：0 2 * * * ~/awesome-openclaw-tutorial/examples/automation/backup-config.sh</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="3-批量文件处理-batch-process-filessh">3. 批量文件处理 (batch-process-files.sh)</h3>
+
+<p><strong>功能</strong>：批量处理指定目录下的文件</p>
+
+<p><strong>使用方法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">chmod</span> +x examples/automation/batch-process-files.sh
+
+<span class="c"># 修改脚本中的目录路径</span>
+nano examples/automation/batch-process-files.sh
+
+<span class="c"># 运行</span>
+./examples/automation/batch-process-files.sh
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="4-网站监控-website-monitorsh">4. 网站监控 (website-monitor.sh)</h3>
+
+<p><strong>功能</strong>：监控网站内容变化，发现更新时通知</p>
+
+<p><strong>使用方法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">chmod</span> +x examples/automation/website-monitor.sh
+
+<span class="c"># 修改监控的网站URL</span>
+nano examples/automation/website-monitor.sh
+
+<span class="c"># 定时检查（每小时）</span>
+crontab <span class="nt">-e</span>
+<span class="c"># 添加：0 * * * * ~/awesome-openclaw-tutorial/examples/automation/website-monitor.sh</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-skills开发示例">🧩 Skills开发示例</h2>
+
+<h3 id="1-自定义skill模板-custom-skill-templatejs">1. 自定义Skill模板 (custom-skill-template.js)</h3>
+
+<p><strong>功能</strong>：展示如何创建自定义Skill</p>
+
+<p><strong>使用方法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 复制模板</span>
+<span class="nb">cp </span>examples/skills/custom-skill-template.js ~/.openclaw/skills/my-skill.js
+
+<span class="c"># 编辑实现你的功能</span>
+nano ~/.openclaw/skills/my-skill.js
+
+<span class="c"># 重启Gateway加载Skill</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="2-天气查询skill-weather-skill-examplejs">2. 天气查询Skill (weather-skill-example.js)</h3>
+
+<p><strong>功能</strong>：查询天气信息的完整示例</p>
+
+<p><strong>使用方法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装依赖</span>
+<span class="nb">cd </span>examples/skills
+npm <span class="nb">install</span>
+
+<span class="c"># 复制到Skills目录</span>
+<span class="nb">cp</span> <span class="nt">-r</span> examples/skills ~/.openclaw/skills/weather-skill
+
+<span class="c"># 配置API密钥</span>
+openclaw config <span class="nb">set </span>skills.weather-skill.apiKey <span class="s2">"YOUR_API_KEY"</span>
+
+<span class="c"># 重启Gateway</span>
+openclaw gateway restart
+
+<span class="c"># 测试</span>
+openclaw message send <span class="nt">--message</span> <span class="s2">"查询北京天气"</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-相关文档">📚 相关文档</h2>
+
+<ul>
+  <li><a href="/docs/01-basics/02-installation.html">第2章：环境搭建</a></li>
+  <li><a href="/docs/03-advanced/08-skills-extension.html">第8章：Skills扩展</a></li>
+  <li><a href="/docs/03-advanced/11-advanced-configuration.html">第11章：高级配置</a></li>
+  <li><a href="/appendix/H-config-templates.html">附录H：配置文件模板</a></li>
+</ul>
+
+<hr />
+
+<h2 id="-贡献示例">🤝 贡献示例</h2>
+
+<p>欢迎贡献你的配置和脚本！</p>
+
+<ol>
+  <li>Fork本仓库</li>
+  <li>添加你的示例到相应目录</li>
+  <li>更新本README</li>
+  <li>提交Pull Request</li>
+</ol>
+
+<hr />
+
+<h2 id="-许可证">📝 许可证</h2>
+
+<p>MIT License</p>
+
+<hr />
+
+<p><strong>最后更新</strong>：2026年2月14日</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

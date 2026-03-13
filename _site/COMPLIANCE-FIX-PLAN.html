@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>清华大学出版社规范修复方案 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>清华大学出版社规范修复方案 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="清华大学出版社规范修复方案" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/COMPLIANCE-FIX-PLAN.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/COMPLIANCE-FIX-PLAN.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="清华大学出版社规范修复方案" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"清华大学出版社规范修复方案","url":"https://openclaw.indev.cn/COMPLIANCE-FIX-PLAN.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h2 id="当前状态评估">当前状态评估</h2>
+
+<h3 id="-已符合规范的部分">✓ 已符合规范的部分</h3>
+<ol>
+  <li>第5章的图片引用格式正确(“如图5-1所示”)</li>
+  <li>第5章的图题格式正确(“图5-1  Web UI对话界面”)</li>
+  <li>已删除emoji表情</li>
+  <li>第2章已删除口语化表述和非规范符号</li>
+</ol>
+
+<h3 id="️-需要修复的部分">⚠️ 需要修复的部分</h3>
+
+<h4 id="1-代码块缺少引用语-1320个">1. 代码块缺少引用语 (1,320个)</h4>
+<p><strong>问题</strong>: 所有代码块前面都缺少”代码如下:”或”命令如下:”</p>
+
+<p><strong>示例</strong> (第5章第56行):</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>❌ 当前:
+<span class="p">1.</span> <span class="gs">**通过 Web UI 访问**</span>：...
+
+</code></pre></div></div>
+<p>http://你的服务器IP:18789/?token=你的token</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+✓ 应改为:
+1. **通过 Web UI 访问**：...
+
+   命令如下:
+   
+</code></pre></div></div>
+<p>http://你的服务器IP:18789/?token=你的token</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code></code></pre></div></div>
+
+<p><strong>修复方案</strong>:</p>
+<ul>
+  <li>使用Python脚本自动添加</li>
+  <li>根据代码内容判断是”代码”还是”命令”</li>
+  <li>人工审核前10个文件的效果</li>
+</ul>
+
+<hr />
+
+<h4 id="2-部分图片缺少引用语和图题">2. 部分图片缺少引用语和图题</h4>
+<p><strong>问题</strong>: 89张图片中,部分缺少”如图x-x所示”引出语或图题</p>
+
+<p><strong>需要检查的章节</strong>:</p>
+<ul>
+  <li>第3章: 5张图片</li>
+  <li>第6章: 8张图片</li>
+  <li>第7章: 3张图片</li>
+  <li>第10章: 8张图片</li>
+  <li>第16章: 16张图片</li>
+  <li>第17章: 28张图片</li>
+</ul>
+
+<p><strong>修复方案</strong>:</p>
+<ul>
+  <li>逐章检查图片引用</li>
+  <li>手动添加引出语和图题</li>
+  <li>确保编号连续</li>
+</ul>
+
+<hr />
+
+<h4 id="3-表格缺少引用语和表题">3. 表格缺少引用语和表题</h4>
+<p><strong>问题</strong>: 108个表格中,部分缺少”见表x-x”引出语或表题</p>
+
+<p><strong>修复方案</strong>:</p>
+<ul>
+  <li>逐章检查表格引用</li>
+  <li>手动添加引出语和表题</li>
+  <li>确保编号连续</li>
+</ul>
+
+<hr />
+
+<h4 id="4-四级标题格式问题">4. 四级标题格式问题</h4>
+<p><strong>问题</strong>: 部分四级标题使用了句子形式,应改为词组</p>
+
+<p><strong>示例</strong>:</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>❌ 如何提出有效问题？
+✓ 有效问题提出方法
+
+❌ 什么是人设配置？
+✓ 人设配置概述
+</code></pre></div></div>
+
+<p><strong>修复方案</strong>:</p>
+<ul>
+  <li>搜索所有四级标题</li>
+  <li>识别句子形式的标题</li>
+  <li>改为词组形式</li>
+</ul>
+
+<hr />
+
+<h2 id="推荐执行顺序">推荐执行顺序</h2>
+
+<h3 id="阶段1-快速修复自动化---1小时">阶段1: 快速修复(自动化) - 1小时</h3>
+<ol>
+  <li>✅ 运行脚本为所有代码块添加引用语</li>
+  <li>✅ 人工抽查前5个文件,确认效果</li>
+  <li>✅ 如有问题,调整脚本后重新运行</li>
+</ol>
+
+<h3 id="阶段2-图片处理半自动---3小时">阶段2: 图片处理(半自动) - 3小时</h3>
+<ol>
+  <li>生成所有图片的位置清单</li>
+  <li>逐章检查并添加引用语</li>
+  <li>优先处理图片多的章节(16、17章)</li>
+</ol>
+
+<h3 id="阶段3-表格处理手动---4小时">阶段3: 表格处理(手动) - 4小时</h3>
+<ol>
+  <li>生成所有表格的位置清单</li>
+  <li>逐章检查并添加引用语</li>
+  <li>优先处理表格多的章节(10章)</li>
+</ol>
+
+<h3 id="阶段4-标题优化手动---2小时">阶段4: 标题优化(手动) - 2小时</h3>
+<ol>
+  <li>搜索所有四级标题</li>
+  <li>识别并修改句子形式的标题</li>
+</ol>
+
+<h3 id="阶段5-最终验证---1小时">阶段5: 最终验证 - 1小时</h3>
+<ol>
+  <li>重新生成所有DOCX文件</li>
+  <li>人工抽查验证</li>
+  <li>生成合规性报告</li>
+</ol>
+
+<p><strong>总计</strong>: 约11小时</p>
+
+<hr />
+
+<h2 id="立即可执行的操作">立即可执行的操作</h2>
+
+<h3 id="选项a-全自动修复代码引用推荐">选项A: 全自动修复代码引用(推荐)</h3>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd </span>awesome-openclaw-tutorial
+python3 scripts/add-code-references.py
+</code></pre></div></div>
+
+<p><strong>优点</strong>: 快速,可批量处理
+<strong>风险</strong>: 可能有少量误判,需要人工审核</p>
+
+<h3 id="选项b-先处理一个示例章节">选项B: 先处理一个示例章节</h3>
+<p>只处理第5章,查看效果后再决定是否批量执行</p>
+
+<h3 id="选项c-生成详细的修改清单">选项C: 生成详细的修改清单</h3>
+<p>生成每个需要修改位置的详细列表,手动逐个修改</p>
+
+<hr />
+
+<h2 id="你的决定">你的决定</h2>
+
+<p>请告诉我你想采用哪个方案:</p>
+<ul>
+  <li>A: 全自动修复代码引用</li>
+  <li>B: 先处理示例章节</li>
+  <li>C: 生成详细清单</li>
+  <li>D: 其他方案</li>
+</ul>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

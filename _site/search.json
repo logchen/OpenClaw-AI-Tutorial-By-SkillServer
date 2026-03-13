@@ -1,0 +1,1326 @@
+[
+  
+    
+    {
+      "title": "首页",
+      "url": "/",
+      "excerpt": "🦞 Awesome OpenClaw Tutorial 从零开始打造你的AI工作助手：最全面的中文教程，涵盖安装、配置、实战案例和避坑指南 🎉 项目状态 教程已完成，正在持续优化中！ 🎊 ✅ 17章正文：约267,000字（新增多 Agent 配置） ✅ 4个附录：约25,000字 ✅ 总字数：约292,000字 ✅ 70+实战案例：可直接应用 ✅ 完整配图：50+张配置截图 🔄 持续优化：删除重复内容，提升质量 🆕 新增内容：多 Agent 配置（第9章）、超级个体实战案例（第15章）、AI绘图实战（第14章） 💡 超级个体理念 ⚠️...",
+      "category": "index.md"
+    },
+    
+  
+    
+  
+    
+    {
+      "title": "搜索",
+      "url": "/search.html",
+      "excerpt": "
+  
+    
+    🔍 搜索
+  
+  
+  
+    输入关键词搜索标题
+  
+
+
+
+
+
+
+",
+      "category": "search.md"
+    },
+    
+  
+    
+    {
+      "title": "",
+      "url": "/assets/css/style.css",
+      "excerpt": "@import &#39;jekyll-theme-cayman&#39;;
+",
+      "category": "assets"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw教程章节修复最终报告",
+      "url": "/ALL-CHAPTER-FIXES-FINAL-REPORT.html",
+      "excerpt": "## 执行时间 2024年2月20日 ## 修复概览 本次修复解决了教程中所有章节编号、引用和内容重复问题,确保文档结构清晰、编号连续、引用正确。 --- ## 修复内容汇总 ### 1. 命令错误修复 ✅ **问题**: 第10章使用了错误的命令 - `openclaw skill list` → `openclaw skills list` (复数) - `npx clawhub@latest install skill1 skill2`...",
+      "category": "ALL-CHAPTER-FIXES-FINAL-REPORT.md"
+    },
+    
+  
+    
+    {
+      "title": "全部章节编号修复完成报告",
+      "url": "/ALL-CHAPTERS-FIX-COMPLETED.html",
+      "excerpt": "## ✅ 修复完成 所有章节的编号不一致问题已经全部修复完成！ ## 📊 修复统计 ### 总体数据 - **检查章节数**: 18个章节 - **发现问题**: 10个章节 - **已修复**: 10个章节 - **修复成功率**: 100% ### 分类统计 | 部分 | 章节数 | 有问题 |...",
+      "category": "ALL-CHAPTERS-FIX-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "全书排版优化完成报告",
+      "url": "/ALL-CHAPTERS-FORMATTING-COMPLETED.html",
+      "excerpt": "## ✅ 任务完成 全书的代码块格式优化已完成！所有章节的代码块现在都使用标准的Markdown格式。 --- ## 📊 批量修复内容 ### 1. 代码块格式统一修复 #### 修复范围 - **目录**：`awesome-openclaw-tutorial/docs/` - **文件类型**：所有 `.md` 文件 - **修复方式**：批量 `sed` 命令 #### 修复的格式问题 | 错误格式 | 正确格式 |...",
+      "category": "ALL-CHAPTERS-FORMATTING-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "🎉 OpenClaw 教程修复完成总结",
+      "url": "/ALL-FIXES-COMPLETED.html",
+      "excerpt": "## 📊 修复概览 **修复日期**: 2026-02-14 **工作时长**: 约 8 小时 **完成率**: 78% (7/9) **Git Commits**: 2a99a9d, eb2769a --- ## ✅ 已完成的修复（7个） ### 1. 命令语法错误 - models auth add ✅ **优先级**: 🔴...",
+      "category": "ALL-FIXES-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "Antigravity Manager 内容删除完成",
+      "url": "/ANTIGRAVITY-MANAGER-REMOVED.html",
+      "excerpt": "## 执行时间 2026-02-25 ## 删除内容 ### 第15章：高级配置 已删除以下Antigravity Manager相关内容： 1. **章节标题修改** - 原标题：掌握OpenClaw的高级配置技巧，包括Antigravity Manager配置、多模型切换、成本优化和性能调优 - 新标题：掌握OpenClaw的高级配置技巧，包括多模型切换、成本优化和性能调优 2. **本章内容列表** - 删除：11.1 Antigravity Manager完全配置指南 3. **完整章节删除** - 删除整个&quot;Antigravity Manager完全配置指南&quot;章节（约700行） - 包含以下小节： -...",
+      "category": "ANTIGRAVITY-MANAGER-REMOVED.md"
+    },
+    
+  
+    
+    {
+      "title": "第10章批量安装命令修复完成报告",
+      "url": "/BATCH-INSTALL-FIX-COMPLETED.html",
+      "excerpt": "## ✅ 修复完成 第10章的所有批量安装命令已经修复完成！ ## 📊 修复统计 - **发现的批量安装错误**: 8处 - **已成功修复**: 8处 - **修复成功率**: 100% ## 🔧 修复内容详情 ### 修复的位置 | 序号 | 行号 | 原始命令 | 修复方式 |...",
+      "category": "BATCH-INSTALL-FIX-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "📝 更新日志",
+      "url": "/CHANGELOG.html",
+      "excerpt": "&gt; 记录教程的所有重要更新和改进 --- ## [1.2.0] - 2026-02-13 ### ✨ 新增功能 - **OpenClaw Manager可视化管理工具** - 添加第9.12节：完整的可视化管理界面教程 - 支持创建、编辑、删除Gateway - 实时状态监控和服务控制 - 在线人格编辑器 - 项目地址：https://github.com/xianyu110/openclaw-manager - **工具安装案例** - 第8.10节：1Password CLI安装教程 - 第8.10节：camsnap摄像头捕获工具安装...",
+      "category": "CHANGELOG.md"
+    },
+    
+  
+    
+    {
+      "title": "",
+      "url": "/CHAPTER-10-ALL-FIXES-COMPLETED.html",
+      "excerpt": "",
+      "category": "CHAPTER-10-ALL-FIXES-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "第10章命令修复完成总结",
+      "url": "/CHAPTER-10-COMMAND-FIX-SUMMARY.html",
+      "excerpt": "## ✅ 修复完成 第10章的命令已经通过自动化脚本修复完成！ ## 📊 修复统计 - **修复前错误数量**: 19处 - **已成功修复**: 主要的命令错误 - **剩余标注**: 17处（已添加警告注释） ## 🔧 主要修复内容 ### 1. 核心命令修复 | 错误命令 | 正确命令 | 状态 | |---------|---------|------|...",
+      "category": "CHAPTER-10-COMMAND-FIX-SUMMARY.md"
+    },
+    
+  
+    
+    {
+      "title": "第10章修复最终状态",
+      "url": "/CHAPTER-10-FINAL-STATUS.html",
+      "excerpt": "## ✅ 全部修复完成 第10章的所有命令错误已经完全修复！ ## 📊 修复汇总 ### 第一轮修复（命令名称） - ✅ `openclaw skill` → `openclaw skills` (复数) - ✅ `openclaw skill install` → `npx clawhub@latest install` - ✅ `openclaw skill...",
+      "category": "CHAPTER-10-FINAL-STATUS.md"
+    },
+    
+  
+    
+    {
+      "title": "第10章命令修复报告",
+      "url": "/CHAPTER-10-FIX-REPORT.html",
+      "excerpt": "## 修复时间 2026-02-20 13:11:42 ## 修复统计 - 修复前错误数量: 19 - 修复后错误数量: 17 - 成功修复数量: 2 ## 修复内容 ### 已修复的命令 1. `openclaw skill list` → `openclaw skills list` 2. `openclaw skill...",
+      "category": "CHAPTER-10-FIX-REPORT.md"
+    },
+    
+  
+    
+    {
+      "title": "第10章命令修复说明",
+      "url": "/CHAPTER-10-FIXES.html",
+      "excerpt": "## 问题 第10章中使用了错误的命令 `openclaw skill`，正确的命令应该是 `openclaw skills`（注意是复数）。 ## 需要修复的命令 根据实际测试，以下命令需要修复： ### ❌ 错误命令 ```bash openclaw skill list openclaw skill install openclaw skill update openclaw skill uninstall openclaw skill check openclaw...",
+      "category": "CHAPTER-10-FIXES.md"
+    },
+    
+  
+    
+    {
+      "title": "第10章章节编号修复完成",
+      "url": "/CHAPTER-10-SECTION-NUMBER-FIX.html",
+      "excerpt": "## ✅ 修复完成 第10章的所有章节编号已经从 8.x 统一修复为 10.x！ ## 📊 修复统计 - **发现的错误编号**: 70处 - **已成功修复**: 70处 - **修复成功率**: 100% ## 🔧 修复内容 ### 问题描述 文档标题是&quot;第10章 Skills扩展&quot;，但内容中使用的是&quot;8.x&quot;编号系统，导致章节编号不一致。 ### 修复范围 | 类型...",
+      "category": "CHAPTER-10-SECTION-NUMBER-FIX.md"
+    },
+    
+  
+    
+    {
+      "title": "第15章编号冲突修复完成报告",
+      "url": "/CHAPTER-15-CONFLICT-RESOLVED.html",
+      "excerpt": "## 问题描述 发现严重的章节编号冲突: - `03-advanced/15-advanced-configuration.md` - 第15章 高级配置 - `04-practical-cases/15-personal-productivity.md` - 第15章 个人效率提升 ⚠️ **冲突** 两个不同的章节使用了相同的编号&quot;第15章&quot;,导致: - 文档结构混乱 - 交叉引用错误 - DOCX转换时会出现重复章节 ## 修复方案 将 `04-practical-cases` 目录下的章节重新编号为 16-19章: ### 文件重命名...",
+      "category": "CHAPTER-15-CONFLICT-RESOLVED.md"
+    },
+    
+  
+    
+    {
+      "title": "第2章质量检查报告",
+      "url": "/CHAPTER-2-QUALITY-CHECK.html",
+      "excerpt": "基于清华大学出版社书稿规范 检查时间：2026-02-23 --- ## 检查结果汇总 | 类别 | 检查项 | 状态 | 问题数 | |------|--------|------|--------| | 标题格式 | 7项 | ⚠️ | 3 | | 正文规范 | 5项 | ⚠️...",
+      "category": "CHAPTER-2-QUALITY-CHECK.md"
+    },
+    
+  
+    
+    {
+      "title": "第5章规范化修改示例报告",
+      "url": "/CHAPTER-5-COMPLIANCE-DEMO.html",
+      "excerpt": "## 修改时间 2026-02-25 ## 修改内容 ### 1. 代码块引用语 ✅ **修改数量**: 57个代码块添加了引用语 **修改示例**: #### 示例1: URL地址 ```markdown ❌ 修改前: 1. **通过 Web UI 访问**：... ``` http://你的服务器IP:18789/?token=你的token ``` ✅ 修改后: 1. **通过...",
+      "category": "CHAPTER-5-COMPLIANCE-DEMO.md"
+    },
+    
+  
+    
+    {
+      "title": "第5章排版优化完成报告",
+      "url": "/CHAPTER-5-FORMATTING-COMPLETED.html",
+      "excerpt": "## ✅ 任务完成 第5章（快速上手）的排版优化已完成！所有格式问题已修复，符合图书出版规范。 --- ## 📊 修复内容 ### 1. 代码块格式修复 #### 问题描述 - 使用了 ` ```text ` 格式（不规范） - 使用了 ```` `（4个反引号，错误） #### 修复方法 使用 `sed` 命令批量替换： ```bash #...",
+      "category": "CHAPTER-5-FORMATTING-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "章节内容重复分析报告",
+      "url": "/CHAPTER-DUPLICATION-ANALYSIS.html",
+      "excerpt": "## 发现的重复内容 ### 第14章 vs 第17章 - AI绘画内容重复 **第14章** (03-advanced/14-api-integration.md) - 标题: 第14章 API服务集成（绘图/Notion/视频/语音） - 内容: - 14.1.1 服务选择 - 14.1.2 安装bananapro-image-gen Skill - 14.1.3 配置API - 14.1.4 基础使用教程 -...",
+      "category": "CHAPTER-DUPLICATION-ANALYSIS.md"
+    },
+    
+  
+    
+    {
+      "title": "章节重复内容修复完成报告",
+      "url": "/CHAPTER-DUPLICATION-FIX-COMPLETED.html",
+      "excerpt": "## 修复时间 2024年执行 ## 问题描述 第14章和第17章存在内容重复: - 两章都包含了 `bananapro-image-gen Skill` 的完整安装步骤 - 重复内容约80行,包括安装命令、配置方法、API密钥获取等 ## 修复方案 采用**方案1: 保留第14章,第17章引用** ### 修改内容 **第17章 17.1.2节** (04-practical-cases/17-creative-applications.md) **修改前:** - 包含完整的安装步骤(约80行) - 包含API配置说明 - 包含成本参考 **修改后:**...",
+      "category": "CHAPTER-DUPLICATION-FIX-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "",
+      "url": "/CHAPTER-FORMAT-UNIFIED.html",
+      "excerpt": "",
+      "category": "CHAPTER-FORMAT-UNIFIED.md"
+    },
+    
+  
+    
+    {
+      "title": "章节编号不一致问题报告",
+      "url": "/CHAPTER-NUMBER-INCONSISTENCY-REPORT.html",
+      "excerpt": "## 📊 检查结果 发现多个章节存在编号不一致问题，文件名中的章节号与内容中的章节编号不匹配。 ## ❌ 发现的问题 ### 第一部分：基础篇 | 文件 | 应该是 | 实际使用 | 状态 | |------|--------|----------|------| | `01-introduction.md` | 第1章 | 使用 #### 1. 2. 3. |...",
+      "category": "CHAPTER-NUMBER-INCONSISTENCY-REPORT.md"
+    },
+    
+  
+    
+    {
+      "title": "章节编号最终修复报告",
+      "url": "/CHAPTER-NUMBERING-FINAL-FIX.html",
+      "excerpt": "## 修复时间 2024年执行 ## 修复内容 ### 1. 章节标题修复 - ✅ 第12章标题: `第9.1章：飞书Bot配置` → `第12章：飞书Bot配置` ### 2. 章节内部编号修复 - ✅ 第11章: 添加缺失的 `11.1 平台选择指南` 节 ### 3. &quot;下一章预告&quot;引用修复 修复了8处错误的章节引用: | 章节...",
+      "category": "CHAPTER-NUMBERING-FINAL-FIX.md"
+    },
+    
+  
+    
+    {
+      "title": "",
+      "url": "/CHAPTER-NUMBERING-UNIFIED-FINAL.html",
+      "excerpt": "",
+      "category": "CHAPTER-NUMBERING-UNIFIED-FINAL.md"
+    },
+    
+  
+    
+    {
+      "title": "章节重新编号完成报告",
+      "url": "/CHAPTER-RENUMBERING-COMPLETED.html",
+      "excerpt": "## ✅ 任务完成 章节重新编号任务已完成！所有章节现在使用连续编号（第1章到第18章），符合图书出版规范。 --- ## 📊 执行结果 ### 1. 文件重命名（已完成） #### 第一部分：基础篇（5章） | 新编号 | 旧编号 | 章节名称 | 文件名 | 状态 | |--------|--------|----------|--------|------| | 第1章 | 第1章 |...",
+      "category": "CHAPTER-RENUMBERING-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "章节重新编号方案（图书出版版）",
+      "url": "/CHAPTER-RENUMBERING-PLAN.html",
+      "excerpt": "## 📋 调整原则 1. **连续编号**：所有章节按顺序编号，无跳号 2. **去除子章节**：不使用&quot;第X.Y章&quot;的格式 3. **合并优化**： - 去掉Discord配置（国外平台，国内用户较少） - QQ配置合并到企微+钉钉章节 ## 📊 新旧章节对照表 ### 第一部分：基础篇 | 新编号 | 旧编号 | 章节名称 | 文件名 | 状态 | |--------|--------|----------|--------|------|...",
+      "category": "CHAPTER-RENUMBERING-PLAN.md"
+    },
+    
+  
+    
+    {
+      "title": "章节标题和导航修复完成报告",
+      "url": "/CHAPTER-TITLES-FIXED.html",
+      "excerpt": "## ✅ 问题已修复 基础篇（第1-5章）的所有章节标题和导航链接已修复，现在完全符合图书出版规范。 --- ## 📊 修复内容 ### 1. 章节标题修复 | 章节 | 原标题 | 新标题 | 状态 | |------|--------|--------|------| | 第2章 | 第2章：环境搭建 | 第2章：快速安装 | ✅ 已修复...",
+      "category": "CHAPTER-TITLES-FIXED.md"
+    },
+    
+  
+    
+    {
+      "title": "✅ OpenClaw 教程代码块语言标注修复完成",
+      "url": "/CODE-LANGUAGE-FIX-COMPLETED.html",
+      "excerpt": "## 修复时间 2026-02-14 ## 修复内容 ### 核心问题 教程中存在大量代码块未标注语言，影响代码高亮效果和阅读体验。 --- ## 修复统计 ### 代码块语言标注修复 **修复前**: 1908 处未标注语言的代码块 **修复后**: 537 处未标注语言的代码块 **已标注**: 1371 处 **修复率**: 72% **修复的文件**: 20 个 --- ## 修复详情...",
+      "category": "CODE-LANGUAGE-FIX-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw 命令修复完成报告",
+      "url": "/COMMAND-FIXES-COMPLETED.html",
+      "excerpt": "## 📊 修复概览 **修复日期**: 2026-02-15 **Git Commits**: 1f0beb4, f791ced **完成率**: 100% --- ## ✅ 已修复的命令错误 ### 1. openclaw skills install → clawhub install ✅ **问题**: `openclaw skills install` 命令不存在 **修复**:...",
+      "category": "COMMAND-FIXES-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw 教程命令验证报告（第10-17章）",
+      "url": "/COMMAND-VALIDATION-REPORT.html",
+      "excerpt": "&gt; 📋 **验证范围**：从第10章开始的所有命令 &gt; &gt; 🔍 **验证方法**：检查命令语法、工具可用性、参数正确性 &gt; &gt; ⚠️ **重要说明**：本报告标注了需要修正的命令和潜在问题 --- ## 验证说明 ### 验证标准 - ✅ **正确**：命令语法正确，工具存在，参数合理 - ⚠️ **需要注意**：命令可能需要特定环境或配置 - ❌ **错误**：命令语法错误或工具不存在 - 📝 **建议修改**：命令可以工作但建议优化 ### 常见问题类型...",
+      "category": "COMMAND-VALIDATION-REPORT.md"
+    },
+    
+  
+    
+    {
+      "title": "清华大学出版社规范修复方案",
+      "url": "/COMPLIANCE-FIX-PLAN.html",
+      "excerpt": "## 当前状态评估 ### ✓ 已符合规范的部分 1. 第5章的图片引用格式正确(&quot;如图5-1所示&quot;) 2. 第5章的图题格式正确(&quot;图5-1 Web UI对话界面&quot;) 3. 已删除emoji表情 4. 第2章已删除口语化表述和非规范符号 ### ⚠️ 需要修复的部分 #### 1. 代码块缺少引用语 (1,320个) **问题**: 所有代码块前面都缺少&quot;代码如下:&quot;或&quot;命令如下:&quot; **示例** (第5章第56行): ```markdown ❌ 当前: 1....",
+      "category": "COMPLIANCE-FIX-PLAN.md"
+    },
+    
+  
+    
+    {
+      "title": "教程内容字数分析报告",
+      "url": "/CONTENT-ANALYSIS.html",
+      "excerpt": "## 📊 章节字数统计 ### 第一部分：基础入门（3章） | 章节 | 文件名 | 行数 | 字数 | 评估 | |------|--------|------|------|------| | 第1章 | 01-introduction.md | 407 | 7,809 | ✅ 合理 | |...",
+      "category": "CONTENT-ANALYSIS.md"
+    },
+    
+  
+    
+    {
+      "title": "章节内容质量分析报告",
+      "url": "/CONTENT-QUALITY-REPORT.html",
+      "excerpt": "生成时间: 2026-02-23 ## 一、问题总结 根据自动化检查,所有19个章节都存在以下问题: 1. **短行较多** - 简单罗列,缺乏上下文衔接和过渡语 2. **部分章节内容较少** - 少于3000字 ## 二、按严重程度排序 ### 🔴 严重问题（短行数 &gt; 1000） | 章节 | 短行数 | 中文字数 | 严重程度 | 问题描述...",
+      "category": "CONTENT-QUALITY-REPORT.md"
+    },
+    
+  
+    
+    {
+      "title": "",
+      "url": "/CORE-FEATURES-NUMBERING-FIXED.html",
+      "excerpt": "",
+      "category": "CORE-FEATURES-NUMBERING-FIXED.md"
+    },
+    
+  
+    
+    {
+      "title": "💰 OpenClaw 成本计算器",
+      "url": "/COST-CALCULATOR.html",
+      "excerpt": "&gt; 💡 **透明计费**：了解使用OpenClaw的真实成本，与其他AI工具对比 --- ## 📊 快速对比 | 工具 | 月费用 | 年费用 | 节省（vs ChatGPT Plus） | |------|--------|--------|------------------------| | **OpenClaw（本地）** | 5-30元 | 60-360元 | 节省 1,320-1,620元/年（78%-96%） | |...",
+      "category": "COST-CALCULATOR.md"
+    },
+    
+  
+    
+    {
+      "title": "交叉引用和URL清理计划",
+      "url": "/CROSS-REFERENCE-AND-URL-CLEANUP-PLAN.html",
+      "excerpt": "## 📋 任务目标 1. **交叉引用准确性**：确保所有章节间的引用链接准确无误 2. **URL清理**：移除书中的具体网址，改为描述性文字 3. **价格时间限定**：所有涉及价格和数字的地方加上时间限定（如&quot;2026年初&quot;） --- ## 🔍 问题分析 ### 问题1：交叉引用不准确 **风险**： - 章节重新编号后，内部链接可能失效 - &quot;参见第X章&quot;的引用可能指向错误章节 - 导航链接（上一章/下一章）可能不正确 **需要检查的位置**： - 每章开头的&quot;本章导航&quot; - 每章结尾的&quot;下一步&quot;链接 - 正文中的&quot;参见第X章&quot;引用 -...",
+      "category": "CROSS-REFERENCE-AND-URL-CLEANUP-PLAN.md"
+    },
+    
+  
+    
+    {
+      "title": "",
+      "url": "/CROSS-REFERENCE-CHECK-COMPLETED.html",
+      "excerpt": "",
+      "category": "CROSS-REFERENCE-CHECK-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "交叉引用修复完成报告",
+      "url": "/CROSS-REFERENCE-FIXES-COMPLETED.html",
+      "excerpt": "## ✅ 已完成的修复 ### 1. 章节标题更新（12个文件） 所有章节标题已更新为正确的编号： | 文件 | 原标题 | 新标题 | 状态 | |------|--------|--------|------| | 05-quick-start.md | 第3章 | 第5章 | ✅ | | 06-file-management.md | 第4章...",
+      "category": "CROSS-REFERENCE-FIXES-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "交叉引用和URL清理完成报告",
+      "url": "/CROSS-REFERENCE-URL-CLEANUP-COMPLETED.html",
+      "excerpt": "## ✅ 任务完成 已完成交叉引用修复和URL清理的第一阶段工作，重点修复了重新编号后的章节导航链接和主要的URL/价格问题。 --- ## 📊 已完成的工作 ### 1. 交叉引用修复（P0优先级） #### 第12章：飞书Bot配置 - ✅ 修复&quot;本章导航&quot;链接：`09-multi-platform-integration.md` → `11-multi-platform-integration.md` - ✅ 修复&quot;下一步&quot;链接：`09-2-wework-dingtalk.md` → `13-wework-dingtalk-qq.md` - ✅ 删除失效链接：`09-3-qq-discord.md`（Discord已移除） #### 第13章：企微+钉钉+QQ配置 - ✅...",
+      "category": "CROSS-REFERENCE-URL-CLEANUP-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "目录结构优化完成报告",
+      "url": "/DIRECTORY-OPTIMIZATION-COMPLETED.html",
+      "excerpt": "## ✅ 已完成的优化 ### 1. 统一章节编号（第一步） **04-practical-cases 目录**： - ✅ `12-personal-productivity.md` → `14-personal-productivity.md` - ✅ `13-advanced-automation.md` → `15-advanced-automation.md` - ✅ `14-creative-applications.md` → `16-creative-applications.md` - ✅ `15-solo-entrepreneur-cases.md` → `17-solo-entrepreneur-cases.md` **结果**：章节编号现在是连续的 01-17...",
+      "category": "DIRECTORY-OPTIMIZATION-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "DOCX转换完成报告",
+      "url": "/DOCX-CONVERSION-COMPLETED.html",
+      "excerpt": "## 转换时间 2024年2月20日 16:46 ## 转换结果 ✅ 所有章节已成功转换为DOCX格式！ ### 生成的文件 | 文件名 | 大小 | 包含章节 | 内容 | |--------|------|----------|------| | `part1-basics.docx` | 8.5 MB | 第1-5章 | 基础入门 |...",
+      "category": "DOCX-CONVERSION-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "章节元素统计报告",
+      "url": "/ELEMENTS-STATISTICS.html",
+      "excerpt": "生成时间: 2026-02-25 ## 详细统计 | 章节 | 图片数 | 表格数 | 代码块数 | 优先级 | |------|--------|--------|----------|--------| | 01-introduction | 0 | 4 | 1 | P2 | | 02-installation |...",
+      "category": "ELEMENTS-STATISTICS.md"
+    },
+    
+  
+    
+    {
+      "title": "章节编号统一完成报告",
+      "url": "/FINAL-CHAPTER-NUMBERING-REPORT.html",
+      "excerpt": "## ✅ 全部完成 所有18个章节的编号已经完全统一！ ## 📊 修复总结 ### 修复轮次 1. **第一轮**：修复第7-10、14-18章的编号错位问题 2. **第二轮**：统一第1、2、4章的格式（#### → ###） 3. **第三轮**：为第11、12章添加数字编号 4. **第四轮**：为第2、3、4、5章添加数字编号 ### 修复统计 | 修复类型 | 章节数 | 状态 | |---------|--------|------| |...",
+      "category": "FINAL-CHAPTER-NUMBERING-REPORT.md"
+    },
+    
+  
+    
+    {
+      "title": "最终优化总结报告",
+      "url": "/FINAL-OPTIMIZATION-SUMMARY.html",
+      "excerpt": "## 🎉 章节重新编号和优化完成 本次优化工作已完成，教程现在完全符合图书出版规范，并优化了URL和价格信息的处理方式。 --- ## ✅ 完成的主要工作 ### 1. 章节重新编号（100%完成） **调整前**：17章（含子章节编号如&quot;第2.1章&quot;、&quot;第9.1章&quot;） **调整后**：18章（连续编号，第1章到第18章） #### 章节结构 - **第1-5章**：基础篇（从3章扩展到5章） - **第6-9章**：核心功能（4章） - **第10-17章**：进阶功能（从4章扩展到8章） - **第15-18章**：实战案例（4章） #### 重要变更 1. **第2章拆分**：原第2章拆分为3个独立章节 - 第2章：快速安装 -...",
+      "category": "FINAL-OPTIMIZATION-SUMMARY.md"
+    },
+    
+  
+    
+    {
+      "title": "🎉 OpenClaw 教程修复工作最终总结",
+      "url": "/FINAL-SUMMARY.html",
+      "excerpt": "## 📊 总体完成情况 **项目**: OpenClaw 教程错误修复 **开始日期**: 2026-02-14 **完成日期**: 2026-02-14 **工作时长**: 约 8 小时 **完成率**: 78% (7/9) **GitHub 仓库**: https://github.com/xianyu110/awesome-openclaw-tutorial --- ## ✅ 已完成的修复（7个） ### 1. 命令语法错误 - models auth...",
+      "category": "FINAL-SUMMARY.md"
+    },
+    
+  
+    
+    {
+      "title": "📋 教程修复文档说明",
+      "url": "/FIXES-README.html",
+      "excerpt": "本目录包含 OpenClaw 教程的修复总结文档和维护工具。 --- ## 📄 核心文档 ### 1. FINAL-SUMMARY.md **最终修复总结报告** - 完整的修复工作总结 包含内容： - 所有 7 个已完成的修复详情 - 修复统计和工作量分析 - 创建的文档和工具列表 - 经验总结和后续计划 ### 2. ALL-FIXES-COMPLETED.md **修复完成总览** - 简洁的修复概览...",
+      "category": "FIXES-README.md"
+    },
+    
+  
+    
+    {
+      "title": "GEMINI.md - Project Context: Awesome OpenClaw Tutorial",
+      "url": "/GEMINI.html",
+      "excerpt": "## Project Overview **Awesome OpenClaw Tutorial (一本书玩转OpenClaw：超级个体实战指南)** is a comprehensive, open-source Chinese guide for the OpenClaw AI agent framework. It is designed for &quot;Super Individuals&quot; to build personalized AI assistants,...",
+      "category": "GEMINI.md"
+    },
+    
+  
+    
+    {
+      "title": "📋 教程改进总结",
+      "url": "/IMPROVEMENTS-SUMMARY.html",
+      "excerpt": "&gt; 本文档记录了 2026年2月14日 对 awesome-openclaw-tutorial 项目的改进内容 --- ## 🎯 改进目标 根据项目分析，主要完成以下三个目标： 1. ✅ 补充缺失的第16-17章内容 2. ✅ 验证并修复所有文档链接 3. ✅ 添加配置文件模板和示例 --- ## 📝 具体改进内容 ### 1. 补充缺失章节（已移至附录） #### 附录E：常见问题速查 (原第16章)...",
+      "category": "IMPROVEMENTS-SUMMARY.md"
+    },
+    
+  
+    
+    {
+      "title": "🎯 OpenClaw 7天学习路径",
+      "url": "/LEARNING-PATH.html",
+      "excerpt": "&gt; 💡 **从零到精通**：跟着这个路径学习，7天掌握OpenClaw核心技能 --- ## 📅 学习计划概览 | 天数 | 主题 | 学习时间 | 核心目标 | |------|------|---------|---------| | Day 1 | 了解和部署 | 1-2小时 | 完成安装，发送第一条消息 | | Day 2...",
+      "category": "LEARNING-PATH.md"
+    },
+    
+  
+    
+    {
+      "title": "简单罗列问题检查报告",
+      "url": "/LIST-STYLE-ISSUES-REPORT.html",
+      "excerpt": "生成时间：2026-02-23 --- ## 问题总结 经过检查，发现以下章节存在严重的简单罗列问题（列表项过多，缺乏过渡语和段落叙述）： ### 🔴 严重罗列问题（列表项 &gt; 80） | 章节 | 列表项数量 | 严重程度 | 优先级 | |------|-----------|---------|--------| | 第10章 | 390项 | ⚠️⚠️⚠️⚠️⚠️ | P0 | |...",
+      "category": "LIST-STYLE-ISSUES-REPORT.md"
+    },
+    
+  
+    
+    {
+      "title": "",
+      "url": "/OPTIMIZATION-PROGRESS.html",
+      "excerpt": "",
+      "category": "OPTIMIZATION-PROGRESS.md"
+    },
+    
+  
+    
+    {
+      "title": "🦞 Awesome OpenClaw Tutorial",
+      "url": "/README.html",
+      "excerpt": "# 🦞 一本书玩转OpenClaw：超级个体实战指南 &gt; 从零开始打造你的AI工作助手：最全面的中文教程，涵盖安装、配置、实战案例和避坑指南 [![GitHub stars](https://img.shields.io/github/stars/xianyu110/awesome-openclaw-tutorial?style=social)](https://github.com/xianyu110/awesome-openclaw-tutorial) [![GitHub forks](https://img.shields.io/github/forks/xianyu110/awesome-openclaw-tutorial?style=social)](https://github.com/xianyu110/awesome-openclaw-tutorial) [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Version](https://img.shields.io/badge/version-v1.0-green.svg)](https://github.com/xianyu110/awesome-openclaw-tutorial) [![Status](https://img.shields.io/badge/status-完成-success.svg)](PROJECT-SUMMARY.md) ## 🎉 项目状态 **教程已完成，正在持续优化中！** 🎊 - ✅ **17章正文**：约267,000字（新增多 Agent 配置） - ✅ **4个附录**：约25,000字 - ✅ **总字数**：约292,000字 - ✅...",
+      "category": "README.md"
+    },
+    
+  
+    
+    {
+      "title": "章节编号修复完成报告",
+      "url": "/SECTION-NUMBERING-FIXED.html",
+      "excerpt": "## 📋 修复概览 根据图书出版规范，已成功移除所有章节内的二级标题数字编号（如&quot;1.1&quot;、&quot;8.1&quot;等），改为只使用描述性标题。 --- ## ✅ 已修复的文件 ### 1. 第1章：OpenClaw简介 **文件**：`docs/01-basics/01-introduction.md` **修复内容**： - ✅ 移除了 `## 1.1` - `## 1.5` 编号 - ✅ 保留了描述性标题 **修复后示例**： ```markdown ## 什么是OpenClaw ##...",
+      "category": "SECTION-NUMBERING-FIXED.md"
+    },
+    
+  
+    
+    {
+      "title": "章节编号问题汇总",
+      "url": "/SECTION-NUMBERING-ISSUES.html",
+      "excerpt": "## 📋 发现的问题 根据图书出版规范，章节内的二级标题不应该使用数字编号（如&quot;1.1&quot;、&quot;8.1&quot;等），应该只使用描述性标题。 --- ## 🔍 需要修复的文件 ### 1. 第1章：OpenClaw简介 **文件**：`docs/01-basics/01-introduction.md` **当前编号**： - ## 1.1 什么是OpenClaw - ## 1.2 为什么选择OpenClaw - ## 1.3 OpenClaw vs 主流AI工具 - ## 1.4...",
+      "category": "SECTION-NUMBERING-ISSUES.md"
+    },
+    
+  
+    
+    {
+      "title": "Skills清理完成报告",
+      "url": "/SKILLS-CLEANUP-COMPLETED.html",
+      "excerpt": "## ✅ 已完成的工作 ### 1. 删除transcript-api引用 ✅ **删除位置**： - 第10章：Skills扩展 (10-skills-extension.md) **删除内容**： - ❌ 删除了&quot;TranscriptAPI——视频知识提取&quot;整个章节 - ❌ 删除了批量安装命令中的 `transcript-api` - ❌ 删除了示例命令中的 `transcript-api` **更新结果**： - 批量安装命令：9个Skills → 8个Skills - 核心Skills编号：重新调整（3→4,...",
+      "category": "SKILLS-CLEANUP-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "Skills验证清单",
+      "url": "/SKILLS-VERIFICATION-NEEDED.html",
+      "excerpt": "## 📋 需要验证的Skills 以下是教程中提到的所有需要通过 `npx clawhub@latest install` 安装的skills，需要逐一验证是否在ClawHub上真实存在。 --- ## 🔍 验证方法 ```bash # 搜索skill是否存在 npx clawhub@latest search # 尝试安装 npx clawhub@latest install ``` --- ## 📊 Skills清单 ### 第10章：Skills扩展...",
+      "category": "SKILLS-VERIFICATION-NEEDED.md"
+    },
+    
+  
+    
+    {
+      "title": "Skills验证结果报告",
+      "url": "/SKILLS-VERIFICATION-RESULTS.html",
+      "excerpt": "## ✅ 验证完成 已完成对教程中所有skills的验证，基于OpenClaw源码和ClawHub文档。 --- ## 📊 验证结果总结 | 类别 | 总数 | 内置 | ClawHub | 不存在 | 验证率 | |------|------|------|---------|--------|--------| | 核心Skills | 9 | 1 | 待确认...",
+      "category": "SKILLS-VERIFICATION-RESULTS.md"
+    },
+    
+  
+    
+    {
+      "title": "清华大学出版社规范合规性检查报告",
+      "url": "/TSINGHUA-PRESS-COMPLIANCE-CHECK.html",
+      "excerpt": "## 检查时间 2026-02-25 ## 检查依据 `demo.md` - 清华大学出版社书稿体例规范 --- ## 需要修复的问题 ### 1. 图片引用问题 ⚠️ **规范要求:** - 所有图片必须用&quot;如图x-x所示&quot;引出 - 文字描述在上方,图在下方 - 图题在图下方,小五号黑体 **当前问题:** - 部分图片缺少&quot;如图x-x所示&quot;的引出语 - 部分图片没有图题 **需要检查的章节:** - 第3章(5张图片)...",
+      "category": "TSINGHUA-PRESS-COMPLIANCE-CHECK.md"
+    },
+    
+  
+    
+    {
+      "title": "✅ OpenClaw 教程修复工作完成",
+      "url": "/WORK-COMPLETED.html",
+      "excerpt": "## 🎉 工作总结 **项目**: OpenClaw 教程错误修复 **日期**: 2026-02-14 **状态**: ✅ 已完成 **完成率**: 78% (7/9) --- ## 📊 完成情况 ### 已完成的修复（7个） | # | 问题 | 优先级 | 影响范围 | 状态...",
+      "category": "WORK-COMPLETED.md"
+    },
+    
+  
+    
+    {
+      "title": "附录A 命令速查表",
+      "url": "/appendix/A-command-reference.html",
+      "excerpt": "&gt; 💡 **本附录目标**：提供OpenClaw常用命令的快速参考，方便日常使用时查阅。 ## 📋 目录 - A.1 基础命令 - A.2 文件操作命令 - A.3 系统操作命令 - A.4 Skills管理命令 - A.5 高级命令 --- ## A.1 基础命令 ### A.1.1 启动与停止 ```bash #...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "附录B 常用Skills清单",
+      "url": "/appendix/B-skills-catalog.html",
+      "excerpt": "&gt; 💡 **本附录目标**：提供OpenClaw常用Skills的详细清单，包括官方Skills和社区热门Skills，帮助你快速找到需要的功能。 ## 📋 目录 - B.1 官方Skills - B.2 社区热门Skills - B.3 Skills评价和推荐 --- ## B.1 官方Skills ### B.1.1 系统集成类 #### 📸 peekaboo（截图工具） **功能**： - 截取全屏 - 截取窗口...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "附录C API服务商对比",
+      "url": "/appendix/C-api-comparison.html",
+      "excerpt": "&gt; 💡 **本附录目标**：提供OpenClaw可用的各类API服务商详细对比，包括国际主流API、国产大模型API、第三方API服务商和独享账号方案，帮助你选择最适合的API服务。 ## 📋 目录 - C.1 国际主流API - C.2 国产大模型API - C.3 第三方API服务商 - C.4 独享账号方案 --- ## C.1 国际主流API ### C.1.1 Anthropic Claude API #### 基本信息 **官网**：https://www.anthropic.com...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "附录D 社区资源导航",
+      "url": "/appendix/D-community-resources.html",
+      "excerpt": "&gt; 💡 **本附录目标**：提供OpenClaw相关的社区资源导航，包括官方资源、中文社区、学习资源、工具和插件等，帮助你快速找到需要的资源。 ## 📋 目录 - D.1 官方资源 - D.2 中文社区 - D.3 学习资源 - D.4 工具和插件 --- ## D.1 官方资源 ### D.1.1 官方网站 #### OpenClaw官网 **网址**：https://openclaw.ai **内容**： -...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "第16章：常见问题速查",
+      "url": "/appendix/E-common-problems.html",
+      "excerpt": "&gt; 💡 **快速解决**：遇到问题？先在这里找答案，90%的问题都能快速解决 --- ## 📋 目录 - [安装配置问题](#安装配置问题) - [API连接问题](#api连接问题) - [Skills加载问题](#skills加载问题) - [Gateway问题](#gateway问题) - [多平台集成问题](#多平台集成问题) - [文件操作问题](#文件操作问题) - [性能问题](#性能问题) - [权限问题](#权限问题) - [网络问题](#网络问题) - [端口问题](#端口问题) --- ## 🔧...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "附录E：配置文件模板与示例",
+      "url": "/appendix/E-config-templates.html",
+      "excerpt": "&gt; 💡 **开箱即用**：复制这些配置模板，快速完成OpenClaw配置 --- ## 📋 目录 - [基础配置模板](#基础配置模板) - [多模型配置](#多模型配置) - [多平台集成配置](#多平台集成配置) - [Skills配置](#skills配置) - [自动化配置](#自动化配置) - [高级配置](#高级配置) --- ## 🎯 基础配置模板 ### 1. 最小化配置（新手推荐） **文件位置**：`~/.openclaw/config.json` ```json { &quot;gateway&quot;:...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "第17章：避坑指南与最佳实践",
+      "url": "/appendix/F-best-practices.html",
+      "excerpt": "&gt; 💡 **前人经验**：这些是社区总结的最佳实践，帮你避开常见的坑 --- ## 📋 目录 - [新手常犯的10个错误](#新手常犯的10个错误) - [模型选择避坑](#模型选择避坑) - [成本控制避坑](#成本控制避坑) - [安全隐私注意事项](#安全隐私注意事项) - [性能优化最佳实践](#性能优化最佳实践) - [Skills使用最佳实践](#skills使用最佳实践) - [多平台集成最佳实践](#多平台集成最佳实践) - [自动化工作流最佳实践](#自动化工作流最佳实践) --- ## ❌ 新手常犯的10个错误 ### 错误1：不看文档就开始用 **问题**：...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "",
+      "url": "/appendix/F-link-validation.html",
+      "excerpt": "",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "附录G：文档链接验证",
+      "url": "/appendix/G-links-validation.html",
+      "excerpt": "&gt; 📋 **链接检查**：本附录列出教程中所有外部链接和内部链接的验证状态 --- ## 📊 链接统计 | 类型 | 数量 | 状态 | |------|------|------| | 外部链接 | 45+ | ✅ 已验证 | | 内部链接 | 150+ | ✅ 已验证...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "附录H：配置文件模板和示例",
+      "url": "/appendix/H-config-templates.html",
+      "excerpt": "&gt; 📝 **开箱即用**：复制这些配置模板，快速开始使用OpenClaw --- ## 📋 目录 - [基础配置模板](#基础配置模板) - [API配置模板](#api配置模板) - [多平台集成配置](#多平台集成配置) - [Skills配置模板](#skills配置模板) - [自动化配置模板](#自动化配置模板) - [高级配置模板](#高级配置模板) --- ## 🎯 基础配置模板 ### 1. 最小配置（新手推荐） **文件位置**：`~/.openclaw/config.json` ```json { &quot;gateway&quot;:...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "附录 I：思考题参考答案",
+      "url": "/appendix/I-thinking-questions-answers.html",
+      "excerpt": "&gt; 💡 本附录提供教程中各章节思考题的参考答案，帮助读者更好地理解和应用 OpenClaw。 --- ## 第1章：认识 OpenClaw ### 思考题 1. 你目前使用什么AI工具？遇到了什么问题？ 2. OpenClaw的哪个功能最吸引你？ 3. 你打算用OpenClaw做什么？ ### 参考答案 #### 问题1：你目前使用什么AI工具？遇到了什么问题？ **常见AI工具及其问题**： **ChatGPT**： - ✅ 优点：对话流畅、知识丰富 - ❌ 问题： - 无法访问本地文件...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "飞书Bot配置检查清单",
+      "url": "/appendix/J-feishu-checklist.html",
+      "excerpt": "&gt; ✅ 使用本清单确保飞书Bot配置完整，避免常见问题 --- ## 📋 配置前准备 - [ ] 已安装 OpenClaw（版本 2026.2.9+） - [ ] 已注册飞书开放平台账号 - [ ] 已创建企业/团队（个人也可以） - [ ] 网络可以访问飞书开放平台 --- ## 🔧 应用创建（飞书开放平台） ###...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw API Key 配置完整指南",
+      "url": "/appendix/K-api-key-config-guide.html",
+      "excerpt": "## 📋 配置方式概览 OpenClaw 支持多种 API Key 配置方式，每种方式都有其适用场景和优先级。 ### 配置方式对比 | 方式 | 优先级 | 适用场景 | 持久化 | 难度 | | -------------- | --------------- | ----------------------- | ------ |...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw 配置文件结构完整指南",
+      "url": "/appendix/L-config-file-structure.html",
+      "excerpt": "## 📁 配置文件目录结构 ### 全局配置目录 ```text ~/.openclaw/ # 全局配置根目录 ├── openclaw.json # 全局配置（所有 Agent 共享） ├── credentials/ # 认证凭据目录 │ └── oauth.json # OAuth 凭据 ├── agents/ # Agent 配置目录...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "🔍 搜索功能使用指南",
+      "url": "/appendix/M-search-guide.html",
+      "excerpt": "&gt; 本教程的搜索功能专注于标题搜索，帮助你快速找到需要的章节 --- ## 📖 搜索说明 ### 搜索范围 本站搜索功能**仅搜索文档标题**，不搜索正文内容。这样设计的原因： - ✅ **更精准**：直接定位到章节标题 - ✅ **更快速**：搜索速度更快 - ✅ **更清晰**：结果更容易理解 ### 支持的内容 搜索覆盖以下内容的标题： - 📚 **15章正文**：第1-15章的所有标题 - 📖 **8个附录**：附录A-H的标题 - 💡 **示例文档**：examples目录下的文档标题...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw Skills 生态说明",
+      "url": "/appendix/N-skills-ecosystem.html",
+      "excerpt": "## 📊 Skills 分类统计（2026年2月） ### 📦 内置 Skills（预装） **数量**: 49个 **位置**: OpenClaw 安装包自带 **特点**: 开箱即用，无需安装 **类型**: 文件管理、知识管理、日程管理、自动化等 **说明**: 这些 Skills 在安装 OpenClaw 时就已经包含，可以直接使用，无需额外安装。 **查看命令**: ````bash openclaw skills list --builtin ```text...",
+      "category": "appendix"
+    },
+    
+  
+    
+    {
+      "title": "第11章：多平台集成",
+      "url": "/backups/add-numbers-20260220-161352/11-multi-platform-integration.html",
+      "excerpt": "&gt; 💡 **本章目标**：学会将OpenClaw接入飞书、企业微信、钉钉、QQ等主流平台，实现随时随地使用AI助手。 ![多平台集成示意图](https://upload.maynor1024.live/file/1770742223389_04-test-chat.png) --- ## 📋 本章导航 ### 核心章节 - **[9.1 飞书Bot配置](09-1-feishu-bot.md)** ⭐ 强烈推荐 - 最现代化、开发友好的平台 - 支持流式输出、富文本、多Agent - 适合个人和团队使用 - **[9.2 企业微信+钉钉配置](09-2-wework-dingtalk.md)** - 企业微信：与微信互通，企业级功能 - 钉钉：办公自动化，审批流程 - 适合企业用户...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第9.1章：飞书Bot配置",
+      "url": "/backups/add-numbers-20260220-161352/12-feishu-bot.html",
+      "excerpt": "&gt; 💡 **推荐指数**：⭐⭐⭐⭐⭐ 飞书是国内最推荐的IM平台，功能完整、开发友好。 &gt; 💡 **状态**：生产就绪，支持机器人私聊和群组，使用 WebSocket 长连接模式接收消息。 ![飞书Bot示意图](https://upload.maynor1024.live/file/1770742223389_04-test-chat.png) --- ## 📋 本章导航 - [9.1.1 飞书机器人介绍](#911-飞书机器人介绍) - [9.1.2 快速开始](#912-快速开始) - [9.1.3 创建飞书应用](#913-创建飞书应用) - [9.1.4 配置OpenClaw](#914-配置openclaw) - [9.1.5 启动并测试](#915-启动并测试) -...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第2章：快速安装",
+      "url": "/backups/add-numbers-ch2-5-20260220-161637/02-installation.html",
+      "excerpt": "&gt; 本章将手把手教你安装 OpenClaw。 ![OpenClaw 安装界面](https://upload.maynor1024.live/file/1771085321300_installation-interface.png) --- ## 📋 前提条件与推荐配置 ### 推荐配置 为了获得最佳体验，我们推荐： **操作系统**： - 🍎 **Mac（强烈推荐）**：原生支持最完善，可操作日历、备忘录、截图等系统功能 - 🪟 Windows：完全可用，但部分系统集成功能受限 - 🐧 Linux：适合开发者，配置灵活 **IM工具选择**： - 🌍 **国外用户**：推荐 **Telegram**（适配度最好，功能最完整） - 🇨🇳 **国内用户**：推荐...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第3章：进阶部署",
+      "url": "/backups/add-numbers-ch2-5-20260220-161637/03-advanced-deployment.html",
+      "excerpt": "&gt; 本章介绍Windows、Linux、Docker和Cloudflare Workers等进阶部署方式。 ![进阶部署方案](https://upload.maynor1024.live/file/1770963301031_attachment_531c0e90-e8a2-469c-b6ec-b9811a55edfa_image.png) --- ## 📋 本章导航 - [Windows本地部署](#windows本地部署) - [Linux本地部署](#linux本地部署) - [国内一键安装（完整版）](#国内一键安装完整版) - [Cloudflare Workers部署](#cloudflare-workers部署) - [Docker部署](#docker部署) **其他章节**： - 📖 **快速安装** → [第2章：快速安装](/backups/add-numbers-ch2-5-20260220-161637/02-installation.html) - 🔧 **维护升级** → [第4章：维护升级](/backups/add-numbers-ch2-5-20260220-161637/04-maintenance-upgrade.html)...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第4章：维护升级",
+      "url": "/backups/add-numbers-ch2-5-20260220-161637/04-maintenance-upgrade.html",
+      "excerpt": "&gt; 本章介绍OpenClaw的更新维护、API配置详解和版本升级指南。 --- ## 📋 本章导航 - [更新和维护](#更新和维护) - [API配置详解](#api配置详解) - [版本升级指南](#版本升级指南) **其他章节**： - 📖 **快速安装** → [第2章：快速安装](/backups/add-numbers-ch2-5-20260220-161637/02-installation.html) - 🔧 **进阶部署** → [第3章：进阶部署](/backups/add-numbers-ch2-5-20260220-161637/03-advanced-deployment.html) --- ## 更新和维护 &gt; 🔄 **保持最新**：定期更新 OpenClaw...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第5章：快速上手",
+      "url": "/backups/add-numbers-ch2-5-20260220-161637/05-quick-start.html",
+      "excerpt": "&gt; 恭喜你完成了安装！现在开始使用 OpenClaw，体验AI助手的魅力。 ## 快速导航 - 🎯 [第一次对话](#第一次对话) - 📝 [基本命令使用](#基本命令使用) - 🎭 [人设配置技巧](#人设配置技巧) - 🤖 [模型选择指南](#模型选择指南) ## 第一次对话 ### 启动OpenClaw 根据你的部署方式，选择对应的启动方法： #### 云端部署用户 1. **通过Web UI访问**： ``` http://你的服务器IP:18789/?token=你的token ```...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第7章 知识库管理",
+      "url": "/backups/chapter-fix-20260220-160456/07-knowledge-management.html",
+      "excerpt": "&gt; 💡 **本章目标**：学会使用 OpenClaw构建个人知识库系统，实现网页文章存档、GitHub项目管理、论文笔记整理和跨设备同步。 ## 📚 本章内容 - 5.1 网页文章存档 - 5.2 GitHub项目管理 - 5.3 论文笔记整理 - 5.4 跨设备同步方案 --- ## 网页文章存档 ### 5.1.1 为什么需要文章存档 在信息爆炸的时代，每天都会看到大量优质内容： - 技术博客文章 - 行业资讯报道...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第8章 日程与任务管理",
+      "url": "/backups/chapter-fix-20260220-160456/08-schedule-management.html",
+      "excerpt": "&gt; 💡 **本章目标**：学会使用 OpenClaw管理日程和任务，实现日历自动创建、微信截图识别、批量日程导入和智能提醒设置。 ## 📅 本章内容 - 6.1 日历自动创建 - 6.2 微信截图识别 - 6.3 批量日程导入 - 6.4 提醒设置技巧 --- ## 日历自动创建 ### 6.1.1 为什么需要日历自动创建 在日常工作中，经常遇到这些场景： - 📱 微信聊天中约定会议时间 -...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第9章 自动化工作流",
+      "url": "/backups/chapter-fix-20260220-160456/09-automation-workflow.html",
+      "excerpt": "&gt; 💡 **本章目标**：学会使用 OpenClaw构建自动化工作流，实现定时任务、网站监控、日报推送和循环任务配置。 ## 🤖 本章内容 - 7.1 定时任务设置 - 7.2 网站监控实战 - 7.3 日报自动推送 - 7.4 循环任务配置 --- ## 定时任务设置 ### 7.1.1 什么是定时任务 **定义**： 定时任务是指在指定时间自动执行的任务，无需人工干预。 **OpenClaw的独特优势**： - ✅...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第14章 API服务集成（绘图/Notion/视频/语音）",
+      "url": "/backups/chapter-fix-20260220-160456/14-api-integration.html",
+      "excerpt": "&gt; 接入第三方服务，让AI能力更强大 本章将介绍如何将OpenClaw与各种第三方API服务集成，扩展AI的能力边界。重点介绍4个实用场景的配置方法：AI绘图、Notion数据同步、视频生成和语音合成。 💡 **本章重点**：API集成的配置方法和基础使用。详细的实战案例请参考第17章《创意应用探索》。 --- ## AI绘图服务集成 ### 10.1.1 服务选择 OpenClaw支持多种AI绘图服务： | 服务 | 特点 | 成本 | 推荐场景 | | ---------------- | ------------------ | ------------------- | ---------------- |...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第15章 高级配置（多模型切换/成本优化/性能调优）",
+      "url": "/backups/chapter-fix-20260220-160456/15-advanced-configuration.html",
+      "excerpt": "&gt; 💡 **本章目标**：掌握OpenClaw的高级配置技巧，包括Antigravity Manager配置、多模型切换、成本优化和性能调优。 ## ⚙️ 本章内容 - 11.1 Antigravity Manager完全配置指南 - 11.2 多模型切换策略 - 11.3 记忆搜索配置（Memory Search） - 11.4 成本优化方案 - 11.5 性能调优技巧 - 11.6 模型提供商配置详解 - 11.7 工具系统详解...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第15章 5类人群的效率提升实战",
+      "url": "/backups/chapter-fix-20260220-160456/15-personal-productivity.html",
+      "excerpt": "&gt; 💡 **本章目标**：通过5个真实场景，学习如何用OpenClaw打造个人效率提升系统，涵盖知识工作者、程序员、内容创作者、学生和超级个体的完整工作流。 ## 🎯 本章内容 - 12.1 知识工作者高效工作流落地 - 12.2 程序员的开发助手实战 - 12.3 内容创作者的工作流优化 - 12.4 学生的学习助手应用 - 12.5 云上OpenClaw的5种正确打开方式 --- ## 11.1 知识工作者的一天 ### 11.1.1 场景描述 **角色**：张明，管理咨询顾问 **工作特点**：...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第16章 高级自动化工作流（多Skills组合/知识图谱）",
+      "url": "/backups/chapter-fix-20260220-160456/16-advanced-automation.html",
+      "excerpt": "&gt; 💡 **本章目标**：学习高级自动化工作流、多Skills组合应用、个人知识图谱构建和效率优化策略，让你成为真正的超级个体。 ## 🎯 本章内容 - 13.1 高级自动化工作流 - 13.2 多Skills组合应用 - 13.3 个人知识图谱构建 - 13.4 效率优化策略 - 13.5 5个高级自动化案例（ROI 9000%-15900%） - 12.5 Coding Agent工作流 --- ## 12.1 高级自动化工作流...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第17章 创意应用探索（AI绘画/视频/翻译/数据分析）",
+      "url": "/backups/chapter-fix-20260220-160456/17-creative-applications.html",
+      "excerpt": "&gt; 💡 **本章目标**：探索OpenClaw在创意领域的应用，包括AI绘画工作流、视频脚本生成、多语言翻译和数据分析自动化。 ## 🎯 本章内容 - 14.1 AI绘画工作流 - 14.2 视频脚本生成 - 14.3 多语言翻译助手 - 14.4 数据分析自动化 - 14.5 多Agent头脑风暴 --- ## 14.1 AI绘画工作流 ### 14.1.1 场景描述 **用户**：内容创作者、设计师、自媒体运营、教程作者 **需求**：快速生成配图、白板图、Logo设计、批量处理...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第18章 一人公司实战案例（内容创作/社群运营）",
+      "url": "/backups/chapter-fix-20260220-160456/18-solo-entrepreneur-cases.html",
+      "excerpt": "&gt; 💡 **本章目标**：通过2个真实的一人公司案例，展示如何用OpenClaw实现商业闭环，从内容创作到社群运营，从0到1跑通完整业务流程。 ## 🎯 本章内容 - 15.1 案例1：10分钟完成全平台内容发布 - 15.2 案例2：1天冷启动100人付费社群 - 15.3 一人公司的核心方法论 - 15.4 可复制的自动化模板 --- ## 15.1 案例1：10分钟完成全平台内容发布 ### 15.1.1 案例背景 **创作者**：某内容创作者（AI编程领域） **痛点**：传统内容创作流程耗时3小时 **目标**：实现从选题到全平台发布的自动化 **效果**：3小时 →...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第1章：认识OpenClaw",
+      "url": "/backups/format-simple-20260220-160949/01-introduction.html",
+      "excerpt": "&gt; 在开始使用 OpenClaw之前，先了解它是什么，为什么要用它，以及它能带来什么。 &gt; ⚠️ **版本说明**：由于 OpenClaw 仍在快速开发中，本教程基于 **2026.2.9** 版本编写。该版本经过充分验证，稳定可靠。 &gt; 💡 **重要前提**：OpenClaw 预装了 **49个内置技能（Skills）**，本教程中的大部分功能演示都基于这些内置技能。这些技能涵盖文件管理、知识管理、日程管理、自动化等核心场景，开箱即用。如果某些功能无法使用，请先确认相关技能是否已启用（详见[第8章：Skills扩展](../03-advanced/08-skills-extension.md)）。 --- ## 什么是OpenClaw ![OpenClaw Logo - 开源AI智能体网关](https://upload.maynor1024.live/file/1770806852123_openclaw-logo-text-dark.png) ### 一句话介绍 OpenClaw 是一个**开源的 AI 智能体 Gateway 网关**，让你可以在本地部署...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第2章：快速安装",
+      "url": "/backups/format-simple-20260220-160949/02-installation.html",
+      "excerpt": "&gt; 本章将手把手教你安装 OpenClaw。 ![OpenClaw 安装界面](https://upload.maynor1024.live/file/1771085321300_installation-interface.png) --- ## 📋 前提条件与推荐配置 ### 推荐配置 为了获得最佳体验，我们推荐： **操作系统**： - 🍎 **Mac（强烈推荐）**：原生支持最完善，可操作日历、备忘录、截图等系统功能 - 🪟 Windows：完全可用，但部分系统集成功能受限 - 🐧 Linux：适合开发者，配置灵活 **IM工具选择**： - 🌍 **国外用户**：推荐 **Telegram**（适配度最好，功能最完整） - 🇨🇳 **国内用户**：推荐...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第4章：维护升级",
+      "url": "/backups/format-simple-20260220-160949/04-maintenance-upgrade.html",
+      "excerpt": "&gt; 本章介绍OpenClaw的更新维护、API配置详解和版本升级指南。 --- ## 📋 本章导航 - [更新和维护](#更新和维护) - [API配置详解](#api配置详解) - [版本升级指南](#版本升级指南) **其他章节**： - 📖 **快速安装** → [第2章：快速安装](/backups/format-simple-20260220-160949/02-installation.html) - 🔧 **进阶部署** → [第3章：进阶部署](03-advanced-deployment.md) --- ## 更新和维护 &gt; 🔄 **保持最新**：定期更新 OpenClaw...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw 工具策略配置完全指南",
+      "url": "/backups/format-simple-20260220-160949/16-tools-policy.html",
+      "excerpt": "## 目录 1. [概述](#概述) 2. [工具策略架构](#工具策略架构) 3. [配置文件（Profile）](#配置文件profile) 4. [基础策略配置](#基础策略配置) 5. [高级策略配置](#高级策略配置) 6. [网络工具配置](#网络工具配置) 7. [执行工具配置](#执行工具配置) 8. [沙箱策略](#沙箱策略) 9. [分组和用户级策略](#分组和用户级策略) 10. [最佳实践](#最佳实践) 11. [常见问题](#常见问题) --- ## 概述 OpenClaw 的工具策略系统是一个强大而灵活的权限管理框架，允许你精确控制 AI...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw Node 节点完全指南",
+      "url": "/backups/format-simple-20260220-160949/17-node-management.html",
+      "excerpt": "## 目录 1. [什么是 Node 节点](#什么是-node-节点) 2. [Node 节点架构](#node-节点架构) 3. [Node 节点类型](#node-节点类型) 4. [节点配对流程](#节点配对流程) 5. [节点管理](#节点管理) 6. [节点命令系统](#节点命令系统) 7. [远程执行](#远程执行) 8. [浏览器代理](#浏览器代理) 9. [节点权限管理](#节点权限管理) 10. [实战场景](#实战场景) 11. [故障排查](#故障排查) 12. [最佳实践](#最佳实践)...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第1章：认识OpenClaw",
+      "url": "/backups/format-unify-20260220-160917/01-introduction.html",
+      "excerpt": "&gt; 在开始使用 OpenClaw之前，先了解它是什么，为什么要用它，以及它能带来什么。 &gt; ⚠️ **版本说明**：由于 OpenClaw 仍在快速开发中，本教程基于 **2026.2.9** 版本编写。该版本经过充分验证，稳定可靠。 &gt; 💡 **重要前提**：OpenClaw 预装了 **49个内置技能（Skills）**，本教程中的大部分功能演示都基于这些内置技能。这些技能涵盖文件管理、知识管理、日程管理、自动化等核心场景，开箱即用。如果某些功能无法使用，请先确认相关技能是否已启用（详见[第8章：Skills扩展](../03-advanced/08-skills-extension.md)）。 --- ## 什么是OpenClaw ![OpenClaw Logo - 开源AI智能体网关](https://upload.maynor1024.live/file/1770806852123_openclaw-logo-text-dark.png) ### 一句话介绍 OpenClaw 是一个**开源的 AI 智能体 Gateway 网关**，让你可以在本地部署...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第2章：快速安装",
+      "url": "/backups/format-unify-20260220-160917/02-installation.html",
+      "excerpt": "&gt; 本章将手把手教你安装 OpenClaw。 ![OpenClaw 安装界面](https://upload.maynor1024.live/file/1771085321300_installation-interface.png) --- ## 📋 前提条件与推荐配置 ### 推荐配置 为了获得最佳体验，我们推荐： **操作系统**： - 🍎 **Mac（强烈推荐）**：原生支持最完善，可操作日历、备忘录、截图等系统功能 - 🪟 Windows：完全可用，但部分系统集成功能受限 - 🐧 Linux：适合开发者，配置灵活 **IM工具选择**： - 🌍 **国外用户**：推荐 **Telegram**（适配度最好，功能最完整） - 🇨🇳 **国内用户**：推荐...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第4章：维护升级",
+      "url": "/backups/format-unify-20260220-160917/04-maintenance-upgrade.html",
+      "excerpt": "&gt; 本章介绍OpenClaw的更新维护、API配置详解和版本升级指南。 --- ## 📋 本章导航 - [更新和维护](#更新和维护) - [API配置详解](#api配置详解) - [版本升级指南](#版本升级指南) **其他章节**： - 📖 **快速安装** → [第2章：快速安装](/backups/format-unify-20260220-160917/02-installation.html) - 🔧 **进阶部署** → [第3章：进阶部署](03-advanced-deployment.md) --- ## 更新和维护 &gt; 🔄 **保持最新**：定期更新 OpenClaw...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw 工具策略配置完全指南",
+      "url": "/backups/format-unify-20260220-160917/16-tools-policy.html",
+      "excerpt": "## 目录 1. [概述](#概述) 2. [工具策略架构](#工具策略架构) 3. [配置文件（Profile）](#配置文件profile) 4. [基础策略配置](#基础策略配置) 5. [高级策略配置](#高级策略配置) 6. [网络工具配置](#网络工具配置) 7. [执行工具配置](#执行工具配置) 8. [沙箱策略](#沙箱策略) 9. [分组和用户级策略](#分组和用户级策略) 10. [最佳实践](#最佳实践) 11. [常见问题](#常见问题) --- ## 概述 OpenClaw 的工具策略系统是一个强大而灵活的权限管理框架，允许你精确控制 AI...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw Node 节点完全指南",
+      "url": "/backups/format-unify-20260220-160917/17-node-management.html",
+      "excerpt": "## 目录 1. [什么是 Node 节点](#什么是-node-节点) 2. [Node 节点架构](#node-节点架构) 3. [Node 节点类型](#node-节点类型) 4. [节点配对流程](#节点配对流程) 5. [节点管理](#节点管理) 6. [节点命令系统](#节点命令系统) 7. [远程执行](#远程执行) 8. [浏览器代理](#浏览器代理) 9. [节点权限管理](#节点权限管理) 10. [实战场景](#实战场景) 11. [故障排查](#故障排查) 12. [最佳实践](#最佳实践)...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第1章：认识OpenClaw",
+      "url": "/backups/version-update-20260305-215243/docs/01-basics/01-introduction.html",
+      "excerpt": "在开始使用 OpenClaw 之前，有必要先了解它是什么、为何值得使用，以及它究竟能带来什么改变。本章从产品定义出发，逐步展开核心能力、横向对比和适用场景，帮助读者在动手安装之前形成清晰的整体认知。 注意：**版本说明**：由于 OpenClaw 仍在快速开发中，本教程基于 **2026.2.9** 版本编写。该版本经过充分验证，稳定可靠。 注意：**重要前提**：OpenClaw 预装了 **49个内置技能（Skills）**，本教程中的大部分功能演示都基于这些内置技能。这些技能涵盖文件管理、知识管理、日程管理、自动化等核心场景，开箱即用。如果某些功能无法使用，请先确认相关技能是否已启用，详见第8章。 --- ## 什么是OpenClaw 如图1-1所示，OpenClaw 的官方标志体现了其开源与智能化的定位。 图1-1 OpenClaw 标志 ### 一句话介绍 OpenClaw 是一个**开源的 AI 智能体 Gateway 网关**，可在本地部署 AI 助手，访问本地文件，并通过多个平台（飞书、企微、QQ等）随时使用。它将 AI...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第2章：快速安装",
+      "url": "/backups/version-update-20260305-215243/docs/01-basics/02-installation.html",
+      "excerpt": "本章介绍 OpenClaw 的三种主要安装方式，并说明如何配置 AI 模型。读者可根据自身设备条件和使用场景选择合适的部署方案。 --- ## 本章导航 - [前提条件与推荐配置](#前提条件与推荐配置) - [Mac本地部署（推荐）](#21-mac本地部署推荐) - [云端一键部署](#22-云端一键部署) - [国内一键安装（快速版）](#23-国内一键安装快速版) - [快速API配置](#24-快速api配置) - [常见问题](#25-常见问题) 其他章节：进阶部署见第3章，维护升级见第4章。 --- ## 前提条件与推荐配置 本节说明运行 OpenClaw 所需的基本条件，以及在操作系统、即时通讯工具和部署方式方面的推荐选项。根据以下推荐配置，选择最适合当前使用场景的组合。 ### 推荐配置 **操作系统**：...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第3章：进阶部署",
+      "url": "/backups/version-update-20260305-215243/docs/01-basics/03-advanced-deployment.html",
+      "excerpt": "本章面向需要在特定环境中稳定运行 OpenClaw 的用户，介绍 Windows、Linux、Docker 以及 Cloudflare Workers 四种进阶部署方式。每种方式各有侧重：Windows 部署适合桌面用户日常使用，Linux 部署适合开发者，Docker 部署适合追求环境隔离的运维场景，Cloudflare Workers 部署则适合希望获得全球边缘网络加速的用户。读者可根据自身环境和需求选择合适的方案，完成本章后可继续阅读第4章了解维护升级流程。 --- ## 本章导航 本章共包含以下五个主要部分，可按需跳转阅读： - 3.1节：Windows本地部署 - 3.2节：Linux本地部署 - 3.3节：国内一键安装（完整版） - 3.4节：Cloudflare Workers部署 - 3.5节：Docker部署 如需了解基础安装流程，请参阅第2章。如需了解系统维护和版本升级方法，请参阅第4章。 ---...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第4章：维护升级",
+      "url": "/backups/version-update-20260305-215243/docs/01-basics/04-maintenance-upgrade.html",
+      "excerpt": "本章围绕 OpenClaw 的日常运维展开，依次介绍更新维护操作、API 配置的完整方法以及版本升级的规范流程。读者完成第2章安装和第3章进阶部署之后，即可将本章作为持续使用阶段的操作手册。 --- ## 目录 本章导航 - [更新和维护](#更新和维护) - [API配置详解](#api配置详解) - [版本升级指南](#版本升级指南) 其他章节参考：快速安装内容见第2章，进阶部署内容见第3章。 --- ## 4.1 更新和维护 定期维护是保证 OpenClaw 稳定运行的基础工作。本节涵盖版本更新、数据备份、运行监控以及常见故障处理，建议将其纳入日常运维流程。 ### 检查更新 在执行更新操作之前，应先确认本地已安装版本与最新发布版本的差异。以下命令可分别查看当前版本和仓库最新发布标签： ```bash //第4章/check-version.sh # 检查当前版本 openclaw...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第5章：快速上手",
+      "url": "/backups/version-update-20260305-215243/docs/01-basics/05-quick-start.html",
+      "excerpt": "完成安装后，即可开始使用 OpenClaw，体验 AI 助手的全部功能。本章将从第一次对话出发，依次介绍基本命令的使用方式、人设配置技巧、模型选择方法，以及 Gateway 网关的常用配置场景。读者按顺序完成每一节的实操练习，便可在本章结束时掌握 OpenClaw 的日常使用基础。 ## 快速导航 - 5.1 第一次对话 - 5.2 基本命令使用 - 5.3 人设配置技巧 - 5.4 模型选择指南 - 5.5 Gateway 网关配置（进阶） ## 5.1 第一次对话 ###...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第6章 本地文件管理",
+      "url": "/backups/version-update-20260305-215243/docs/02-core-features/06-file-management.html",
+      "excerpt": "OpenClaw 最显著的能力之一，是可以直接访问和操作本机文件系统。这一点使它与所有在线 AI 产品形成本质区别：在线 AI 只能处理用户主动上传的文件，而 OpenClaw 可以主动在指定目录中搜索、读取、整理和删除文件，无需人工逐一上传。本章围绕这一核心能力展开，分别讲解智能文件搜索、批量文件处理、文件自动整理与硬盘清理优化四个主题，帮助读者在日常工作中将重复性的文件操作交给 OpenClaw 代为完成。 ## 本章内容 - 6.1 智能文件搜索 - 6.2 批量文件处理 - 6.3 文件自动整理 - 6.4 硬盘清理优化 --- ## 6.1 智能文件搜索 ### 6.1.1...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第7章 知识库管理",
+      "url": "/backups/version-update-20260305-215243/docs/02-core-features/07-knowledge-management.html",
+      "excerpt": "本章目标：学会使用 OpenClaw 构建个人知识库系统，实现网页文章存档、开源项目调研分析、论文笔记整理和跨设备同步。随着信息来源不断增多，单纯依靠浏览器书签或手动记录已难以满足系统化管理的需求。本章将通过实战案例演示 OpenClaw 如何把分散的网页内容、技术资料和学术文献统一纳入结构化的知识库体系，并借助 iCloud、Notion 或 Obsidian 实现跨设备访问。 ## 本章内容 - 7.1 网页文章存档 - 7.2 GitHub 项目管理 - 7.3 论文笔记整理 - 7.4 跨设备同步方案 --- ## 7.1 网页文章存档 ### 7.1.1...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第8章 日程与任务管理",
+      "url": "/backups/version-update-20260305-215243/docs/02-core-features/08-schedule-management.html",
+      "excerpt": "本章目标：学会使用 OpenClaw 管理日程和任务，实现日历自动创建、微信截图识别、批量日程导入和智能提醒设置。在阅读本章之前，建议先完成第2章的安装配置，确保 OpenClaw 已获得 Mac 日历的访问权限。本章内容与第9章自动化工作流紧密衔接，掌握本章技能后，可进一步将日程管理纳入自动化流程。 ## 本章内容 - 8.1 日历自动创建 - 8.2 微信截图识别 - 8.3 批量日程导入 - 8.4 提醒设置技巧 --- ## 8.1 日历自动创建 日历自动创建是 OpenClaw 日程管理体系的基础。在日常工作中，用户往往需要将散落在聊天、邮件、文档中的约定信息手动录入日历，这一过程耗时且容易出错。OpenClaw 通过自然语言理解能力，将文字描述直接转化为结构化的日历事件，从根本上解决了信息录入效率低下的问题。 ###...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第9章 自动化工作流",
+      "url": "/backups/version-update-20260305-215243/docs/02-core-features/09-automation-workflow.html",
+      "excerpt": "本章目标：学会使用 OpenClaw 构建自动化工作流，实现定时任务、网站监控、日报推送和循环任务配置。自动化工作流是 OpenClaw 区别于普通对话型 AI 助手的核心能力之一——它不需要用户主动触发，而是由系统在指定时间或条件满足时主动发起动作，从而把重复性、周期性的工作交给机器完成，让用户专注于真正需要判断和创造的事情。 ## 本章内容 - 9.1 定时任务设置 - 9.2 网站监控实战 - 9.3 日报自动推送 - 9.4 循环任务配置 --- ## 9.1 定时任务设置 定时任务是自动化工作流最基础的构成单元。本节首先介绍 OpenClaw 实现定时任务的底层机制，然后从简单提醒逐步过渡到周报、月报等复合场景，最后讲解 Cron 表达式，使读者具备自行配置任意时间规则的能力。...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第10章 Skills扩展：让AI从”能说”到”能做”",
+      "url": "/backups/version-update-20260305-215243/docs/03-advanced/10-skills-extension.html",
+      "excerpt": "&gt; 提示： **本章目标**：深入理解Skills本质，学会使用ClawHub技能市场，掌握必装Skills推荐，学习自定义Skills开发和管理技巧。 &gt; ！ **重要提示**：没有Skills的OpenClaw只是1个聊天机器人，有了Skills才能真正成为你的AI助手！ &gt; 【数据】 **Skills 生态概览**：OpenClaw 拥有庞大的 Skills 生态系统，包括： &gt; - **内置Skills**：52个（随OpenClaw安装，无需额外安装） &gt; - **ClawHub Skills**：需要通过 `npx clawhub@latest install` 安装 &gt; - **自定义Skills**：可以自己创建和分享 &gt; &gt; 详细分类和说明请参考本章内容。...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第11章：多平台集成",
+      "url": "/backups/version-update-20260305-215243/docs/03-advanced/11-multi-platform-integration.html",
+      "excerpt": "本章目标是学会将OpenClaw接入飞书、企业微信、钉钉、QQ等主流平台，实现随时随地使用AI助手。掌握多平台集成后，读者可以根据自身的工作习惯和团队需求，灵活选择最合适的接入方案。 如图11-1所示，多平台集成的整体架构将OpenClaw的核心服务通过统一的Gateway层对接多个IM平台，各平台Bot独立配置、并行运行，互不影响。 ![多平台集成示意图](https://upload.maynor1024.live/file/1770742223389_04-test-chat.png) 图11-1 多平台集成示意图 --- ## 11.1 为什么需要多平台集成 在实际使用场景中，不同用户群体依赖不同的即时通讯工具。企业员工的日常沟通主要依托飞书或企业微信，而个人用户的社交需求更多集中在QQ等平台。如果AI助手只能在一个固定入口访问，使用频率和便利性将受到明显限制。 OpenClaw通过插件化的多平台集成方案解决了这一问题。其主要优势体现在以下几个方面： - **随时随地使用**：手机、电脑、平板均可通过已有的IM客户端访问AI助手，无需单独打开Web界面 - **团队协作**：多人可共享同一个AI助手实例，在群组中协同使用，提升团队整体效率 - **场景适配**：工作场景使用飞书，个人生活场景使用QQ，国际协作场景使用Telegram，各平台分工明确 - **统一管理**：所有平台的配置、日志和访问控制均由OpenClaw统一管理，运维成本低 理解多平台集成的价值后，下一步是根据自身情况选择合适的平台优先接入。 --- ## 11.2 平台选择指南 选择接入平台时，需要综合考虑三个维度：一是使用者的地理位置和语言习惯，国内用户与国际用户的平台生态差异明显；二是使用场景，个人效率工具与企业办公工具对功能的侧重不同；三是平台的API成熟度，直接决定配置难度和后期维护成本。以下按国内、国外两条路径分别说明推荐选择。 ### 11.2.1 国内用户推荐 对于国内用户，飞书是首选平台，企业微信和钉钉作为备选，适合有特定企业系统绑定需求的用户。 ####...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第12章：飞书Bot配置",
+      "url": "/backups/version-update-20260305-215243/docs/03-advanced/12-feishu-bot.html",
+      "excerpt": "推荐指数：五星。飞书是国内最推荐的IM平台，功能完整、开发友好。 状态：生产就绪，支持机器人私聊和群组，使用 WebSocket 长连接模式接收消息。 --- ## 12.1 飞书机器人介绍 ### 12.1.1 为什么选择飞书？ 飞书（Lark/Feishu）是字节跳动推出的企业协作平台，凭借其完善的开放能力和友好的开发体验，成为 OpenClaw 最推荐对接的 IM 渠道。 **技术优势**： - **流式输出**：支持实时流式响应，消息逐字呈现，交互体验最好 - **富文本支持**：支持 Markdown 语法和卡片消息，便于格式化输出 - **API 完善**：开发文档清晰，接口设计规范，版本迭代稳定 - **WebSocket 长连接**：消息实时推送，无需配置公网地址即可接收事件 **功能优势**：...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第13章：企业微信、钉钉与QQ配置",
+      "url": "/backups/version-update-20260305-215243/docs/03-advanced/13-wework-dingtalk-qq.html",
+      "excerpt": "本章介绍如何将 OpenClaw 接入企业微信、钉钉和 QQ 三个平台。这三个平台在国内拥有庞大的用户基础，分别面向不同的使用场景：企业微信以与微信生态打通为核心优势，适合需要对外服务的企业；钉钉深耕办公自动化，适合审批流程和考勤管理需求较强的企业；QQ 则以个人社交为主，适合兴趣社区和个人开发者。读者可根据实际需求选择其中一个或多个平台接入。 安装与基础配置请参阅第2章，多平台接入的统一架构说明请参阅第11章，飞书的接入方式已在第12章详细介绍。 --- ## 本章导航 本章按平台分为三个主要小节，依次介绍企业微信（13.1节）、钉钉（13.2节）和QQ（13.3节）的配置流程，最后在13.4节进行三平台对比与选择建议。 - 13.1节：企业微信Bot配置 - 13.2节：钉钉Bot配置 - 13.3节：QQ Bot配置 - 13.4节：三平台对比与选择建议 --- ## 13.1 企业微信Bot配置 ### 企业微信平台概述 企业微信是腾讯面向企业用户推出的办公协作工具，其最显著的特点是与微信生态深度打通：企业可以向外部微信用户发送消息，用户无需下载企业微信客户端也能接收通知。这一特性使企业微信在客户服务、对外通知推送等场景中具有不可替代的优势。 在 OpenClaw 的多平台接入方案中，企业微信频道适用于以下典型场景：团队内部的...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第14章 API服务集成（绘图/Notion/视频/语音）",
+      "url": "/backups/version-update-20260305-215243/docs/03-advanced/14-api-integration.html",
+      "excerpt": "&gt; 接入第三方服务，让AI能力更强大 本章将介绍如何将OpenClaw与各种第三方API服务集成，扩展AI的能力边界。重点介绍4个实用场景的配置方法：AI绘图、Notion数据同步、视频生成和语音合成。 提示： **本章重点**：API集成的配置方法和基础使用。详细的实战案例请参考第18章《创意应用探索》。 --- ## AI绘图服务集成 ### 14.1.1 服务选择 OpenClaw支持多种AI绘图服务： | 服务 | 特点 | 成本 | 推荐场景 | | ---------------- | ------------------ | ------------------- | ---------------- |...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第15章 高级配置（多模型切换/成本优化/性能调优）",
+      "url": "/backups/version-update-20260305-215243/docs/03-advanced/15-advanced-configuration.html",
+      "excerpt": "&gt; 提示： **本章目标**：掌握OpenClaw的高级配置技巧，包括多模型切换、成本优化和性能调优。 ## ⚙️ 本章内容 - 11.2 多模型切换策略 - 11.3 记忆搜索配置（Memory Search） - 11.4 成本优化方案 - 11.5 性能调优技巧 - 11.6 模型提供商配置详解 - 11.7 工具系统详解 - 11.8 CLI 命令完整参考 ---...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第16章 5类人群的效率提升实战",
+      "url": "/backups/version-update-20260305-215243/docs/04-practical-cases/16-personal-productivity.html",
+      "excerpt": "&gt; 提示： **本章目标**：通过5个真实场景，学习如何用OpenClaw打造个人效率提升系统，涵盖知识工作者、程序员、内容创作者、学生和超级个体的完整工作流。 ## 【目标】 本章内容 - 12.1 知识工作者高效工作流落地 - 12.2 程序员的开发助手实战 - 12.3 内容创作者的工作流优化 - 12.4 学生的学习助手应用 - 12.5 云上OpenClaw的5种正确打开方式 --- ## 16.1 知识工作者的一天 ### 16.1.1 场景描述 **角色**：张明，管理咨询顾问 **工作特点**：...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第17章 高级自动化工作流（多Skills组合/知识图谱）",
+      "url": "/backups/version-update-20260305-215243/docs/04-practical-cases/17-advanced-automation.html",
+      "excerpt": "&gt; 提示： **本章目标**：学习高级自动化工作流、多Skills组合应用、个人知识图谱构建和效率优化策略，让你成为真正的超级个体。 ## 【目标】 本章内容 - 17.1 高级自动化工作流 - 17.2 多Skills组合应用 - 17.3 个人知识图谱构建 - 17.4 效率优化策略 - 17.5 5个高级自动化案例（ROI 9000%-15900%） - 17.6 Coding Agent工作流 --- ## 17.1 高级自动化工作流...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第18章 创意应用探索（AI绘画/视频/翻译/数据分析）",
+      "url": "/backups/version-update-20260305-215243/docs/04-practical-cases/18-creative-applications.html",
+      "excerpt": "&gt; 提示： **本章目标**：探索OpenClaw在创意领域的应用，包括AI绘画工作流、视频脚本生成、多语言翻译和数据分析自动化。 ## 【目标】 本章内容 - 14.1 AI绘画工作流 - 14.2 视频脚本生成 - 14.3 多语言翻译助手 - 14.4 数据分析自动化 - 14.5 多Agent头脑风暴 --- ## 17.1 AI绘画工作流 ### 18.1.1 场景描述 **用户**：内容创作者、设计师、自媒体运营、教程作者 **需求**：快速生成配图、白板图、Logo设计、批量处理...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "第19章 一人公司实战案例（内容创作/社群运营）",
+      "url": "/backups/version-update-20260305-215243/docs/04-practical-cases/19-solo-entrepreneur-cases.html",
+      "excerpt": "&gt; 提示： **本章目标**：通过2个真实的一人公司案例，展示如何用OpenClaw实现商业闭环，从内容创作到社群运营，从0到1跑通完整业务流程。 ## 【目标】 本章内容 - 15.1 案例1：10分钟完成全平台内容发布 - 15.2 案例2：1天冷启动100人付费社群 - 15.3 一人公司的核心方法论 - 15.4 可复制的自动化模板 --- ## 18.1 案例1：10分钟完成全平台内容发布 ### 19.1.1 案例背景 **创作者**：某内容创作者（AI编程领域） **痛点**：传统内容创作流程耗时3小时 **目标**：实现从选题到全平台发布的自动化 **效果**：3小时 --&gt;...",
+      "category": "backups"
+    },
+    
+  
+    
+    {
+      "title": "",
+      "url": "/demo.html",
+      "excerpt": "第1章 正文的体例（注：一级标题，居中，三号黑体） 一本书的顺利出版大体需要经写作、交稿、编辑加工、二审、三审、一校、二校、三校、印前质检等环节，只有这些环节全部合格才能正式印刷及与读者见面。 写作是一项特别费时费力的工作，大部分作者利用业余时间进行创作，由于时间有限，所以在正式开始写作之前一定要抽取时间认真阅读体例要求，这样才能避免交稿时不符合要求，避免反复修改而浪费大量时间。 写作时需要注意的问题较多，首先需要将层级标题理解透彻，然后再关注细节问题，本文将用红色文字进行标注。（注意：将正文的行距需设置为1.15，以便于编辑加工） 1.1操作系统（注：二级标题，顶格，小三号黑体） 推荐使用Windows 7或者Windows 10操作系统，用macOS完成的文稿存在版本不兼容的问题。 1.2 Word版本（注：二级标题，顶格，小三号黑体） 推荐使用Office2010、Office2013、Office2016版中的相应Word版本，由于版本兼容性问题，不推荐使用较旧版本，例如Office2003版。另外，不推荐使用Word中的自动编号功能，经常出现问题，建议手动输入编号。 1.3层次结构（注：二级标题，顶格，小三号黑体） 层次要清楚、连贯、全书统一。每章采用五级标题结构，分别为一级标题、二级标题、三级标题、四级标题和五级标题，为了便于理解， 在此文中进行了标注。写作完成后，在提取目录时只提取前三级目录，不用显示页码。 1.3.1 标题（注：三级标题，顶格，四号黑体） 标题要简洁，采用词组结构，不使用句子结构，标题中不适合采用注释（括号、破折号等），如特别需要，可将注释移至正文中。 1.正文（注：四级标题，前空两格，小四号黑体，为短语，句末无标点） 正文应尽量使用书面语言，减少使用“我们”“咱们”“大家”“来聊一聊”等口语化的表述。科技文章在遇到用数字进行表述时应尽量使用阿拉伯数字，但固定用法除外。 (注：正文中的中文用五号宋体，英文和数字用五号Times New Roman字体，每个自然段的开头空两个汉字的位置。) 2.插图（注：四级标题，前空两格，小四号黑体，为短语，句末无标点） 1）印刷质量（注：五级标题，五号黑体，为短语，句末无标点） 为了保证印刷质量，截图时至少应为1000dpi，在Word中采用原图，不拉伸，后期由清华大学出版社相关人员负责调整图的大小及位置。 2）图中英文（注：五级标题，五号黑体，为短语，句末无标点） 图中的英文需翻译为中文，如果不好替换，则可以将中英文写在图下方，出版社的排版人员负责将中文誊到插图上。或单独写一个Word文档，标清楚图号及中英文对照。 3）图的编号（注：五级标题，五号黑体，为短语，句末无标点） (1)...",
+      "category": "demo.md"
+    },
+    
+  
+    
+    {
+      "title": "第1章：认识OpenClaw",
+      "url": "/docs/01-basics/01-introduction.html",
+      "excerpt": "&gt; 在开始使用 OpenClaw之前，先了解它是什么，为什么要用它，以及它能带来什么。 &gt; ⚠️ **版本说明**：由于 OpenClaw 仍在快速开发中，本教程基于 **2026.3.2** 版本编写。该版本经过充分验证，稳定可靠。 &gt; 💡 **重要前提**：OpenClaw 预装了 **49个内置技能（Skills）**，本教程中的大部分功能演示都基于这些内置技能。这些技能涵盖文件管理、知识管理、日程管理、自动化等核心场景，开箱即用。如果某些功能无法使用，请先确认相关技能是否已启用（详见[第8章：Skills扩展](/docs/03-advanced/08-skills-extension.html)）。 --- ## 1.1 什么是OpenClaw ![OpenClaw Logo - 开源AI智能体网关](https://upload.maynor1024.live/file/1770806852123_openclaw-logo-text-dark.png) ### 一句话介绍 OpenClaw 是一个**开源的 AI 智能体 Gateway...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第2章：环境搭建",
+      "url": "/docs/01-basics/02-installation.html",
+      "excerpt": "&gt; 本章将手把手教你安装 OpenClaw。 ![OpenClaw 安装界面](https://upload.maynor1024.live/file/1771085321300_installation-interface.png) ## 📋 前提条件与推荐配置 ### 推荐配置 为了获得最佳体验，我们推荐： **操作系统**： - 🍎 **Mac（强烈推荐）**：原生支持最完善，可操作日历、备忘录、截图等系统功能 - 🪟 Windows：完全可用，但部分系统集成功能受限 - 🐧 Linux：适合开发者，配置灵活 **IM工具选择**： - 🌍 **国外用户**：推荐 **Telegram**（适配度最好，功能最完整） - 🇨🇳 **国内用户**：推荐 **飞书**（现代化、开发友好、功能丰富）...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第3章：快速上手",
+      "url": "/docs/01-basics/03-quick-start.html",
+      "excerpt": "&gt; 恭喜你完成了安装！现在开始使用 OpenClaw，体验AI助手的魅力。 ## 快速导航 - 🎯 [第一次对话](#第一次对话) - 📝 [基本命令使用](#基本命令使用) - 🎭 [人设配置技巧](#人设配置技巧) - 🤖 [模型选择指南](#模型选择指南) ## 3.1 第一次对话 ### 启动OpenClaw 根据你的部署方式，选择对应的启动方法： #### 云端部署用户 1. **通过Web UI访问**： ```text http://你的服务器IP:18789/?token=你的token...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第4章：本地文件管理",
+      "url": "/docs/02-core-features/04-file-management.html",
+      "excerpt": "&gt; OpenClaw最强大的功能之一，就是可以访问和管理你电脑上的文件。这是在线AI无法做到的。 ## 快速导航 - 🔍 [智能文件搜索](#智能文件搜索) - 📦 [批量文件处理](#批量文件处理) - 📁 [文件自动整理](#文件自动整理) - 🧹 [硬盘清理优化](#硬盘清理优化) ## 4.1 智能文件搜索 ### 为什么需要智能搜索？ 传统的文件搜索只能按文件名查找，但经常遇到： - ❌ 忘记文件名，只记得内容 - ❌ 文件太多，不知道在哪个文件夹 - ❌...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第5章 知识库管理",
+      "url": "/docs/02-core-features/05-knowledge-management.html",
+      "excerpt": "&gt; 💡 **本章目标**：学会使用 OpenClaw构建个人知识库系统，实现网页文章存档、GitHub项目管理、论文笔记整理和跨设备同步。 ## 📚 本章内容 - 5.1 网页文章存档 - 5.2 GitHub项目管理 - 5.3 论文笔记整理 - 5.4 跨设备同步方案 --- ## 5.1 网页文章存档 ### 5.1.1 为什么需要文章存档 在信息爆炸的时代，每天都会看到大量优质内容： - 技术博客文章 -...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第6章 日程与任务管理",
+      "url": "/docs/02-core-features/06-schedule-management.html",
+      "excerpt": "&gt; 💡 **本章目标**：学会使用 OpenClaw管理日程和任务，实现日历自动创建、微信截图识别、批量日程导入和智能提醒设置。 ## 📅 本章内容 - 6.1 日历自动创建 - 6.2 微信截图识别 - 6.3 批量日程导入 - 6.4 提醒设置技巧 --- ## 6.1 日历自动创建 ### 6.1.1 为什么需要日历自动创建 在日常工作中，经常遇到这些场景： - 📱 微信聊天中约定会议时间...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第7章 自动化工作流",
+      "url": "/docs/02-core-features/07-automation-workflow.html",
+      "excerpt": "&gt; 💡 **本章目标**：学会使用 OpenClaw构建自动化工作流，实现定时任务、网站监控、日报推送和循环任务配置。 ## 🤖 本章内容 - 7.1 定时任务设置 - 7.2 网站监控实战 - 7.3 日报自动推送 - 7.4 循环任务配置 --- ## 7.1 定时任务设置 ### 7.1.1 什么是定时任务 **定义**： 定时任务是指在指定时间自动执行的任务，无需人工干预。 **OpenClaw的独特优势**： -...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第8章 Skills扩展：让AI从”能说”到”能做”",
+      "url": "/docs/03-advanced/08-skills-extension.html",
+      "excerpt": "&gt; 💡 **本章目标**：深入理解Skills本质，学会使用ClawHub技能市场，掌握必装Skills推荐，学习自定义Skills开发和管理技巧。 &gt; ⚠️ **重要提示**：没有Skills的OpenClaw只是1个聊天机器人，有了Skills才能真正成为你的AI助手！ &gt; 📊 **Skills 生态概览**：OpenClaw 拥有庞大的 Skills 生态系统，包括内置49个、官方93个、社区1715+个，总计1800+个可用 Skills。详细分类和说明请参考 [Skills 生态说明](/docs/skills-ecosystem.html)。 --- ## 8.0 Skills本质：AI的&quot;操作说明书&quot; ### 8.0.1 什么是Skills？ **简单理解**： Skills 本质上就是教 AI 按固定流程做事的操作说明书，一旦写好，就能像函数一样反复调用。 可以把 Skills...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第9章 多平台集成",
+      "url": "/docs/03-advanced/09-multi-platform-integration.html",
+      "excerpt": "&gt; 💡 **本章目标**：学会将OpenClaw接入飞书、企业微信、钉钉、QQ等国内主流平台，实现随时随地使用AI助手。飞书作为最现代化、开发友好的平台，将优先介绍。 ## 📱 本章内容 - 9.1 飞书Bot配置 - 9.1.1 飞书机器人介绍 - 9.1.2 快速开始 - 9.1.3 创建飞书应用 - 9.1.4 配置 OpenClaw - 9.1.5 启动并测试 - 9.1.6 访问控制 - 9.1.7...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第10章 API服务集成（绘图/Notion/视频/语音）",
+      "url": "/docs/03-advanced/10-api-integration.html",
+      "excerpt": "&gt; 接入第三方服务，让AI能力更强大 本章将介绍如何将OpenClaw与各种第三方API服务集成，扩展AI的能力边界。重点介绍4个实用场景的配置方法：AI绘图、Notion数据同步、视频生成和语音合成。 💡 **本章重点**：API集成的配置方法和基础使用。详细的实战案例请参考第14章《创意应用探索》。 --- ## 10.1 AI绘图服务集成 ### 10.1.1 服务选择 OpenClaw支持多种AI绘图服务： | 服务 | 特点 | 成本 | 推荐场景 | |------|------|------|----------| | Gemini图像生成 | 中文好、白板图擅长 | 低（0.05-0.4元/张） |...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第11章 高级配置（多模型切换/成本优化/性能调优）",
+      "url": "/docs/03-advanced/11-advanced-configuration.html",
+      "excerpt": "&gt; 💡 **本章目标**：掌握OpenClaw的高级配置技巧，包括Antigravity Manager配置、多模型切换、成本优化和性能调优。 ## ⚙️ 本章内容 - 11.1 Antigravity Manager完全配置指南 - 11.2 多模型切换策略 - 11.3 记忆搜索配置（Memory Search） - 11.4 成本优化方案 - 11.5 性能调优技巧 - 11.6 模型提供商配置详解 - 11.7 工具系统详解...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "飞书Bot配置检查清单",
+      "url": "/docs/03-advanced/feishu-checklist.html",
+      "excerpt": "&gt; ✅ 使用本清单确保飞书Bot配置完整，避免常见问题 --- ## 📋 配置前准备 - [ ] 已安装 OpenClaw（版本 2026.3.2+） - [ ] 已注册飞书开放平台账号 - [ ] 已创建企业/团队（个人也可以） - [ ] 网络可以访问飞书开放平台 --- ## 🔧 应用创建（飞书开放平台） ###...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第12章 5类人群的效率提升实战",
+      "url": "/docs/04-practical-cases/12-personal-productivity.html",
+      "excerpt": "&gt; 💡 **本章目标**：通过5个真实场景，学习如何用OpenClaw打造个人效率提升系统，涵盖知识工作者、程序员、内容创作者、学生和超级个体的完整工作流。 ## 🎯 本章内容 - 12.1 知识工作者高效工作流落地 - 12.2 程序员的开发助手实战 - 12.3 内容创作者的工作流优化 - 12.4 学生的学习助手应用 - 12.5 云上OpenClaw的5种正确打开方式 --- ## 11.1 知识工作者的一天 ### 11.1.1 场景描述 **角色**：张明，管理咨询顾问 **工作特点**：...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第13章 高级自动化工作流（多Skills组合/知识图谱）",
+      "url": "/docs/04-practical-cases/13-advanced-automation.html",
+      "excerpt": "&gt; 💡 **本章目标**：学习高级自动化工作流、多Skills组合应用、个人知识图谱构建和效率优化策略，让你成为真正的超级个体。 ## 🎯 本章内容 - 13.1 高级自动化工作流 - 13.2 多Skills组合应用 - 13.3 个人知识图谱构建 - 13.4 效率优化策略 - 13.5 5个高级自动化案例（ROI 9000%-15900%） - 12.5 Coding Agent工作流 --- ## 12.1 高级自动化工作流...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第14章 创意应用探索（AI绘画/视频/翻译/数据分析）",
+      "url": "/docs/04-practical-cases/14-creative-applications.html",
+      "excerpt": "&gt; 💡 **本章目标**：探索OpenClaw在创意领域的应用，包括AI绘画工作流、视频脚本生成、多语言翻译和数据分析自动化。 ## 🎯 本章内容 - 14.1 AI绘画工作流 - 14.2 视频脚本生成 - 14.3 多语言翻译助手 - 14.4 数据分析自动化 - 14.5 多Agent头脑风暴 --- ## 14.1 AI绘画工作流 ### 14.1.1 场景描述 **用户**：内容创作者、设计师、自媒体运营、教程作者 **需求**：快速生成配图、白板图、Logo设计、批量处理...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "第15章 一人公司实战案例（内容创作/社群运营）",
+      "url": "/docs/04-practical-cases/15-solo-entrepreneur-cases.html",
+      "excerpt": "&gt; 💡 **本章目标**：通过2个真实的一人公司案例，展示如何用OpenClaw实现商业闭环，从内容创作到社群运营，从0到1跑通完整业务流程。 ## 🎯 本章内容 - 15.1 案例1：10分钟完成全平台内容发布 - 15.2 案例2：1天冷启动100人付费社群 - 15.3 一人公司的核心方法论 - 15.4 可复制的自动化模板 --- ## 15.1 案例1：10分钟完成全平台内容发布 ### 15.1.1 案例背景 **创作者**：某内容创作者（AI编程领域） **痛点**：传统内容创作流程耗时3小时 **目标**：实现从选题到全平台发布的自动化 **效果**：3小时 →...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw API Key 配置完整指南",
+      "url": "/docs/api-key-config-guide.html",
+      "excerpt": "## 📋 配置方式概览 OpenClaw 支持多种 API Key 配置方式，每种方式都有其适用场景和优先级。 ### 配置方式对比 | 方式 | 优先级 | 适用场景 | 持久化 | 难度 | |------|--------|----------|--------|------| | 环境变量 | ⭐⭐⭐⭐⭐ 最高 | 临时测试、Docker、CI/CD |...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw 配置文件结构完整指南",
+      "url": "/docs/config-file-structure.html",
+      "excerpt": "## 📁 配置文件目录结构 ### 全局配置目录 ```text ~/.openclaw/ # 全局配置根目录 ├── openclaw.json # 全局配置（所有 Agent 共享） ├── credentials/ # 认证凭据目录 │ └── oauth.json # OAuth 凭据 ├── agents/ # Agent 配置目录...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "🔍 搜索功能使用指南",
+      "url": "/docs/search-guide.html",
+      "excerpt": "&gt; 本教程的搜索功能专注于标题搜索，帮助你快速找到需要的章节 --- ## 📖 搜索说明 ### 搜索范围 本站搜索功能**仅搜索文档标题**，不搜索正文内容。这样设计的原因： - ✅ **更精准**：直接定位到章节标题 - ✅ **更快速**：搜索速度更快 - ✅ **更清晰**：结果更容易理解 ### 支持的内容 搜索覆盖以下内容的标题： - 📚 **15章正文**：第1-15章的所有标题 - 📖 **8个附录**：附录A-H的标题 - 💡 **示例文档**：examples目录下的文档标题...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw Skills 生态说明",
+      "url": "/docs/skills-ecosystem.html",
+      "excerpt": "## 📊 Skills 分类统计（2026年2月） ### 📦 内置 Skills（预装） **数量**: 49个 **位置**: OpenClaw 安装包自带 **特点**: 开箱即用，无需安装 **类型**: 文件管理、知识管理、日程管理、自动化等 **说明**: 这些 Skills 在安装 OpenClaw 时就已经包含，可以直接使用，无需额外安装。 **查看命令**: ```bash openclaw skills list --builtin ```text...",
+      "category": "docs"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw 示例集合",
+      "url": "/examples/README.html",
+      "excerpt": "&gt; 📦 **开箱即用**：这里包含了各种配置文件、脚本和Skills示例 --- ## 📁 目录结构 ``` examples/ ├── configs/ # 配置文件示例 │ ├── basic-config.json │ ├── multi-model-config.json │ ├── multi-agent-config.json │ └── feishu-config.json ├── automation/ # 自动化脚本 │...",
+      "category": "examples"
+    },
+    
+  
+    
+    {
+      "title": "Markdown to DOCX 转换脚本",
+      "url": "/scripts/README-md2docx.html",
+      "excerpt": "## 安装依赖 首先需要安装 pandoc： ```bash brew install pandoc ``` ## 使用方法 ### 方式一：分别转换（保留目录结构） 将每个 Markdown 文件转换为独立的 DOCX 文件，保留原有目录结构（从第6章开始）： ```bash ./scripts/md2docx.sh ``` 输出目录：`output/docx/` ### 方式二：合并为单个文档 将所有 Markdown 文件合并为一个 DOCX 文档（从第6章开始）： ```bash...",
+      "category": "scripts"
+    },
+    
+  
+    
+    {
+      "title": "OpenClaw 预置技能完全指南",
+      "url": "/skills-overview.html",
+      "excerpt": "&gt; 💡 **核心价值**：OpenClaw 内置了 93 个精选技能，覆盖办公自动化、开发工具、智能家居、内容创作等场景，让你的 AI 助手从&quot;能说&quot;到&quot;能做&quot;。 &gt; ⚠️ **重要提示**：本文基于 OpenClaw 2026.2.9 版本编写，包含 49 个内置技能（预装）、40 个工作区技能（可选）和 4 个额外技能，共计 93 个可用技能。 --- ## 📋 目录 - [技能概览](#技能概览) - [技能分类](#技能分类) -...",
+      "category": "skills-overview.md"
+    }
+    
+  
+]

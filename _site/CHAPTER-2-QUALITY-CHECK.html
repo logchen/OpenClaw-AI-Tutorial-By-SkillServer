@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第2章质量检查报告 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第2章质量检查报告 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第2章质量检查报告" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/CHAPTER-2-QUALITY-CHECK.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/CHAPTER-2-QUALITY-CHECK.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第2章质量检查报告" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第2章质量检查报告","url":"https://openclaw.indev.cn/CHAPTER-2-QUALITY-CHECK.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <p>基于清华大学出版社书稿规范</p>
+
+<p>检查时间：2026-02-23</p>
+
+<hr />
+
+<h2 id="检查结果汇总">检查结果汇总</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>类别</th>
+      <th>检查项</th>
+      <th>状态</th>
+      <th>问题数</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>标题格式</td>
+      <td>7项</td>
+      <td>⚠️</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>正文规范</td>
+      <td>5项</td>
+      <td>⚠️</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>插图规范</td>
+      <td>7项</td>
+      <td>❌</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>插表规范</td>
+      <td>4项</td>
+      <td>❌</td>
+      <td>4</td>
+    </tr>
+    <tr>
+      <td>代码规范</td>
+      <td>4项</td>
+      <td>⚠️</td>
+      <td>2</td>
+    </tr>
+    <tr>
+      <td>函数方法</td>
+      <td>1项</td>
+      <td>✅</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>总计问题数：20个</strong></p>
+
+<hr />
+
+<h2 id="详细问题清单">详细问题清单</h2>
+
+<h3 id="一标题格式问题3个">一、标题格式问题（3个）</h3>
+
+<h4 id="1--标题中有注释性内容">1. ⭐ 标题中有注释性内容</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">## 2.1 Mac本地部署（推荐）</code> - 括号内容应移至正文</li>
+  <li><code class="language-plaintext highlighter-rouge">## 2.3 国内一键安装（快速版）</code> - 括号内容应移至正文</li>
+  <li><code class="language-plaintext highlighter-rouge">### Kimi（月之暗面）★ 推荐</code> - 括号和符号应移至正文</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>标题中不加括号、破折号等注释（需要时移至正文）</p>
+</blockquote>
+
+<p><strong>修改建议</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>修改前：## 2.1 Mac本地部署（推荐）
+修改后：## 2.1 Mac本地部署
+
+修改前：### Kimi（月之暗面）★ 推荐
+修改后：### Kimi
+</code></pre></div></div>
+
+<h4 id="2-四级标题格式不规范">2. 四级标题格式不规范</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">#### 为什么推荐Mac</code> - 应该是词组，不是完整句子</li>
+  <li><code class="language-plaintext highlighter-rouge">#### 为什么推荐飞书（国内）</code> - 应该是词组，不是完整句子</li>
+  <li><code class="language-plaintext highlighter-rouge">#### 为什么推荐Telegram（国外）</code> - 应该是词组，不是完整句子</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>四级标题：小四号黑体，前空两格，词组，句末无标点</p>
+</blockquote>
+
+<p><strong>修改建议</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>修改前：#### 为什么推荐Mac
+修改后：#### Mac推荐理由
+
+修改前：#### 为什么推荐飞书（国内）
+修改后：#### 飞书推荐理由
+
+修改前：#### 为什么推荐Telegram（国外）
+修改后：#### Telegram推荐理由
+</code></pre></div></div>
+
+<h4 id="3-目录格式问题">3. 目录格式问题</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>目录中使用了 <code class="language-plaintext highlighter-rouge">【Mac】</code>、<code class="language-plaintext highlighter-rouge">【云端】</code> 等非规范符号</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>禁止使用 【xxx】、√、❌、✅ 等非排版符号</p>
+</blockquote>
+
+<hr />
+
+<h3 id="二正文规范问题4个">二、正文规范问题（4个）</h3>
+
+<h4 id="1--口语化表述高频错误">1. ⭐ 口语化表述（高频错误）</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>“如果你拥有Mac电脑，那么恭喜你！” - 包含”你”、”恭喜你”</li>
+  <li>“让我们一步步完成安装” - 包含”我们”</li>
+  <li>“让我们回顾一下本章的核心内容” - 包含”我们”</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>书面语，禁止口语：我们、咱们、大家、来聊一聊、手把手、恭喜你、告诉你</p>
+</blockquote>
+
+<p><strong>修改建议</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>修改前：如果你拥有Mac电脑，那么恭喜你！Mac本地部署将为你带来最佳的使用体验。
+修改后：Mac电脑用户可以选择本地部署方式，获得最佳的使用体验。
+
+修改前：让我们一步步完成安装。
+修改后：按照以下步骤完成安装。
+
+修改前：让我们回顾一下本章的核心内容。
+修改后：本章核心内容回顾如下。
+</code></pre></div></div>
+
+<h4 id="2--使用了非规范符号">2. ⭐ 使用了非规范符号</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>大量使用 <code class="language-plaintext highlighter-rouge">【Mac】</code>、<code class="language-plaintext highlighter-rouge">【云端】</code>、<code class="language-plaintext highlighter-rouge">【国内】</code> 等标记</li>
+  <li>使用了 <code class="language-plaintext highlighter-rouge">√</code>、<code class="language-plaintext highlighter-rouge">×</code>、<code class="language-plaintext highlighter-rouge">✅</code>、<code class="language-plaintext highlighter-rouge">❌</code> 等符号</li>
+  <li>使用了 <code class="language-plaintext highlighter-rouge">&gt; 提示：</code> 的 Blockquote 格式</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>禁止使用 【xxx】、√、❌、✅ 等非排版符号
+不使用 &gt; 提示：、&gt; 【xxx】 等 Blockquote 格式</p>
+</blockquote>
+
+<p><strong>修改建议</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>修改前：- 【Mac】 <span class="gs">**Mac（强烈推荐）**</span>
+修改后：- Mac（强烈推荐）
+
+修改前：- √ 原生支持最完善
+修改后：- 原生支持最完善
+
+修改前：&gt; 【Mac】 <span class="gs">**最佳体验**</span>：如果你有Mac电脑...
+修改后：注意：Mac电脑用户可获得最佳体验...
+</code></pre></div></div>
+
+<h4 id="3--英文单词加了双引号">3. ⭐ 英文单词加了双引号</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>部分英文单词可能加了引号（需要全文检查）</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>文中英文单词不加双引号
+错误：单击”Next”按钮
+正确：单击 Next 按钮</p>
+</blockquote>
+
+<h4 id="4-段落开头未空两格">4. 段落开头未空两格</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>Markdown 转 Word 后需要检查</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>每段开头：空两个汉字位置</p>
+</blockquote>
+
+<hr />
+
+<h3 id="三插图规范问题7个">三、插图规范问题（7个）</h3>
+
+<h4 id="1--图题位置错误高频错误">1. ⭐ 图题位置错误（高频错误）</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>所有图片的图题都在图片上方</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>图题在图的<strong>下方</strong>（不是上方）</p>
+</blockquote>
+
+<p><strong>当前格式</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">![</span><span class="nv">Mac终端打开方式 - 通过Spotlight搜索Terminal</span><span class="p">](</span><span class="sx">图片链接</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>正确格式</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>如图2-1所示，通过 Spotlight 搜索打开 Terminal。
+
+<span class="p">![](</span><span class="sx">图片链接</span><span class="p">)</span>
+
+图2-1　Mac终端打开方式
+</code></pre></div></div>
+
+<h4 id="2-图未按章编号">2. 图未按章编号</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>所有图片都没有编号</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>图按章编号，格式为 图X-X</p>
+</blockquote>
+
+<h4 id="3-正文中未引用图片">3. 正文中未引用图片</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>正文中没有使用 “如图X-X所示” 的引用格式</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>正文引用格式：如图X-X所示</p>
+</blockquote>
+
+<h4 id="4--图中英文未翻译">4. ⭐ 图中英文未翻译</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>需要检查所有截图中的英文是否已翻译</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>图中英文需翻译为中文</p>
+</blockquote>
+
+<h4 id="5-图的分辨率未确认">5. 图的分辨率未确认</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>需要确认所有截图分辨率 ≥ 1000 dpi</li>
+</ul>
+
+<h4 id="6-图题格式不规范">6. 图题格式不规范</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>图题应该使用 <code class="language-plaintext highlighter-rouge">图X-X　标题文字</code> 格式（全角空格）</li>
+</ul>
+
+<h4 id="7-文字描述与图的位置关系">7. 文字描述与图的位置关系</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>需要确保文字描述在上方，图在下方</li>
+</ul>
+
+<hr />
+
+<h3 id="四插表规范问题4个">四、插表规范问题（4个）</h3>
+
+<h4 id="1--表题位置错误">1. ⭐ 表题位置错误</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>表格的表题位置需要检查</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>表题在表的<strong>上方</strong>（不是下方）</p>
+</blockquote>
+
+<p><strong>正确格式</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>见表2-1。
+
+表2-1　云端部署方案对比
+
+| 方案 | 价格 | 推荐场景 |
+|------|------|----------|
+| 腾讯云 | 20元/月 | QQ、企微用户 |
+</code></pre></div></div>
+
+<h4 id="2-表未按章编号">2. 表未按章编号</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>表格没有编号</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>表按章单独编号，格式为 表X-X（不与图混编）</p>
+</blockquote>
+
+<h4 id="3-正文中未引用表格">3. 正文中未引用表格</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>正文中没有使用 “见表X-X” 的引用格式</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>正文引用格式：见表X-X</p>
+</blockquote>
+
+<h4 id="4-表格各项最后有标点">4. 表格各项最后有标点</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>需要检查表格内容是否有句末标点</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>表格各项最后一句无标点</p>
+</blockquote>
+
+<hr />
+
+<h3 id="五代码规范问题2个">五、代码规范问题（2个）</h3>
+
+<h4 id="1--代码未使用代码清单样式">1. ⭐ 代码未使用”代码清单”样式</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>Markdown 中的代码块转 Word 后需要应用”代码清单”样式</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>代码使用了<strong>代码清单</strong>样式</p>
+</blockquote>
+
+<h4 id="2-代码引出方式不规范">2. 代码引出方式不规范</h4>
+
+<p><strong>问题位置</strong>：</p>
+<ul>
+  <li>部分代码块前没有 “代码如下：” 或 “命令如下：”</li>
+</ul>
+
+<p><strong>规范要求</strong>：</p>
+<blockquote>
+  <p>代码用 代码如下： 引出，命令用 命令如下： 引出</p>
+</blockquote>
+
+<p><strong>修改建议</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>修改前：
+<span class="p">```</span><span class="nl">bash
+</span>openclaw <span class="nt">--version</span>
+</code></pre></div></div>
+
+<p>修改后：
+命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw <span class="nt">--version</span>
+</code></pre></div></div>
+<p>```</p>
+
+<hr />
+
+<h2 id="修复优先级">修复优先级</h2>
+
+<h3 id="-高优先级必须修复">🔴 高优先级（必须修复）</h3>
+
+<ol>
+  <li><strong>删除所有非规范符号</strong>：【】、√、×、✅、❌</li>
+  <li><strong>删除口语化表述</strong>：你、我们、恭喜你、让我们</li>
+  <li><strong>修改标题格式</strong>：删除括号注释，四级标题改为词组</li>
+  <li><strong>添加图表编号</strong>：所有图表按章编号</li>
+  <li><strong>调整图题位置</strong>：图题移到图下方</li>
+</ol>
+
+<h3 id="-中优先级建议修复">🟡 中优先级（建议修复）</h3>
+
+<ol>
+  <li><strong>添加图表引用</strong>：正文中添加 “如图X-X所示”、”见表X-X”</li>
+  <li><strong>规范代码引出</strong>：添加 “代码如下：”、”命令如下：”</li>
+  <li><strong>翻译图中英文</strong>：或提供中英文对照</li>
+</ol>
+
+<h3 id="-低优先级转word后处理">🟢 低优先级（转Word后处理）</h3>
+
+<ol>
+  <li><strong>应用代码清单样式</strong></li>
+  <li><strong>检查段落首行缩进</strong></li>
+  <li><strong>检查图片分辨率</strong></li>
+</ol>
+
+<hr />
+
+<h2 id="修复脚本建议">修复脚本建议</h2>
+
+<p>创建自动化脚本处理以下问题：</p>
+
+<ol>
+  <li>删除所有 <code class="language-plaintext highlighter-rouge">【】</code> 符号</li>
+  <li>删除所有 <code class="language-plaintext highlighter-rouge">√</code>、<code class="language-plaintext highlighter-rouge">×</code>、<code class="language-plaintext highlighter-rouge">✅</code>、<code class="language-plaintext highlighter-rouge">❌</code> 符号</li>
+  <li>替换口语化表述</li>
+  <li>为图片添加编号和引用</li>
+  <li>为表格添加编号和引用</li>
+  <li>规范代码引出方式</li>
+</ol>
+
+<hr />
+
+<h2 id="下一步行动">下一步行动</h2>
+
+<ol>
+  <li>✅ 已完成：删除emoji和部分符号</li>
+  <li>🔄 进行中：修改标题格式</li>
+  <li>⏳ 待处理：删除所有【】符号</li>
+  <li>⏳ 待处理：删除口语化表述</li>
+  <li>⏳ 待处理：添加图表编号</li>
+  <li>⏳ 待处理：调整图题位置</li>
+</ol>
+
+<p><strong>预计修复时间</strong>：2-3小时</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

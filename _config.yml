@@ -1,9 +1,9 @@
 # Site settings
-title: Awesome OpenClaw Tutorial
-description: 从零开始玩转OpenClaw：最全面的中文教程
+title: OpenClawSkills服务 - 玩转OpenClaw教程
+description: OpenClawSkills服务为您提供：从零开始玩转OpenClaw的最全面中文教程
 baseurl: ""
-url: "https://awesome.tryopenclaw.asia"
-repository: xianyu110/awesome-openclaw-tutorial
+url: "https://logchen.github.io/OpenClaw-AI-Tutorial-By-SkillServer"
+repository: logchen/OpenClaw-AI-Tutorial-By-SkillServer
 
 # Theme
 theme: jekyll-theme-cayman

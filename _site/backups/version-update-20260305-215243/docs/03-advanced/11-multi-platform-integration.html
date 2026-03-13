@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第11章：多平台集成 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第11章：多平台集成 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第11章：多平台集成" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/03-advanced/11-multi-platform-integration.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/03-advanced/11-multi-platform-integration.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第11章：多平台集成" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第11章：多平台集成","url":"https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/03-advanced/11-multi-platform-integration.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <p>本章目标是学会将OpenClaw接入飞书、企业微信、钉钉、QQ等主流平台，实现随时随地使用AI助手。掌握多平台集成后，读者可以根据自身的工作习惯和团队需求，灵活选择最合适的接入方案。</p>
+
+<p>如图11-1所示，多平台集成的整体架构将OpenClaw的核心服务通过统一的Gateway层对接多个IM平台，各平台Bot独立配置、并行运行，互不影响。</p>
+
+<p><img src="https://upload.maynor1024.live/file/1770742223389_04-test-chat.png" alt="多平台集成示意图" /></p>
+
+<p>图11-1  多平台集成示意图</p>
+
+<hr />
+
+<h2 id="111-为什么需要多平台集成">11.1 为什么需要多平台集成</h2>
+
+<p>在实际使用场景中，不同用户群体依赖不同的即时通讯工具。企业员工的日常沟通主要依托飞书或企业微信，而个人用户的社交需求更多集中在QQ等平台。如果AI助手只能在一个固定入口访问，使用频率和便利性将受到明显限制。</p>
+
+<p>OpenClaw通过插件化的多平台集成方案解决了这一问题。其主要优势体现在以下几个方面：</p>
+
+<ul>
+  <li><strong>随时随地使用</strong>：手机、电脑、平板均可通过已有的IM客户端访问AI助手，无需单独打开Web界面</li>
+  <li><strong>团队协作</strong>：多人可共享同一个AI助手实例，在群组中协同使用，提升团队整体效率</li>
+  <li><strong>场景适配</strong>：工作场景使用飞书，个人生活场景使用QQ，国际协作场景使用Telegram，各平台分工明确</li>
+  <li><strong>统一管理</strong>：所有平台的配置、日志和访问控制均由OpenClaw统一管理，运维成本低</li>
+</ul>
+
+<p>理解多平台集成的价值后，下一步是根据自身情况选择合适的平台优先接入。</p>
+
+<hr />
+
+<h2 id="112-平台选择指南">11.2 平台选择指南</h2>
+
+<p>选择接入平台时，需要综合考虑三个维度：一是使用者的地理位置和语言习惯，国内用户与国际用户的平台生态差异明显；二是使用场景，个人效率工具与企业办公工具对功能的侧重不同；三是平台的API成熟度，直接决定配置难度和后期维护成本。以下按国内、国外两条路径分别说明推荐选择。</p>
+
+<h3 id="1121-国内用户推荐">11.2.1 国内用户推荐</h3>
+
+<p>对于国内用户，飞书是首选平台，企业微信和钉钉作为备选，适合有特定企业系统绑定需求的用户。</p>
+
+<h4 id="飞书">飞书</h4>
+
+<p>飞书是当前国内对AI应用开发最为友好的IM平台，其Bot接入流程清晰，API文档质量高，且对开发者的限制较少。飞书的核心优势在于对消息格式的丰富支持：流式输出、富文本渲染、卡片消息均已实现，AI助手的回复可以获得最佳的视觉展示效果。</p>
+
+<p><strong>适合人群</strong>：个人效率提升用户、技术型团队、希望快速完成配置并获得完整功能体验的读者。</p>
+
+<p><strong>核心优势</strong>：API完善、开发友好、流式输出体验好、多Agent配置支持、基础功能完全免费。</p>
+
+<p><strong>与OpenClaw的适配程度</strong>：OpenClaw对飞书的支持最为完整，所有高级功能（含流式输出、卡片消息、多Agent）均可正常使用。详细配置步骤见第12章。</p>
+
+<p><strong>适合场景</strong>包括：个人效率提升、团队协作、项目管理以及知识管理。</p>
+
+<h4 id="企业微信">企业微信</h4>
+
+<p>企业微信的核心差异化优势是与个人微信的互通能力——企业用户可以将外部微信联系人添加为企业微信好友，AI助手可以直接面向微信用户提供服务，这一点是飞书和钉钉均不具备的。</p>
+
+<p><strong>适合人群</strong>：已有企业微信基础设施的公司、需要直接服务微信个人用户的客服场景、腾讯云生态用户。</p>
+
+<p><strong>核心优势</strong>：与微信互通、企业级安全合规、审批考勤等内置企业功能、用户基础庞大。</p>
+
+<p><strong>与OpenClaw的适配程度</strong>：主要功能支持完整，但不支持流式输出，长文本回复需要分段处理。详细配置步骤见第13章。</p>
+
+<p><strong>适合场景</strong>包括：企业内部使用、外部客户服务、工作流自动化以及已有企业微信团队的场景。</p>
+
+<h4 id="钉钉">钉钉</h4>
+
+<p>钉钉在企业办公自动化方向的积累最为深厚，其审批流程、考勤打卡、日报周报等功能与AI助手结合后，可以产生较强的场景价值。对于深度依赖钉钉进行内部管理的企业，将OpenClaw接入钉钉可以减少员工的工具切换成本。</p>
+
+<p><strong>适合人群</strong>：已将钉钉作为核心办公平台的企业、需要将AI能力嵌入审批或日报等流程的团队、阿里云生态用户。</p>
+
+<p><strong>核心优势</strong>：办公自动化功能成熟、与阿里云服务集成紧密、企业级权限管理完善、基础功能免费。</p>
+
+<p><strong>与OpenClaw的适配程度</strong>：核心对话功能支持完整，流式输出暂不支持，适合以问答和任务处理为主的使用场景。详细配置步骤见第13章。</p>
+
+<p><strong>适合场景</strong>包括：企业办公、审批流程集成、考勤管理以及已有钉钉的团队。</p>
+
+<h3 id="1122-国际用户推荐">11.2.2 国际用户推荐</h3>
+
+<p>对于国际用户或有跨境协作需求的团队，Telegram是首选，Discord作为社区场景的备选方案。两个平台的共同优势是API开放程度高、无需企业资质认证即可创建Bot，配置门槛相对较低。</p>
+
+<h4 id="telegram">Telegram</h4>
+
+<p>Telegram在全球范围内拥有庞大的用户基础，其Bot API设计成熟，文档完善，对开发者极为友好。Telegram Bot支持流式输出，消息格式支持Markdown，AI回复的可读性好。此外，Telegram对隐私保护较为重视，端到端加密机制适合对数据安全有较高要求的场景。</p>
+
+<p><strong>适合人群</strong>：海外或跨境团队用户、对隐私保护有要求的个人用户、国际开源社区运营者。</p>
+
+<p><strong>核心优势</strong>：全球覆盖、Bot API成熟、支持流式输出、隐私保护机制完善、完全免费。</p>
+
+<p><strong>与OpenClaw的适配程度</strong>：适配完整，包含流式输出支持，是国际用户体验最接近飞书的平台。Telegram的基础配置在OpenClaw的通用配置向导中已内置，参照本章11.4节的通用配置流程即可完成接入。</p>
+
+<p><strong>适合场景</strong>包括：个人使用、国际团队协作、隐私要求较高的场景以及社区运营。</p>
+
+<h4 id="discord">Discord</h4>
+
+<p>Discord起源于游戏社区，但近年来在技术开发者社区和创意领域的使用也逐渐普及。其独特优势在于支持语音频道，以及服务器（Server）模式下细粒度的频道权限管理，适合需要对不同话题或功能进行物理隔离的大型社区。</p>
+
+<p><strong>适合人群</strong>：游戏玩家社区、技术开发者社区、需要语音与文字混合交流的场景、已建立Discord服务器的社区运营者。</p>
+
+<p><strong>核心优势</strong>：语音频道支持、频道权限管理灵活、Bot生态成熟、社区互动氛围活跃。</p>
+
+<p><strong>与OpenClaw的适配程度</strong>：核心对话功能适配良好，支持富文本回复，频道Bot权限配置需要额外注意。详细配置步骤见第13章。</p>
+
+<p><strong>适合场景</strong>包括：游戏社区、技术社区、语音交流以及面向国际用户的社区运营。</p>
+
+<hr />
+
+<h2 id="113-平台对比与选择">11.3 平台对比与选择</h2>
+
+<p>完成各平台的单独了解后，有必要通过结构化对比帮助读者做出最终决策。以下从功能支持、适用场景和使用成本三个维度进行横向对比。</p>
+
+<h3 id="1131-功能对比">11.3.1 功能对比</h3>
+
+<p>在功能层面，各平台之间最显著的差异体现在流式输出和卡片消息两项能力上。流式输出直接影响AI回复的体验感——支持流式输出的平台，用户可以看到回复逐字生成，而不支持的平台则需要等待完整回复后才能显示，对长文本回复体验影响较大。卡片消息则决定了AI回复能否以更结构化的方式呈现，如按钮、折叠块等交互元素。读者在选择平台时应将这两项作为优先评估指标。</p>
+
+<p>各平台功能详细对比见表11-1。</p>
+
+<p>表11-1  各平台功能对比</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>功能</th>
+      <th>飞书</th>
+      <th>企业微信</th>
+      <th>钉钉</th>
+      <th>QQ</th>
+      <th>Telegram</th>
+      <th>Discord</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>流式输出</strong></td>
+      <td>支持</td>
+      <td>不支持</td>
+      <td>不支持</td>
+      <td>不支持</td>
+      <td>支持</td>
+      <td>支持</td>
+    </tr>
+    <tr>
+      <td><strong>富文本</strong></td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+    </tr>
+    <tr>
+      <td><strong>卡片消息</strong></td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>不支持</td>
+      <td>不支持</td>
+      <td>支持</td>
+    </tr>
+    <tr>
+      <td><strong>文件传输</strong></td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+    </tr>
+    <tr>
+      <td><strong>群组支持</strong></td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+    </tr>
+    <tr>
+      <td><strong>多Agent</strong></td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+    </tr>
+    <tr>
+      <td><strong>免费使用</strong></td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+      <td>支持</td>
+    </tr>
+    <tr>
+      <td><strong>开发友好度</strong></td>
+      <td>五星</td>
+      <td>四星</td>
+      <td>四星</td>
+      <td>三星</td>
+      <td>五星</td>
+      <td>四星</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>从表11-1可以看出，飞书和Telegram在功能完整性与开发友好度上均处于领先位置，是优先考虑的方案。企业微信和钉钉在核心功能上有所取舍，但在企业办公集成方面具备独特价值。QQ的API相对成熟度较低，适合对功能要求不高、以个人使用为主的场景。</p>
+
+<h3 id="1132-使用场景对比">11.3.2 使用场景对比</h3>
+
+<p>不同平台的用户基础和文化氛围决定了其最适合的使用场景。选择时，除功能因素外，还需考虑目标用户群体实际使用哪个平台——即使某平台技术上更优，若团队成员不在该平台活跃，实际价值也将大打折扣。</p>
+
+<p>各平台适用场景对比见表11-2。</p>
+
+<p>表11-2  各平台使用场景对比</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>场景</th>
+      <th>推荐平台</th>
+      <th>理由</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>个人效率</strong></td>
+      <td>飞书、Telegram</td>
+      <td>功能完整，体验好</td>
+    </tr>
+    <tr>
+      <td><strong>团队协作</strong></td>
+      <td>飞书、企业微信</td>
+      <td>企业级功能，稳定可靠</td>
+    </tr>
+    <tr>
+      <td><strong>企业办公</strong></td>
+      <td>企业微信、钉钉</td>
+      <td>与企业系统集成</td>
+    </tr>
+    <tr>
+      <td><strong>客户服务</strong></td>
+      <td>企业微信、QQ</td>
+      <td>用户基础大</td>
+    </tr>
+    <tr>
+      <td><strong>社区运营</strong></td>
+      <td>Discord、Telegram</td>
+      <td>社区功能强</td>
+    </tr>
+    <tr>
+      <td><strong>国际团队</strong></td>
+      <td>Telegram、Discord</td>
+      <td>全球覆盖</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="1133-成本对比">11.3.3 成本对比</h3>
+
+<p>六个主流平台的基础功能均为免费提供，读者无需因成本顾虑而降低选择标准。部分平台的付费选项主要针对高级企业功能（如更大的存储容量、更高的API调用限额等），对于个人用户和中小团队通常不需要购买。</p>
+
+<p>各平台成本对比见表11-3。</p>
+
+<p>表11-3  各平台成本对比</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>平台</th>
+      <th>基础功能</th>
+      <th>高级功能</th>
+      <th>适合规模</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>飞书</strong></td>
+      <td>免费</td>
+      <td>付费（可选）</td>
+      <td>个人至中型企业</td>
+    </tr>
+    <tr>
+      <td><strong>企业微信</strong></td>
+      <td>免费</td>
+      <td>免费</td>
+      <td>个人至大型企业</td>
+    </tr>
+    <tr>
+      <td><strong>钉钉</strong></td>
+      <td>免费</td>
+      <td>付费（可选）</td>
+      <td>个人至大型企业</td>
+    </tr>
+    <tr>
+      <td><strong>QQ</strong></td>
+      <td>免费</td>
+      <td>免费</td>
+      <td>个人</td>
+    </tr>
+    <tr>
+      <td><strong>Telegram</strong></td>
+      <td>免费</td>
+      <td>免费</td>
+      <td>个人至小型团队</td>
+    </tr>
+    <tr>
+      <td><strong>Discord</strong></td>
+      <td>免费</td>
+      <td>付费（可选）</td>
+      <td>个人至中型社区</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>综合功能、场景和成本三个维度来看，国内用户优先选择飞书，有企业微信或钉钉基础设施的团队直接对应接入即可；国际用户优先选择Telegram；社区场景可选Discord。完成平台选择后，参照下一节的通用配置流程进行接入。</p>
+
+<hr />
+
+<h2 id="114-通用配置流程">11.4 通用配置流程</h2>
+
+<p>无论选择哪个平台，OpenClaw的接入流程在结构上是一致的，均分为四个步骤：创建应用或机器人、配置OpenClaw、测试验证、配置访问控制。以下逐步说明各阶段的操作要点。</p>
+
+<h3 id="步骤1创建应用或机器人">步骤1：创建应用或机器人</h3>
+
+<p>各平台均需要在其开发者中心完成应用注册并获取凭证。具体路径因平台而异，但核心操作相同：</p>
+
+<ol>
+  <li><strong>注册开发者账号</strong>：访问对应平台的开发者中心，注册账号并完成身份认证（部分平台需要企业资质）</li>
+  <li><strong>创建应用</strong>：在应用管理界面新建应用，填写应用名称、描述等基本信息</li>
+  <li><strong>获取凭证</strong>：记录 App ID、App Secret、Bot Token 等关键凭证，后续配置时需要使用</li>
+</ol>
+
+<p>飞书和企业微信的具体创建步骤分别见第12章和第13章，两章均包含截图指引。</p>
+
+<h3 id="步骤2配置openclaw">步骤2：配置OpenClaw</h3>
+
+<p>获取凭证后，需要在OpenClaw中安装对应的平台插件并录入凭证信息。</p>
+
+<p>安装对应插件，命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 飞书</span>
+openclaw plugins <span class="nb">install</span> @openclaw/feishu
+
+<span class="c"># 企业微信</span>
+openclaw plugins <span class="nb">install</span> @openclaw/wework
+
+<span class="c"># 钉钉</span>
+openclaw plugins <span class="nb">install</span> @openclaw/dingtalk
+</code></pre></div></div>
+
+<p>完成插件安装后，录入凭证信息。可使用配置向导（推荐新手使用），也可手动指定配置项，命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 方式1：使用配置向导（交互式引导）</span>
+openclaw onboard
+
+<span class="c"># 方式2：手动配置指定字段</span>
+openclaw config <span class="nb">set </span>channels.feishu.appId cli_xxx
+openclaw config <span class="nb">set </span>channels.feishu.appSecret xxx
+</code></pre></div></div>
+
+<p>完成凭证配置后，重启Gateway使配置生效，命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 重启Gateway</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<h3 id="步骤3测试验证">步骤3：测试验证</h3>
+
+<p>Gateway重启完成后，在对应的IM平台中找到刚创建的机器人，发送一条测试消息（如”你好”），观察是否收到AI回复。</p>
+
+<p>若需要查看详细的消息收发日志，执行以下命令：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 实时查看Gateway日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+</code></pre></div></div>
+
+<p>验证以下三点：回复是否按时到达、回复内容是否来自AI、多轮对话是否连续。如有异常，参照本章11.5节的常见问题进行排查。</p>
+
+<h3 id="步骤4访问控制">步骤4：访问控制</h3>
+
+<p>正式使用前，建议配置访问控制，防止未授权用户调用AI助手，避免产生不必要的API费用。</p>
+
+<p>配置用户白名单，命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 添加允许使用的用户ID</span>
+openclaw config <span class="nb">set </span>channels.feishu.allowlist <span class="s1">'["user_id_1","user_id_2"]'</span>
+</code></pre></div></div>
+
+<p>访问控制还包括以下方面：设置管理员账号以管理Bot行为、按功能维度设置权限（如哪些用户可以调用知识库功能）、对群组使用场景配置群组级白名单。权限配置的详细说明见各平台专属章节。</p>
+
+<hr />
+
+<h2 id="115-常见问题">11.5 常见问题</h2>
+
+<p>本节汇总读者在多平台集成过程中最常遇到的问题及对应处理方法。</p>
+
+<p><strong>应该选择哪个平台？</strong></p>
+
+<p>根据使用场景做出选择：个人使用首选飞书，功能最完整且体验最佳；企业使用推荐企业微信，可与微信互通；有钉钉基础的团队直接接入钉钉；国外用户选择Telegram，全球覆盖且API成熟。</p>
+
+<p><strong>可以同时配置多个平台吗？</strong></p>
+
+<p>可以。OpenClaw支持同时接入多个平台，各平台的插件独立运行，互不干扰。例如工作用飞书、个人生活用QQ、社区运营用Discord，三个平台可以并行使用同一个AI助手后端，通过统一的Gateway进行路由。</p>
+
+<p><strong>配置后无法收到消息怎么办？</strong></p>
+
+<p>按以下顺序排查：第一步检查Gateway运行状态（<code class="language-plaintext highlighter-rouge">openclaw gateway status</code>）；第二步查看实时日志（<code class="language-plaintext highlighter-rouge">tail -f ~/.openclaw/logs/gateway.log</code>）；第三步验证录入的凭证是否正确，注意区分 App ID 与 App Secret；第四步检查服务器网络是否能正常访问对应平台的API端点；第五步参阅第12章（飞书）或第13章（企业微信、钉钉、QQ）中对应平台的故障排查章节。</p>
+
+<p><strong>如何配置多个Agent？</strong></p>
+
+<p>多Agent配置需要在平台侧创建多个Bot应用，并在OpenClaw中分别绑定不同的Agent配置。具体操作步骤见第12章的飞书多Agent配置说明，以及第13章的企业微信多Agent配置说明，两章中的配置思路可以相互参考。</p>
+
+<p><strong>配置成本是多少？</strong></p>
+
+<p>大部分平台的基础功能均免费。飞书、钉钉、Discord的高级功能可选付费；企业微信、QQ、Telegram完全免费。对于个人用户和中小团队，免费功能已足够满足日常AI助手使用需求。</p>
+
+<hr />
+
+<h2 id="本章小结">本章小结</h2>
+
+<p>本章系统介绍了OpenClaw多平台集成的整体思路与操作框架。核心内容包括四个部分：</p>
+
+<p>第一，平台选择指南。国内用户优先选择飞书，有企业系统绑定需求的团队选择企业微信或钉钉，国际用户选择Telegram，社区场景选择Discord。选择时重点关注流式输出支持、API成熟度以及目标用户的活跃平台。</p>
+
+<p>第二，平台功能对比。飞书和Telegram在功能完整性与开发友好度上综合评分最高；企业微信和钉钉的优势在于与企业办公流程的深度集成，而非功能全面性。</p>
+
+<p>第三，通用配置流程。所有平台均遵循”创建应用获取凭证—安装插件录入凭证—重启Gateway—测试验证—配置访问控制”的标准流程，熟悉一个平台的配置后，其他平台可快速类比完成。</p>
+
+<p>第四，选择建议。建议读者从一个平台开始，完整走通配置流程并验证功能后，再根据需要扩展到其他平台。首次配置推荐选择飞书，原因是其API文档最清晰、排错成本最低，且OpenClaw对其支持最为完整。</p>
+
+<p>各平台的详细配置步骤分别见第12章（飞书）和第13章（企业微信、钉钉、QQ）。</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

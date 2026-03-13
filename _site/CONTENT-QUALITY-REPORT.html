@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>章节内容质量分析报告 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>章节内容质量分析报告 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="章节内容质量分析报告" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/CONTENT-QUALITY-REPORT.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/CONTENT-QUALITY-REPORT.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="章节内容质量分析报告" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"章节内容质量分析报告","url":"https://openclaw.indev.cn/CONTENT-QUALITY-REPORT.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <p>生成时间: 2026-02-23</p>
+
+<h2 id="一问题总结">一、问题总结</h2>
+
+<p>根据自动化检查,所有19个章节都存在以下问题:</p>
+
+<ol>
+  <li><strong>短行较多</strong> - 简单罗列,缺乏上下文衔接和过渡语</li>
+  <li><strong>部分章节内容较少</strong> - 少于3000字</li>
+</ol>
+
+<h2 id="二按严重程度排序">二、按严重程度排序</h2>
+
+<h3 id="-严重问题短行数--1000">🔴 严重问题（短行数 &gt; 1000）</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>短行数</th>
+      <th>中文字数</th>
+      <th>严重程度</th>
+      <th>问题描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>第10章</td>
+      <td>1763行</td>
+      <td>12,647字</td>
+      <td>⚠️⚠️⚠️</td>
+      <td>最严重,大量符号标记和短句罗列</td>
+    </tr>
+    <tr>
+      <td>第15章</td>
+      <td>1490行</td>
+      <td>5,779字</td>
+      <td>⚠️⚠️⚠️</td>
+      <td>配置说明过于简洁</td>
+    </tr>
+    <tr>
+      <td>第17章</td>
+      <td>1362行</td>
+      <td>11,021字</td>
+      <td>⚠️⚠️⚠️</td>
+      <td>自动化案例罗列过多</td>
+    </tr>
+    <tr>
+      <td>第16章</td>
+      <td>1283行</td>
+      <td>12,359字</td>
+      <td>⚠️⚠️⚠️</td>
+      <td>生产力案例罗列过多</td>
+    </tr>
+    <tr>
+      <td>第18章</td>
+      <td>1212行</td>
+      <td>10,984字</td>
+      <td>⚠️⚠️⚠️</td>
+      <td>创意应用罗列过多</td>
+    </tr>
+    <tr>
+      <td>第14章</td>
+      <td>1200行</td>
+      <td>9,026字</td>
+      <td>⚠️⚠️⚠️</td>
+      <td>API集成说明过于简短</td>
+    </tr>
+    <tr>
+      <td>第19章</td>
+      <td>1038行</td>
+      <td>7,756字</td>
+      <td>⚠️⚠️</td>
+      <td>创业案例缺乏详细说明</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="-中等问题短行数-500-1000">🟠 中等问题（短行数 500-1000）</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>短行数</th>
+      <th>中文字数</th>
+      <th>问题描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>第7章</td>
+      <td>648行</td>
+      <td>5,635字</td>
+      <td>大量使用勾选符号和短句</td>
+    </tr>
+    <tr>
+      <td>第4章</td>
+      <td>571行</td>
+      <td>3,524字</td>
+      <td>配置说明部分过于简洁</td>
+    </tr>
+    <tr>
+      <td>第9章</td>
+      <td>534行</td>
+      <td>4,941字</td>
+      <td>自动化配置部分罗列过多</td>
+    </tr>
+    <tr>
+      <td>第8章</td>
+      <td>500行</td>
+      <td>4,983字</td>
+      <td>日程管理示例过于简短</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="-轻度问题短行数-200-500">🟡 轻度问题（短行数 200-500）</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>短行数</th>
+      <th>中文字数</th>
+      <th>问题描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>第5章</td>
+      <td>481行</td>
+      <td>4,099字</td>
+      <td>快速上手指南过于简洁</td>
+    </tr>
+    <tr>
+      <td>第6章</td>
+      <td>405行</td>
+      <td>4,067字</td>
+      <td>文件管理示例缺乏详细说明</td>
+    </tr>
+    <tr>
+      <td>第3章</td>
+      <td>404行</td>
+      <td>2,766字</td>
+      <td>内容少+罗列多,双重问题</td>
+    </tr>
+    <tr>
+      <td>第13章</td>
+      <td>316行</td>
+      <td>2,133字</td>
+      <td>内容少+罗列多</td>
+    </tr>
+    <tr>
+      <td>第12章</td>
+      <td>280行</td>
+      <td>2,206字</td>
+      <td>内容少+罗列多</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="-基本合格短行数--200">🟢 基本合格（短行数 &lt; 200）</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>短行数</th>
+      <th>中文字数</th>
+      <th>问题描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>第11章</td>
+      <td>129行</td>
+      <td>1,813字</td>
+      <td>内容较少,需要扩充</td>
+    </tr>
+    <tr>
+      <td>第1章</td>
+      <td>116行</td>
+      <td>2,549字</td>
+      <td>内容少,需要扩充</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="-已优化">✅ 已优化</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>短行数</th>
+      <th>中文字数</th>
+      <th>状态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>第2章</td>
+      <td>262行</td>
+      <td>5,877字</td>
+      <td>已扩充内容,质量良好</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="-第11-19章检查结果">📊 第11-19章检查结果</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>章节</th>
+      <th>短行数</th>
+      <th>中文字数</th>
+      <th>问题描述</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>第11章</td>
+      <td>129行</td>
+      <td>1,813字</td>
+      <td>内容较少,需要扩充</td>
+    </tr>
+    <tr>
+      <td>第12章</td>
+      <td>280行</td>
+      <td>2,206字</td>
+      <td>内容少+罗列多</td>
+    </tr>
+    <tr>
+      <td>第13章</td>
+      <td>316行</td>
+      <td>2,133字</td>
+      <td>内容少+罗列多</td>
+    </tr>
+    <tr>
+      <td>第14章</td>
+      <td>1200行</td>
+      <td>9,026字</td>
+      <td>短行严重,需要改善表达</td>
+    </tr>
+    <tr>
+      <td>第15章</td>
+      <td>1490行</td>
+      <td>5,779字</td>
+      <td>短行严重,需要改善表达</td>
+    </tr>
+    <tr>
+      <td>第16章</td>
+      <td>1283行</td>
+      <td>12,359字</td>
+      <td>内容丰富但罗列过多</td>
+    </tr>
+    <tr>
+      <td>第17章</td>
+      <td>1362行</td>
+      <td>11,021字</td>
+      <td>内容丰富但罗列过多</td>
+    </tr>
+    <tr>
+      <td>第18章</td>
+      <td>1212行</td>
+      <td>10,984字</td>
+      <td>内容丰富但罗列过多</td>
+    </tr>
+    <tr>
+      <td>第19章</td>
+      <td>1038行</td>
+      <td>7,756字</td>
+      <td>短行较多,需要改善</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="三主要问题类型">三、主要问题类型</h2>
+
+<h3 id="1-过度使用符号标记">1. 过度使用符号标记</h3>
+
+<p><strong>问题示例</strong>:</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">-</span> √ 功能强大
+<span class="p">-</span> √ 易于使用
+<span class="p">-</span> √ 性价比高
+<span class="p">-</span> × 不支持某功能
+</code></pre></div></div>
+
+<p><strong>改进建议</strong>:</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>OpenClaw具有三大核心优势。首先是功能强大,支持文件管理、日程安排等多种场景。
+其次是易于使用,即使是新手也能快速上手。最后是性价比高,相比其他AI助手,
+OpenClaw的成本更低。不过需要注意的是,目前还不支持某些高级功能。
+</code></pre></div></div>
+
+<h3 id="2-缺乏段落过渡">2. 缺乏段落过渡</h3>
+
+<p><strong>问题示例</strong>:</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## 安装步骤</span>
+
+<span class="gu">### 第一步:下载</span>
+
+<span class="gu">### 第二步:配置</span>
+
+<span class="gu">### 第三步:启动</span>
+</code></pre></div></div>
+
+<p><strong>改进建议</strong>:</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">## 安装步骤</span>
+
+完成前置准备后,我们就可以开始正式安装了。整个过程分为三个步骤,
+预计需要5-10分钟。
+
+<span class="gu">### 第一步:下载</span>
+
+首先,我们需要下载OpenClaw的安装包...
+
+<span class="gu">### 第二步:配置</span>
+
+下载完成后,接下来需要进行基本配置...
+
+<span class="gu">### 第三步:启动</span>
+
+配置完成后,最后一步就是启动服务...
+</code></pre></div></div>
+
+<h3 id="3-列表项过于简短">3. 列表项过于简短</h3>
+
+<p><strong>问题示例</strong>:</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">-</span> 支持Mac
+<span class="p">-</span> 支持Windows
+<span class="p">-</span> 支持Linux
+</code></pre></div></div>
+
+<p><strong>改进建议</strong>:</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>OpenClaw支持三大主流操作系统。在Mac上,你可以享受最完整的系统集成功能,
+包括日历、备忘录等。Windows用户虽然部分系统功能受限,但核心功能完全可用。
+Linux用户则可以获得最大的配置灵活性,适合开发者深度定制。
+</code></pre></div></div>
+
+<h2 id="四优先修复建议">四、优先修复建议</h2>
+
+<h3 id="第一优先级严重罗列问题">第一优先级（严重罗列问题）</h3>
+
+<ol>
+  <li><strong>第10章</strong> (12,647字, 1763短行) ⚠️⚠️⚠️ - 最严重,需要大幅改善</li>
+  <li><strong>第15章</strong> (5,779字, 1490短行) ⚠️⚠️⚠️ - 配置说明需要扩充</li>
+  <li><strong>第17章</strong> (11,021字, 1362短行) ⚠️⚠️⚠️ - 案例需要详细说明</li>
+  <li><strong>第16章</strong> (12,359字, 1283短行) ⚠️⚠️⚠️ - 案例需要详细说明</li>
+  <li><strong>第18章</strong> (10,984字, 1212短行) ⚠️⚠️⚠️ - 案例需要详细说明</li>
+  <li><strong>第14章</strong> (9,026字, 1200短行) ⚠️⚠️⚠️ - API说明需要扩充</li>
+</ol>
+
+<h3 id="第二优先级内容少罗列多">第二优先级（内容少+罗列多）</h3>
+
+<ol>
+  <li><strong>第1章</strong> (2,549字, 116短行) - 需要扩充内容</li>
+  <li><strong>第3章</strong> (2,766字, 404短行) - 需要扩充内容并改善衔接</li>
+  <li><strong>第11章</strong> (1,813字, 129短行) - 需要大幅扩充</li>
+  <li><strong>第12章</strong> (2,206字, 280短行) - 需要扩充并改善衔接</li>
+  <li><strong>第13章</strong> (2,133字, 316短行) - 需要扩充并改善衔接</li>
+</ol>
+
+<h3 id="第三优先级中等罗列问题">第三优先级（中等罗列问题）</h3>
+
+<ol>
+  <li><strong>第7章</strong> (5,635字, 648短行) - 需要增加段落过渡</li>
+  <li><strong>第4章</strong> (3,524字, 571短行) - 需要扩充说明</li>
+  <li><strong>第9章</strong> (4,941字, 534短行) - 需要改善衔接</li>
+  <li><strong>第8章</strong> (4,983字, 500短行) - 需要改善衔接</li>
+  <li><strong>第19章</strong> (7,756字, 1038短行) - 需要改善表达</li>
+</ol>
+
+<h3 id="第四优先级轻度优化">第四优先级（轻度优化）</h3>
+
+<ol>
+  <li><strong>第5章</strong> (4,099字, 481短行) - 适度增加过渡语</li>
+  <li><strong>第6章</strong> (4,067字, 405短行) - 适度增加过渡语</li>
+</ol>
+
+<h3 id="-已完成">✅ 已完成</h3>
+
+<ol>
+  <li><strong>第2章</strong> (5,877字, 262短行) - 已扩充,质量良好</li>
+</ol>
+
+<h2 id="五修复策略">五、修复策略</h2>
+
+<h3 id="策略a-快速修复适用于轻度问题">策略A: 快速修复（适用于轻度问题）</h3>
+
+<ol>
+  <li>在章节开头添加引导语</li>
+  <li>在小节之间添加过渡句</li>
+  <li>将部分列表改为段落描述</li>
+</ol>
+
+<p><strong>预计时间</strong>: 每章10-15分钟</p>
+
+<h3 id="策略b-深度优化适用于严重问题">策略B: 深度优化（适用于严重问题）</h3>
+
+<ol>
+  <li>重新组织内容结构</li>
+  <li>扩充关键部分的说明</li>
+  <li>添加实际使用场景和案例</li>
+  <li>减少符号标记,改用自然语言</li>
+</ol>
+
+<p><strong>预计时间</strong>: 每章30-60分钟</p>
+
+<h2 id="六下一步行动">六、下一步行动</h2>
+
+<h3 id="建议修复顺序">建议修复顺序:</h3>
+
+<ol>
+  <li>✅ <strong>第2章</strong> - 已完成扩充,只需微调</li>
+  <li>🔄 <strong>第1章</strong> - 正在进行中</li>
+  <li>⏳ <strong>第3章</strong> - 待处理</li>
+  <li>⏳ <strong>第4章</strong> - 待处理</li>
+  <li>⏳ <strong>第10章</strong> - 待处理（工作量最大）</li>
+</ol>
+
+<h3 id="预计总工作量">预计总工作量:</h3>
+
+<ul>
+  <li>第一优先级（严重罗列）: 6章 × 90分钟 = 9小时</li>
+  <li>第二优先级（内容少）: 5章 × 60分钟 = 5小时</li>
+  <li>第三优先级（中等罗列）: 6章 × 45分钟 = 4.5小时</li>
+  <li>第四优先级（轻度优化）: 2章 × 20分钟 = 0.67小时</li>
+</ul>
+
+<p><strong>总计</strong>: 约19.17小时（约2.5个工作日）</p>
+
+<h3 id="建议分批处理">建议分批处理:</h3>
+
+<p><strong>第一批</strong>（优先处理内容少的章节）:</p>
+<ul>
+  <li>第1、3、11、12、13章 - 预计5小时</li>
+</ul>
+
+<p><strong>第二批</strong>（处理中等罗列问题）:</p>
+<ul>
+  <li>第4、7、8、9、19章 - 预计4.5小时</li>
+</ul>
+
+<p><strong>第三批</strong>（处理严重罗列问题）:</p>
+<ul>
+  <li>第10、14、15、16、17、18章 - 预计9小时</li>
+</ul>
+
+<p><strong>第四批</strong>（轻度优化）:</p>
+<ul>
+  <li>第5、6章 - 预计0.67小时</li>
+</ul>
+
+<h2 id="七质量标准">七、质量标准</h2>
+
+<p>修复后的章节应满足:</p>
+
+<ol>
+  <li>✅ 中文字数 &gt; 3000字</li>
+  <li>✅ 短行数 &lt; 200行</li>
+  <li>✅ 每个小节有引导语</li>
+  <li>✅ 小节之间有过渡句</li>
+  <li>✅ 减少符号标记,多用自然语言</li>
+  <li>✅ 包含实际使用场景和案例</li>
+</ol>
+
+<hr />
+
+<p><strong>报告生成</strong>: 基于自动化脚本检查结果
+<strong>检查工具</strong>: <code class="language-plaintext highlighter-rouge">scripts/check-content-quality.sh</code></p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

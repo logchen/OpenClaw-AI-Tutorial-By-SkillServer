@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title> - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Awesome OpenClaw Tutorial | 从零开始玩转OpenClaw：最全面的中文教程</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Awesome OpenClaw Tutorial" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/demo.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/demo.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Awesome OpenClaw Tutorial" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"Awesome OpenClaw Tutorial","url":"https://openclaw.indev.cn/demo.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <p>第1章 正文的体例（注：一级标题，居中，三号黑体）
+一本书的顺利出版大体需要经写作、交稿、编辑加工、二审、三审、一校、二校、三校、印前质检等环节，只有这些环节全部合格才能正式印刷及与读者见面。
+写作是一项特别费时费力的工作，大部分作者利用业余时间进行创作，由于时间有限，所以在正式开始写作之前一定要抽取时间认真阅读体例要求，这样才能避免交稿时不符合要求，避免反复修改而浪费大量时间。
+写作时需要注意的问题较多，首先需要将层级标题理解透彻，然后再关注细节问题，本文将用红色文字进行标注。（注意：将正文的行距需设置为1.15，以便于编辑加工）
+1.1操作系统（注：二级标题，顶格，小三号黑体）
+推荐使用Windows 7或者Windows 10操作系统，用macOS完成的文稿存在版本不兼容的问题。
+1.2 Word版本（注：二级标题，顶格，小三号黑体）
+推荐使用Office2010、Office2013、Office2016版中的相应Word版本，由于版本兼容性问题，不推荐使用较旧版本，例如Office2003版。另外，不推荐使用Word中的自动编号功能，经常出现问题，建议手动输入编号。
+1.3层次结构（注：二级标题，顶格，小三号黑体）
+层次要清楚、连贯、全书统一。每章采用五级标题结构，分别为一级标题、二级标题、三级标题、四级标题和五级标题，为了便于理解， 在此文中进行了标注。写作完成后，在提取目录时只提取前三级目录，不用显示页码。
+1.3.1 标题（注：三级标题，顶格，四号黑体）
+标题要简洁，采用词组结构，不使用句子结构，标题中不适合采用注释（括号、破折号等），如特别需要，可将注释移至正文中。
+1.正文（注：四级标题，前空两格，小四号黑体，为短语，句末无标点）
+正文应尽量使用书面语言，减少使用“我们”“咱们”“大家”“来聊一聊”等口语化的表述。科技文章在遇到用数字进行表述时应尽量使用阿拉伯数字，但固定用法除外。
+(注：正文中的中文用五号宋体，英文和数字用五号Times New Roman字体，每个自然段的开头空两个汉字的位置。)
+2.插图（注：四级标题，前空两格，小四号黑体，为短语，句末无标点）
+1）印刷质量（注：五级标题，五号黑体，为短语，句末无标点）
+为了保证印刷质量，截图时至少应为1000dpi，在Word中采用原图，不拉伸，后期由清华大学出版社相关人员负责调整图的大小及位置。
+2）图中英文（注：五级标题，五号黑体，为短语，句末无标点）
+图中的英文需翻译为中文，如果不好替换，则可以将中英文写在图下方，出版社的排版人员负责将中文誊到插图上。或单独写一个Word文档，标清楚图号及中英文对照。
+3）图的编号（注：五级标题，五号黑体，为短语，句末无标点）
+(1) 所有的图都需按章编号，图都用“如图x-x所示”引出，如图1-1所示。图在文中需有文字描述，文字在上方，图在下方。例如，单击“确定”按钮，完成添加环境变量。（注：文中的所有英文不能加双引号，例如单击“Next”按钮是错误的写法，正确写法为单击Next按钮。这里的(1)为分项，中文用五号宋体，英文和数字用五号Times New Roman字体，通常为句子，句末用句号）</p>
+
+<p>图1-1　添加系统变量
+（注：图题按章编号，写在图下方，小五号黑体）</p>
+
+<p>(2) 当两张或两张以上图并排时可以添加(a)(b)……加以区分。先描述左侧的图，如图1-2(a)所示。接下来可以描述右侧的图，如图1-2(b)所示。
+（注：如果并列两张及以上的图片，应标为(a)(b)……加以区分）</p>
+
+<p>（a）                                         （b）
+图1-2　打开虚拟设备面板</p>
+
+<p>3.插表（注：四级标题，前空两格，小四号黑体，为短语，句末无标点）
+所有表都需按章编号，不能与图的编号混在一起，即图按照图的顺序编号，表按照表的顺序编号，表都用“见表x-x”引出，见表1-1。表在文中需有文字描述，文字在上方，表在下方。表题位于表的上方，这点与图题位于图的下方不同。表格中的各项最后一句不加标点符号。
+表1-1 消息格式
+（注：表题按章编号，写在表上方，小五号黑体，图题与表题分开进行编号）
+选择器	样例	默认值	样例描述
+action	string	message	表示事件类型（注：最后一句句末无标点）
+params	Object	-	跳转应用携带的额外参数
+（注：表中的中文用小五号宋体，英文和数字用小五号Times New Roman字体）
+4.代码（注：四级标题，前空两格，小四号黑体，为短语，句末无标点）
+所有的代码用“代码如下：”引出，如果使用的是命令，则用“命令如下：”引出，多于5行的代码，名称用注释的方式写在程序开头，例如//第1章/xxx.xxx，不用编号。由于出版时图书采用的是黑白印刷，为了保证印刷质量及美观，对代码中的字体和字号都有要求，为了方便作者，推荐使用样式中的代码清单格式，使用代码清单时须先选中代码，然后在样式中找到代码清单后单击即可。
+求1+2+…+100的值，代码如下：
+（注：“命令如下”和“代码如下”后的标点符号为冒号）
+//第1章/sum.c
+#include <stdio.h>
+#include <conio.h>
+void main(){
+int sum=0,i=1;//定义两个变量（注：代码中的注释使用中文，应言简意赅，句末无标点符号）
+while(i&lt;=100){//循环
+sum=sum+i;//求和
+i++;
+}
+printf("1+2+3+...+100=%d",sum);
+}
+（注：代码使用代码清单格式，可以把上面的代码复制到文件中，然后在开始→样式中找到代码清单选项。选中代码，单击开始→样式中的代码清单选项即可）</conio.h></stdio.h></p>
+
+<p>注意：添加此部分内容是为了引起读者的注意，这部分内容的字体与正文的字体不同，但字号相同。（注：“注意”两字使用五号黑体，后边的文字使用五号楷体，“注意”两字后全书统一加冒号）</p>
+
+<p>1.3.2注意正斜体（注：三级标题，顶格，四号黑体）
+举例说明，计算预测值可以用以下公式进行表示：
+                        (1-1)
+公式按章进行编号，在式(1-1)中，单字母变量f和x应用斜体进行表示，而常量及多字母变量d、e和sin应用正体进行表示。
+（注：①在公式及正文中只有单字母变量用斜体进行表示，而常量及多字母变量均用正体进行表示。②坐标轴x、y和z为斜体。③矢量、张量、矩阵排成黑斜体；高、低电平排成黑体。如矢量a、张量T、矩阵A，高电平1、低电平0。④表示集成电路的端口名称应排正体，而电路的输入信号应排斜体。⑤下角标若为物理量符号、物理常数、变量符号、连续数、几何元素、坐标时排为斜体，其他排为正体。）
+1.3.3函数与方法（注：三级标题，顶格，四号黑体）
+函数与方法后的英文括号不能省略，例如函数add()和方法read()。
+1.4 Word模板与交稿要求 
+1.4.1 Word模板
+为了节省时间、提高效率、方便出版社后续对稿件进行处理，推荐使用此样张模板。在此样张模板中已经对常用样式进行了定义，字体及字号已符合上文的要求，写作时只需将文字归于相关样式。必要时也可以自己创建新的样式。样式中的“标题1”“标题5”分别对应于上文所述的一级标题五级标题，“插图插表”对应于插图和插表的标题，“注意部分”对应于文中需要读者特别注意的描述性文字，如图1-3所示。写作时既可以先选定样式，也可以写完一段文字后再指定这段文字的样式。</p>
+
+<p>图1-3 样式
+1.4.2交稿要求（注：三级标题，顶格，四号黑体）
+(1) 交稿时页数应控制在350550页，最好不要少于300页，也不要多于600页。
+(2) 将所有文件合并为一个Word文件，包括内容简介、前言、目录、正文、参考文献等内容，并导出一个PDF文件。由于合并Word文件时经常会出现各种问题，所以建议在一个Word文件里直接写作，省去合并的麻烦。
+(3) 稿件中可以出现官方链接，官方链接不加下画线。原则上个人的链接不能放在稿件中，但如果确实需要，则可先提供给出版社，做成二维码后嵌入书中。
+(4) 核实稿件是否符合1.1节1.3.3节所提要求，必要时进行全书统改。
+(5) 当稿件符合收稿要求后编辑便会跟作者确认定稿，写作任务完成，作者不再对稿件进行改动，进入下一流程，作者需要协助编辑加工人员在编辑加工过程中遇到的问题答疑。</p>
+
+<p>第2章 一级标题
+2.1二级标题
+2.1.1三级标题
+1.四级标题
+1）五级标题
+(1) 分项。
+(2) 分项。
+(3) 分项。</p>
+
+<p>2）五级标题
+(1) 分项。
+(2) 分项。
+(3) 分项。</p>
+
+<p>2.四级标题
+1）五级标题
+(1) 分项。
+(2) 分项。
+(3) 分项。</p>
+
+<p>2）五级标题
+(1) 分项。
+(2) 分项。
+(3) 分项。</p>
+
+<p>参考文献
+[1] 弗兰克·扎米蒂. Flutter实战[M]. 贡国栋，任强，译. 北京：清华大学出版社，2020.
+[2] 闲鱼技术团队. Flutter企业级应用开发实战——闲鱼技术发展与创新[M]. 北京：电子工业出版社，2021.</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

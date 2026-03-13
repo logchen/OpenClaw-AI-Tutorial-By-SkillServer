@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第16章：常见问题速查 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第16章：常见问题速查 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第16章：常见问题速查" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/appendix/E-common-problems.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/appendix/E-common-problems.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第16章：常见问题速查" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第16章：常见问题速查","url":"https://openclaw.indev.cn/appendix/E-common-problems.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>💡 <strong>快速解决</strong>：遇到问题？先在这里找答案，90%的问题都能快速解决</p>
+</blockquote>
+
+<hr />
+
+<h2 id="-目录">📋 目录</h2>
+
+<ul>
+  <li><a href="#安装配置问题">安装配置问题</a></li>
+  <li><a href="#api连接问题">API连接问题</a></li>
+  <li><a href="#skills加载问题">Skills加载问题</a></li>
+  <li><a href="#gateway问题">Gateway问题</a></li>
+  <li><a href="#多平台集成问题">多平台集成问题</a></li>
+  <li><a href="#文件操作问题">文件操作问题</a></li>
+  <li><a href="#性能问题">性能问题</a></li>
+  <li><a href="#权限问题">权限问题</a></li>
+  <li><a href="#网络问题">网络问题</a></li>
+  <li><a href="#端口问题">端口问题</a></li>
+</ul>
+
+<hr />
+
+<h2 id="-安装配置问题">🔧 安装配置问题</h2>
+
+<h3 id="问题1nodejs版本不对">问题1：Node.js版本不对</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: The engine <span class="s2">"node"</span> is incompatible with this module
+</code></pre></div></div>
+
+<p><strong>原因</strong>：OpenClaw 需要 Node.js 22+</p>
+
+<p><strong>解决方案</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查当前版本</span>
+node <span class="nt">--version</span>
+
+<span class="c"># 安装 Node.js 22+</span>
+<span class="c"># macOS (使用 Homebrew)</span>
+brew <span class="nb">install </span>node@22
+
+<span class="c"># 或使用 nvm</span>
+nvm <span class="nb">install </span>22
+nvm use 22
+</code></pre></div></div>
+
+<p>✅ <strong>验证</strong>：<code class="language-plaintext highlighter-rouge">node --version</code> 应显示 v22.x.x</p>
+
+<hr />
+
+<h3 id="问题2npm-install-失败">问题2：npm install 失败</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm ERR! code EACCES
+npm ERR! syscall access
+</code></pre></div></div>
+
+<p><strong>原因</strong>：权限不足或网络问题</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：修复权限</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># macOS/Linux</span>
+<span class="nb">sudo chown</span> <span class="nt">-R</span> <span class="si">$(</span><span class="nb">whoami</span><span class="si">)</span> ~/.npm
+<span class="nb">sudo chown</span> <span class="nt">-R</span> <span class="si">$(</span><span class="nb">whoami</span><span class="si">)</span> /usr/local/lib/node_modules
+</code></pre></div></div>
+
+<p><strong>方案2：使用国内镜像</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用淘宝镜像</span>
+npm config <span class="nb">set </span>registry https://registry.npmmirror.com
+
+<span class="c"># 或使用 pnpm</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> pnpm
+pnpm <span class="nb">install</span>
+</code></pre></div></div>
+
+<p><strong>方案3：清除缓存重试</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm cache clean <span class="nt">--force</span>
+<span class="nb">rm</span> <span class="nt">-rf</span> node_modules package-lock.json
+npm <span class="nb">install</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="问题3安装脚本卡住不动">问题3：安装脚本卡住不动</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | bash
+<span class="c"># 长时间无响应</span>
+</code></pre></div></div>
+
+<p><strong>原因</strong>：网络连接问题或下载速度慢</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：使用代理</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 设置代理</span>
+<span class="nb">export </span><span class="nv">https_proxy</span><span class="o">=</span>http://127.0.0.1:7890
+<span class="nb">export </span><span class="nv">http_proxy</span><span class="o">=</span>http://127.0.0.1:7890
+
+<span class="c"># 重新运行安装脚本</span>
+curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | bash
+</code></pre></div></div>
+
+<p><strong>方案2：手动安装</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 下载安装脚本</span>
+curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh <span class="nt">-o</span> install.sh
+
+<span class="c"># 查看脚本内容</span>
+<span class="nb">cat </span>install.sh
+
+<span class="c"># 手动执行</span>
+bash install.sh
+</code></pre></div></div>
+
+<p><strong>方案3：使用 npm 直接安装</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm <span class="nb">install</span> <span class="nt">-g</span> openclaw
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="问题4配置文件找不到">问题4：配置文件找不到</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: Config file not found
+</code></pre></div></div>
+
+<p><strong>原因</strong>：配置文件路径错误或未创建</p>
+
+<p><strong>解决方案</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查配置文件位置</span>
+<span class="nb">ls</span> <span class="nt">-la</span> ~/.openclaw/
+
+<span class="c"># 创建配置目录</span>
+<span class="nb">mkdir</span> <span class="nt">-p</span> ~/.openclaw
+
+<span class="c"># 初始化配置</span>
+openclaw config init
+
+<span class="c"># 或手动创建配置文件</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> ~/.openclaw/config.json <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+{
+  "gateway": {
+    "mode": "local",
+    "port": 18789
+  },
+  "models": {
+    "default": "deepseek-chat"
+  }
+}
+</span><span class="no">EOF
+</span></code></pre></div></div>
+
+<hr />
+
+<h2 id="-api连接问题">🔌 API连接问题</h2>
+
+<h3 id="问题5api密钥无效">问题5：API密钥无效</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: Invalid API key
+401 Unauthorized
+</code></pre></div></div>
+
+<p><strong>原因</strong>：API密钥错误或已过期</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>步骤1：验证API密钥</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看当前配置</span>
+openclaw config get models.providers.openai.apiKey
+
+<span class="c"># 重新设置API密钥</span>
+openclaw config <span class="nb">set </span>models.providers.openai.apiKey <span class="s2">"sk-xxx"</span>
+</code></pre></div></div>
+
+<p><strong>步骤2：测试API连接</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用 curl 测试</span>
+curl https://api.openai.com/v1/models <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer YOUR_API_KEY"</span>
+</code></pre></div></div>
+
+<p><strong>步骤3：检查API密钥格式</strong></p>
+<ul>
+  <li>OpenAI: <code class="language-plaintext highlighter-rouge">sk-</code> 开头</li>
+  <li>DeepSeek: <code class="language-plaintext highlighter-rouge">sk-</code> 开头</li>
+  <li>Kimi: 通常是长字符串</li>
+  <li>确保没有多余的空格或换行符</li>
+</ul>
+
+<hr />
+
+<h3 id="问题6api请求超时">问题6：API请求超时</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: Request <span class="nb">timeout
+</span>ETIMEDOUT
+</code></pre></div></div>
+
+<p><strong>原因</strong>：网络连接慢或API服务器响应慢</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：增加超时时间</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw config <span class="nb">set </span>models.timeout 60000  <span class="c"># 60秒</span>
+</code></pre></div></div>
+
+<p><strong>方案2：使用国内API服务</strong></p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"deepseek"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sk-xxx"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"baseURL"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.deepseek.com"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>方案3：使用代理</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 设置代理</span>
+openclaw config <span class="nb">set </span>proxy.http <span class="s2">"http://127.0.0.1:7890"</span>
+openclaw config <span class="nb">set </span>proxy.https <span class="s2">"http://127.0.0.1:7890"</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="问题7api限流">问题7：API限流</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: Rate limit exceeded
+429 Too Many Requests
+</code></pre></div></div>
+
+<p><strong>原因</strong>：请求频率过高</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：降低请求频率</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置请求间隔</span>
+openclaw config <span class="nb">set </span>models.rateLimit.interval 1000  <span class="c"># 1秒</span>
+openclaw config <span class="nb">set </span>models.rateLimit.maxRequests 10
+</code></pre></div></div>
+
+<p><strong>方案2：使用多个API密钥轮询</strong></p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"openai"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"apiKeys"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="s2">"sk-key1"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"sk-key2"</span><span class="p">,</span><span class="w">
+          </span><span class="s2">"sk-key3"</span><span class="w">
+        </span><span class="p">],</span><span class="w">
+        </span><span class="nl">"rotateKeys"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>方案3：升级API套餐</strong></p>
+<ul>
+  <li>联系API服务商提升限额</li>
+  <li>或切换到更高级别的套餐</li>
+</ul>
+
+<hr />
+
+<h2 id="-skills加载问题">🧩 Skills加载问题</h2>
+
+<h3 id="问题8skills安装失败">问题8：Skills安装失败</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: Failed to <span class="nb">install </span>skill
+npm ERR! 404 Not Found
+</code></pre></div></div>
+
+<p><strong>原因</strong>：Skills不存在或网络问题</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>步骤1：检查Skills名称</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 搜索可用的Skills</span>
+openclaw skills search <span class="s2">"file"</span>
+
+<span class="c"># 查看Skills详情</span>
+openclaw skills info @openclaw/skill-file-search
+</code></pre></div></div>
+
+<p><strong>步骤2：手动安装</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 进入Skills目录</span>
+<span class="nb">cd</span> ~/.openclaw/skills
+
+<span class="c"># 手动安装</span>
+npm <span class="nb">install</span> @openclaw/skill-file-search
+</code></pre></div></div>
+
+<p><strong>步骤3：从GitHub安装</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>clawhub <span class="nb">install </span>https://github.com/openclaw/skill-file-search
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="问题9skills不生效">问题9：Skills不生效</h3>
+
+<p><strong>症状</strong>：安装了Skills但无法使用</p>
+
+<p><strong>原因</strong>：Skills未启用或配置错误</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>步骤1：检查Skills状态</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 列出所有Skills</span>
+openclaw skills list
+
+<span class="c"># 查看Skills详情</span>
+openclaw skills info @openclaw/skill-file-search
+</code></pre></div></div>
+
+<p><strong>步骤2：启用Skills</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 启用Skills</span>
+openclaw skills <span class="nb">enable</span> @openclaw/skill-file-search
+
+<span class="c"># 重启Gateway</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<p><strong>步骤3：检查Skills配置</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看Skills配置</span>
+<span class="nb">cat</span> ~/.openclaw/skills/@openclaw/skill-file-search/config.json
+
+<span class="c"># 修复配置</span>
+openclaw skills configure @openclaw/skill-file-search
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="问题10skills版本冲突">问题10：Skills版本冲突</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: Skill version conflict
+</code></pre></div></div>
+
+<p><strong>原因</strong>：多个Skills依赖不同版本的库</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：更新所有Skills</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 更新所有Skills</span>
+openclaw skills update <span class="nt">--all</span>
+
+<span class="c"># 或单独更新</span>
+openclaw skills update @openclaw/skill-file-search
+</code></pre></div></div>
+
+<p><strong>方案2：卸载冲突的Skills</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 卸载Skills</span>
+openclaw skills uninstall @openclaw/skill-old-version
+
+<span class="c"># 重新安装</span>
+clawhub <span class="nb">install</span> @openclaw/skill-file-search@latest
+</code></pre></div></div>
+
+<p><strong>方案3：使用兼容版本</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装特定版本</span>
+clawhub <span class="nb">install</span> @openclaw/skill-file-search@1.2.0
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-gateway问题">🚪 Gateway问题</h2>
+
+<h3 id="问题11gateway启动失败">问题11：Gateway启动失败</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: Failed to start gateway
+Address already <span class="k">in </span>use
+</code></pre></div></div>
+
+<p><strong>原因</strong>：端口被占用</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：查找占用端口的进程</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># macOS/Linux</span>
+lsof <span class="nt">-i</span> :18789
+
+<span class="c"># 或使用 ss</span>
+ss <span class="nt">-ltnp</span> | <span class="nb">grep </span>18789
+
+<span class="c"># 杀死进程</span>
+<span class="nb">kill</span> <span class="nt">-9</span> &lt;PID&gt;
+</code></pre></div></div>
+
+<p><strong>方案2：更改端口</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 修改配置</span>
+openclaw config <span class="nb">set </span>gateway.port 18790
+
+<span class="c"># 重启Gateway</span>
+openclaw gateway restart <span class="nt">--port</span> 18790
+</code></pre></div></div>
+
+<p><strong>方案3：强制启动</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 停止所有Gateway进程</span>
+pkill <span class="nt">-9</span> <span class="nt">-f</span> openclaw-gateway
+
+<span class="c"># 重新启动</span>
+openclaw gateway run <span class="nt">--force</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="问题12gateway无法访问">问题12：Gateway无法访问</h3>
+
+<p><strong>症状</strong>：访问 http://localhost:18789 无响应</p>
+
+<p><strong>原因</strong>：Gateway未启动或防火墙阻止</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>步骤1：检查Gateway状态</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看Gateway状态</span>
+openclaw gateway status
+
+<span class="c"># 查看日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+</code></pre></div></div>
+
+<p><strong>步骤2：检查防火墙</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># macOS</span>
+<span class="nb">sudo</span> /usr/libexec/ApplicationFirewall/socketfilterfw <span class="nt">--add</span> /usr/local/bin/openclaw
+
+<span class="c"># Linux (ufw)</span>
+<span class="nb">sudo </span>ufw allow 18789
+</code></pre></div></div>
+
+<p><strong>步骤3：检查绑定地址</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 确保绑定到正确的地址</span>
+openclaw config <span class="nb">set </span>gateway.bind <span class="s2">"0.0.0.0"</span>  <span class="c"># 允许外部访问</span>
+<span class="c"># 或</span>
+openclaw config <span class="nb">set </span>gateway.bind <span class="s2">"127.0.0.1"</span>  <span class="c"># 仅本地访问</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="问题13gateway频繁崩溃">问题13：Gateway频繁崩溃</h3>
+
+<p><strong>症状</strong>：Gateway运行一段时间后自动退出</p>
+
+<p><strong>原因</strong>：内存泄漏或未捕获的异常</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：查看错误日志</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看最近的错误</span>
+<span class="nb">tail</span> <span class="nt">-n</span> 100 ~/.openclaw/logs/gateway.log | <span class="nb">grep </span>ERROR
+
+<span class="c"># 实时监控</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+</code></pre></div></div>
+
+<p><strong>方案2：增加内存限制</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 设置Node.js内存限制</span>
+<span class="nb">export </span><span class="nv">NODE_OPTIONS</span><span class="o">=</span><span class="s2">"--max-old-space-size=4096"</span>
+
+<span class="c"># 重启Gateway</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<p><strong>方案3：使用进程管理器</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装 pm2</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> pm2
+
+<span class="c"># 使用 pm2 启动</span>
+pm2 start openclaw <span class="nt">--</span> gateway run
+pm2 save
+pm2 startup
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-多平台集成问题">📱 多平台集成问题</h2>
+
+<h3 id="问题14飞书bot不回复">问题14：飞书Bot不回复</h3>
+
+<p><strong>症状</strong>：在飞书中发送消息，Bot无响应</p>
+
+<p><strong>原因</strong>：配置错误或权限不足</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>步骤1：检查配置</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看飞书配置</span>
+openclaw config get channels.feishu
+
+<span class="c"># 验证配置</span>
+openclaw channels <span class="nb">test </span>feishu
+</code></pre></div></div>
+
+<p><strong>步骤2：检查权限（最常见问题）</strong>⭐</p>
+
+<p>飞书Bot需要以下三个权限才能正常工作：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>权限标识</th>
+      <th>权限名称</th>
+      <th>是否必需</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">im:message</code></td>
+      <td>获取与发送单聊、群组消息</td>
+      <td>✅ 必需</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">im:message:send_as_bot</code></td>
+      <td>以应用身份发消息</td>
+      <td>✅ 必需</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">contact:contact.base:readonly</code></td>
+      <td>获取通讯录基本信息</td>
+      <td>✅ 必需</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>如何添加权限</strong>：</p>
+<ol>
+  <li>登录飞书开放平台：https://open.feishu.cn</li>
+  <li>进入你的应用</li>
+  <li>点击”权限管理”</li>
+  <li>搜索并添加上述三个权限</li>
+  <li>点击”发布版本”使权限生效</li>
+</ol>
+
+<blockquote>
+  <p>💡 <strong>特别注意</strong>：<code class="language-plaintext highlighter-rouge">contact:contact.base:readonly</code> 权限经常被遗漏！</p>
+
+  <p>这个权限用于获取用户基本信息，如果缺少：</p>
+  <ul>
+    <li>❌ 机器人无法识别消息发送者</li>
+    <li>❌ 无法实现访问控制</li>
+    <li>❌ 无法记录对话历史</li>
+    <li>❌ 机器人完全无法响应消息</li>
+  </ul>
+</blockquote>
+
+<p><strong>步骤3：检查事件订阅</strong></p>
+
+<p>确保已正确配置事件订阅：</p>
+<ol>
+  <li>在飞书开放平台进入”事件订阅”页面</li>
+  <li>选择”使用长连接接收事件”（WebSocket模式）</li>
+  <li>添加事件：<code class="language-plaintext highlighter-rouge">im.message.receive_v1</code></li>
+  <li>确认长连接状态显示”已连接”</li>
+</ol>
+
+<p><strong>步骤4：检查应用发布状态</strong></p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 确认应用已通过审核
+2. 确认应用已发布
+3. 确认应用在可用范围内
+</code></pre></div></div>
+
+<p><strong>步骤5：查看日志</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看飞书相关日志</span>
+openclaw logs <span class="nt">--follow</span> | <span class="nb">grep </span>feishu
+
+<span class="c"># 或查看完整日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+</code></pre></div></div>
+
+<p><strong>常见错误及解决</strong>：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>错误信息</th>
+      <th>原因</th>
+      <th>解决方案</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Permission denied</code></td>
+      <td>缺少权限</td>
+      <td>添加所有必需权限</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">User not found</code></td>
+      <td>缺少通讯录权限</td>
+      <td>添加 <code class="language-plaintext highlighter-rouge">contact:contact.base:readonly</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Connection failed</code></td>
+      <td>网关未启动</td>
+      <td>运行 <code class="language-plaintext highlighter-rouge">openclaw gateway start</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Invalid app_id</code></td>
+      <td>AppID错误</td>
+      <td>检查配置中的 appId</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Invalid app_secret</code></td>
+      <td>AppSecret错误</td>
+      <td>检查配置中的 appSecret</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h3 id="问题15企业微信bot配置失败">问题15：企业微信Bot配置失败</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: Invalid corp_id or corp_secret
+</code></pre></div></div>
+
+<p><strong>原因</strong>：企业微信配置参数错误</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>步骤1：获取正确的参数</strong></p>
+<ul>
+  <li>登录企业微信管理后台</li>
+  <li>应用管理 → 自建应用</li>
+  <li>记录：
+    <ul>
+      <li>Corp ID（企业ID）</li>
+      <li>Agent ID（应用ID）</li>
+      <li>Secret（应用密钥）</li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong>步骤2：配置OpenClaw</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw config <span class="nb">set </span>channels.wecom.corpId <span class="s2">"ww123456"</span>
+openclaw config <span class="nb">set </span>channels.wecom.agentId <span class="s2">"1000001"</span>
+openclaw config <span class="nb">set </span>channels.wecom.secret <span class="s2">"xxx"</span>
+</code></pre></div></div>
+
+<p><strong>步骤3：测试连接</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw channels <span class="nb">test </span>wecom
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-文件操作问题">📁 文件操作问题</h2>
+
+<h3 id="问题16无法访问文件">问题16：无法访问文件</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: Permission denied
+EACCES: permission denied
+</code></pre></div></div>
+
+<p><strong>原因</strong>：文件权限不足</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：修改文件权限</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 给予读写权限</span>
+<span class="nb">chmod </span>644 /path/to/file
+
+<span class="c"># 或递归修改目录</span>
+<span class="nb">chmod</span> <span class="nt">-R</span> 755 /path/to/directory
+</code></pre></div></div>
+
+<p><strong>方案2：使用sudo运行</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 不推荐，仅在必要时使用</span>
+<span class="nb">sudo </span>openclaw gateway run
+</code></pre></div></div>
+
+<p><strong>方案3：配置工作目录</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 设置OpenClaw工作目录为有权限的目录</span>
+openclaw config <span class="nb">set </span>workspace.path <span class="s2">"~/Documents/openclaw"</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="问题17文件搜索结果为空">问题17：文件搜索结果为空</h3>
+
+<p><strong>症状</strong>：搜索文件时返回空结果</p>
+
+<p><strong>原因</strong>：索引未建立或搜索路径错误</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>步骤1：重建索引</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 重建文件索引</span>
+openclaw files reindex
+
+<span class="c"># 或指定目录</span>
+openclaw files reindex ~/Documents
+</code></pre></div></div>
+
+<p><strong>步骤2：检查搜索路径</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看当前搜索路径</span>
+openclaw config get files.searchPaths
+
+<span class="c"># 添加搜索路径</span>
+openclaw config <span class="nb">set </span>files.searchPaths <span class="s1">'["~/Documents", "~/Desktop"]'</span>
+</code></pre></div></div>
+
+<p><strong>步骤3：检查文件类型过滤</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看文件类型过滤</span>
+openclaw config get files.excludePatterns
+
+<span class="c"># 移除不必要的过滤</span>
+openclaw config <span class="nb">set </span>files.excludePatterns <span class="s1">'["node_modules", ".git"]'</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-性能问题">⚡ 性能问题</h2>
+
+<h3 id="问题18响应速度慢">问题18：响应速度慢</h3>
+
+<p><strong>症状</strong>：发送消息后等待很久才收到回复</p>
+
+<p><strong>原因</strong>：模型响应慢或网络延迟</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：切换更快的模型</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用更快的模型</span>
+openclaw config <span class="nb">set </span>models.default <span class="s2">"deepseek-chat"</span>  <span class="c"># 快速</span>
+<span class="c"># 而不是</span>
+<span class="c"># openclaw config set models.default "gpt-4"  # 较慢</span>
+</code></pre></div></div>
+
+<p><strong>方案2：启用流式输出</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 启用流式输出，边生成边显示</span>
+openclaw config <span class="nb">set </span>models.streaming <span class="nb">true</span>
+</code></pre></div></div>
+
+<p><strong>方案3：优化网络</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用国内API服务</span>
+openclaw config <span class="nb">set </span>models.providers.deepseek.baseURL <span class="s2">"https://api.deepseek.com"</span>
+
+<span class="c"># 或使用代理</span>
+openclaw config <span class="nb">set </span>proxy.http <span class="s2">"http://127.0.0.1:7890"</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="问题19内存占用过高">问题19：内存占用过高</h3>
+
+<p><strong>症状</strong>：OpenClaw占用大量内存</p>
+
+<p><strong>原因</strong>：缓存过多或内存泄漏</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：清理缓存</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 清理对话历史</span>
+openclaw cache clear <span class="nt">--history</span>
+
+<span class="c"># 清理文件索引</span>
+openclaw cache clear <span class="nt">--index</span>
+
+<span class="c"># 清理所有缓存</span>
+openclaw cache clear <span class="nt">--all</span>
+</code></pre></div></div>
+
+<p><strong>方案2：限制缓存大小</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 限制对话历史条数</span>
+openclaw config <span class="nb">set </span>cache.maxHistory 100
+
+<span class="c"># 限制文件索引大小</span>
+openclaw config <span class="nb">set </span>cache.maxIndexSize 1000
+</code></pre></div></div>
+
+<p><strong>方案3：重启Gateway</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 定期重启Gateway释放内存</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-权限问题">🔐 权限问题</h2>
+
+<h3 id="问题20macos权限请求">问题20：macOS权限请求</h3>
+
+<p><strong>症状</strong>：macOS提示需要授予权限</p>
+
+<p><strong>原因</strong>：macOS安全机制</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>步骤1：授予完全磁盘访问权限</strong></p>
+<ol>
+  <li>打开”系统偏好设置” → “安全性与隐私”</li>
+  <li>选择”隐私”标签</li>
+  <li>选择”完全磁盘访问权限”</li>
+  <li>点击”+”添加 Terminal 或 iTerm</li>
+  <li>重启终端</li>
+</ol>
+
+<p><strong>步骤2：授予自动化权限</strong></p>
+<ol>
+  <li>系统偏好设置 → 安全性与隐私 → 隐私</li>
+  <li>选择”自动化”</li>
+  <li>允许 Terminal 控制其他应用</li>
+</ol>
+
+<p><strong>步骤3：授予辅助功能权限</strong></p>
+<ol>
+  <li>系统偏好设置 → 安全性与隐私 → 隐私</li>
+  <li>选择”辅助功能”</li>
+  <li>添加 Terminal</li>
+</ol>
+
+<hr />
+
+<h2 id="-网络问题">🌐 网络问题</h2>
+
+<h3 id="问题21无法连接到api服务">问题21：无法连接到API服务</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: getaddrinfo ENOTFOUND api.openai.com
+</code></pre></div></div>
+
+<p><strong>原因</strong>：DNS解析失败或网络不通</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：检查网络连接</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 测试网络</span>
+ping api.openai.com
+
+<span class="c"># 测试DNS</span>
+nslookup api.openai.com
+</code></pre></div></div>
+
+<p><strong>方案2：更换DNS</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># macOS</span>
+<span class="nb">sudo </span>networksetup <span class="nt">-setdnsservers</span> Wi-Fi 8.8.8.8 1.1.1.1
+
+<span class="c"># Linux</span>
+<span class="nb">echo</span> <span class="s2">"nameserver 8.8.8.8"</span> | <span class="nb">sudo tee</span> /etc/resolv.conf
+</code></pre></div></div>
+
+<p><strong>方案3：使用代理</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 设置代理</span>
+<span class="nb">export </span><span class="nv">https_proxy</span><span class="o">=</span>http://127.0.0.1:7890
+<span class="nb">export </span><span class="nv">http_proxy</span><span class="o">=</span>http://127.0.0.1:7890
+
+<span class="c"># 或在配置中设置</span>
+openclaw config <span class="nb">set </span>proxy.http <span class="s2">"http://127.0.0.1:7890"</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-端口问题">🔌 端口问题</h2>
+
+<h3 id="问题22端口被占用">问题22：端口被占用</h3>
+
+<p><strong>症状</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: listen EADDRINUSE: address already <span class="k">in </span>use :::18789
+</code></pre></div></div>
+
+<p><strong>原因</strong>：端口已被其他程序占用</p>
+
+<p><strong>解决方案</strong>：</p>
+
+<p><strong>方案1：查找并关闭占用端口的程序</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># macOS/Linux</span>
+lsof <span class="nt">-i</span> :18789
+<span class="nb">kill</span> <span class="nt">-9</span> &lt;PID&gt;
+
+<span class="c"># 或使用 fuser</span>
+fuser <span class="nt">-k</span> 18789/tcp
+</code></pre></div></div>
+
+<p><strong>方案2：更换端口</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用其他端口</span>
+openclaw gateway run <span class="nt">--port</span> 18790
+</code></pre></div></div>
+
+<p><strong>方案3：配置文件中修改</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw config <span class="nb">set </span>gateway.port 18790
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-获取帮助">🆘 获取帮助</h2>
+
+<p>如果以上方案都无法解决你的问题：</p>
+
+<h3 id="1-查看日志">1. 查看日志</h3>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看Gateway日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+
+<span class="c"># 查看错误日志</span>
+<span class="nb">grep </span>ERROR ~/.openclaw/logs/gateway.log
+</code></pre></div></div>
+
+<h3 id="2-运行诊断工具">2. 运行诊断工具</h3>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行诊断</span>
+openclaw doctor
+
+<span class="c"># 查看系统信息</span>
+openclaw info
+</code></pre></div></div>
+
+<h3 id="3-社区求助">3. 社区求助</h3>
+<ul>
+  <li>📖 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial/discussions">GitHub Discussions</a></li>
+  <li>🐛 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial/issues">提交Issue</a></li>
+  <li>💬 <a href="/README.html#交流群">加入交流群</a></li>
+</ul>
+
+<h3 id="4-提供信息">4. 提供信息</h3>
+<p>提问时请提供：</p>
+<ul>
+  <li>OpenClaw版本：<code class="language-plaintext highlighter-rouge">openclaw --version</code></li>
+  <li>操作系统：<code class="language-plaintext highlighter-rouge">uname -a</code></li>
+  <li>Node.js版本：<code class="language-plaintext highlighter-rouge">node --version</code></li>
+  <li>错误日志：最近50行日志</li>
+  <li>配置信息：<code class="language-plaintext highlighter-rouge">openclaw config list</code>（隐藏敏感信息）</li>
+</ul>
+
+<hr />
+
+<h2 id="-相关资源">📚 相关资源</h2>
+
+<ul>
+  <li><a href="17-best-practices.md">第17章：避坑指南</a></li>
+  <li><a href="../../appendix/A-command-reference.md">附录A：命令速查表</a></li>
+  <li><a href="../../appendix/D-community-resources.md">附录D：社区资源导航</a></li>
+</ul>
+
+<hr />
+
+<p><strong>最后更新</strong>：2026年2月14日</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

@@ -1,12 +1,12 @@
-# 🦞 Awesome OpenClaw Tutorial
+# 🦞 OpenClawSkills服务：玩转OpenClaw教程
 # 🦞 一本书玩转OpenClaw：超级个体实战指南
 
-> 从零开始打造你的AI工作助手：最全面的中文教程，涵盖安装、配置、实战案例和避坑指南
+> 本教程由 **OpenClawSkills服务** 维护。从零开始打造你的AI工作助手：最全面的中文教程，涵盖安装、配置、实战案例和避坑指南
 
-[![GitHub stars](https://img.shields.io/github/stars/xianyu110/awesome-openclaw-tutorial?style=social)](https://github.com/xianyu110/awesome-openclaw-tutorial)
-[![GitHub forks](https://img.shields.io/github/forks/xianyu110/awesome-openclaw-tutorial?style=social)](https://github.com/xianyu110/awesome-openclaw-tutorial)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Version](https://img.shields.io/badge/version-v1.0-green.svg)](https://github.com/xianyu110/awesome-openclaw-tutorial)
+[![GitHub stars](https://img.shields.io/github/stars/logchen/OpenClaw-AI-Tutorial-By-SkillServer?style=social)](https://github.com/logchen/OpenClaw-AI-Tutorial-By-SkillServer)
+[![GitHub forks](https://img.shields.io/github/forks/logchen/OpenClaw-AI-Tutorial-By-SkillServer?style=social)](https://github.com/logchen/OpenClaw-AI-Tutorial-By-SkillServer)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue.svg)](LICENSE)
+[![Version](https://img.shields.io/badge/version-v1.0-green.svg)](https://github.com/logchen/OpenClaw-AI-Tutorial-By-SkillServer)
 [![Status](https://img.shields.io/badge/status-完成-success.svg)](PROJECT-SUMMARY.md)
 
 ## 🎉 项目状态

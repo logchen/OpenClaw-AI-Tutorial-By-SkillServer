@@ -1,0 +1,1684 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第4章：维护升级 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第4章：维护升级 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第4章：维护升级" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/backups/format-simple-20260220-160949/04-maintenance-upgrade.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/backups/format-simple-20260220-160949/04-maintenance-upgrade.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第4章：维护升级" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第4章：维护升级","url":"https://openclaw.indev.cn/backups/format-simple-20260220-160949/04-maintenance-upgrade.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>本章介绍OpenClaw的更新维护、API配置详解和版本升级指南。</p>
+</blockquote>
+
+<hr />
+
+<h2 id="-本章导航">📋 本章导航</h2>
+
+<ul>
+  <li><a href="#更新和维护">更新和维护</a></li>
+  <li><a href="#api配置详解">API配置详解</a></li>
+  <li><a href="#版本升级指南">版本升级指南</a></li>
+</ul>
+
+<p><strong>其他章节</strong>：</p>
+<ul>
+  <li>📖 <strong>快速安装</strong> → <a href="/backups/format-simple-20260220-160949/02-installation.html">第2章：快速安装</a></li>
+  <li>🔧 <strong>进阶部署</strong> → <a href="03-advanced-deployment.md">第3章：进阶部署</a></li>
+</ul>
+
+<hr />
+
+<h2 id="更新和维护">更新和维护</h2>
+
+<blockquote>
+  <p>🔄 <strong>保持最新</strong>：定期更新 OpenClaw 以获得新功能和安全修复。</p>
+</blockquote>
+
+<h3 id="检查更新">检查更新</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查当前版本</span>
+openclaw <span class="nt">--version</span>
+
+<span class="c"># 检查最新版本</span>
+curl <span class="nt">-s</span> https://api.github.com/repos/openclaw/openclaw/releases/latest | <span class="nb">grep </span>tag_name
+</code></pre></div></div>
+
+<h3 id="本地安装更新">本地安装更新</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 方式一：使用安装脚本</span>
+curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | bash
+
+<span class="c"># 方式二：手动更新</span>
+<span class="nb">cd</span> ~/openclaw
+git pull origin main
+pnpm <span class="nb">install
+</span>pnpm build
+</code></pre></div></div>
+
+<h3 id="备份数据">备份数据</h3>
+
+<p><strong>本地安装备份</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 备份配置和数据</span>
+<span class="nb">tar</span> <span class="nt">-czf</span> openclaw-backup-<span class="si">$(</span><span class="nb">date</span> +%Y%m%d<span class="si">)</span>.tar.gz ~/.openclaw
+
+<span class="c"># 恢复数据</span>
+<span class="nb">tar</span> <span class="nt">-xzf</span> openclaw-backup-20260210.tar.gz <span class="nt">-C</span> ~/
+</code></pre></div></div>
+
+<p><strong>Docker 备份</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 备份数据卷</span>
+docker run <span class="nt">--rm</span> <span class="se">\</span>
+  <span class="nt">-v</span> ~/.openclaw:/data <span class="se">\</span>
+  <span class="nt">-v</span> <span class="si">$(</span><span class="nb">pwd</span><span class="si">)</span>:/backup <span class="se">\</span>
+  alpine <span class="nb">tar </span>czf /backup/openclaw-backup-<span class="si">$(</span><span class="nb">date</span> +%Y%m%d<span class="si">)</span>.tar.gz /data
+
+<span class="c"># 恢复数据</span>
+docker run <span class="nt">--rm</span> <span class="se">\</span>
+  <span class="nt">-v</span> ~/.openclaw:/data <span class="se">\</span>
+  <span class="nt">-v</span> <span class="si">$(</span><span class="nb">pwd</span><span class="si">)</span>:/backup <span class="se">\</span>
+  alpine <span class="nb">tar </span>xzf /backup/openclaw-backup-20260210.tar.gz <span class="nt">-C</span> /
+</code></pre></div></div>
+
+<h3 id="监控和日志">监控和日志</h3>
+
+<p><strong>查看日志</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 本地安装</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+
+<span class="c"># Docker</span>
+docker logs <span class="nt">-f</span> openclaw
+</code></pre></div></div>
+
+<p><strong>监控指标</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看系统状态</span>
+openclaw gateway status
+
+<span class="c"># 查看资源使用</span>
+openclaw stats
+
+<span class="c"># 查看 API 消耗</span>
+openclaw stats api
+</code></pre></div></div>
+
+<h3 id="故障排查">故障排查</h3>
+
+<p><strong>常见问题</strong>：</p>
+
+<ol>
+  <li>
+    <p><strong>Gateway 无法启动</strong></p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看日志</span>
+openclaw logs
+
+<span class="c"># 检查端口占用</span>
+lsof <span class="nt">-i</span> :18789
+
+<span class="c"># 重启 Gateway</span>
+openclaw gateway restart
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>API 连接失败</strong></p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 测试 API 连接</span>
+openclaw <span class="nb">test </span>api
+
+<span class="c"># 检查 API Key</span>
+openclaw config get models.providers
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>性能问题</strong></p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 清理缓存</span>
+openclaw cache clear
+   
+<span class="c"># 重启服务</span>
+openclaw gateway restart
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="卸载">卸载</h3>
+
+<p><strong>本地安装卸载</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 停止服务</span>
+openclaw gateway stop
+
+<span class="c"># 删除文件</span>
+<span class="nb">rm</span> <span class="nt">-rf</span> ~/.openclaw
+<span class="nb">rm</span> <span class="nt">-rf</span> ~/openclaw
+
+<span class="c"># 删除命令</span>
+npm uninstall <span class="nt">-g</span> openclaw
+</code></pre></div></div>
+
+<p><strong>Docker 卸载</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 停止并删除容器</span>
+docker stop openclaw
+docker <span class="nb">rm </span>openclaw
+
+<span class="c"># 删除镜像</span>
+docker rmi openclaw/openclaw
+
+<span class="c"># 删除数据</span>
+<span class="nb">rm</span> <span class="nt">-rf</span> ~/.openclaw
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="api配置详解">API配置详解</h2>
+
+<blockquote>
+  <p>OpenClaw需要连接AI模型才能工作，本节详细介绍所有API配置方式。</p>
+</blockquote>
+
+<h3 id="api模型分类">API模型分类</h3>
+
+<p>OpenClaw支持两种类型的API模型配置：</p>
+
+<h4 id="1-内置-api-模型推荐新手">1. 内置 API 模型（推荐新手）</h4>
+
+<p><strong>什么是内置API模型？</strong></p>
+
+<p>OpenClaw已经预先配置好了多个主流AI模型的连接方式，你只需要：</p>
+<ul>
+  <li>✅ 获取API Key</li>
+  <li>✅ 在配置向导中选择对应模型</li>
+  <li>✅ 粘贴API Key即可使用</li>
+</ul>
+
+<p><strong>支持的内置模型</strong>：</p>
+
+<p><strong>国内模型</strong>（推荐）：</p>
+<ul>
+  <li>🌙 <strong>Moonshot AI (Kimi)</strong>：长文本专家，200万字上下文</li>
+  <li>🧠 <strong>DeepSeek</strong>：性价比之王，推理能力强</li>
+  <li>🎯 <strong>智谱GLM</strong>：中文理解好，多模态支持</li>
+  <li>🚀 <strong>通义千问 (Qwen)</strong>：阿里出品，稳定可靠</li>
+  <li>🎨 <strong>MiniMax</strong>：对话自然，创意能力强</li>
+  <li>📚 <strong>百度文心</strong>：中文语料丰富</li>
+  <li>🔥 <strong>字节豆包</strong>：性价比高</li>
+</ul>
+
+<p><strong>国外模型</strong>：</p>
+<ul>
+  <li>🤖 <strong>OpenAI (GPT-4/GPT-3.5)</strong>：最强大但价格贵</li>
+  <li>🦙 <strong>Anthropic (Claude)</strong>：推理能力强，安全性高</li>
+  <li>🔷 <strong>Google (Gemini)</strong>：多模态能力强</li>
+  <li>🌐 <strong>Groq</strong>：推理速度快</li>
+</ul>
+
+<p><strong>优势</strong>：</p>
+<ul>
+  <li>✅ 配置简单，无需手动编写配置文件</li>
+  <li>✅ 参数已优化，开箱即用</li>
+  <li>✅ 自动更新，跟随OpenClaw版本</li>
+  <li>✅ 适合新手，降低使用门槛</li>
+</ul>
+
+<p><strong>使用场景</strong>：</p>
+<ul>
+  <li>🎯 新手用户快速上手</li>
+  <li>🎯 使用主流大模型</li>
+  <li>🎯 不想折腾配置文件</li>
+</ul>
+
+<h4 id="2-自定义-api进阶用户">2. 自定义 API（进阶用户）</h4>
+
+<p><strong>什么是自定义API？</strong></p>
+
+<p>如果你想使用：</p>
+<ul>
+  <li>🔧 OpenClaw未内置的模型</li>
+  <li>🔧 自己搭建的模型服务</li>
+  <li>🔧 第三方API代理服务</li>
+  <li>🔧 企业内部的模型接口</li>
+</ul>
+
+<p>就需要使用自定义API配置。</p>
+
+<p><strong>配置方式</strong>：</p>
+
+<p>需要手动编辑配置文件 <code class="language-plaintext highlighter-rouge">~/.openclaw/openclaw.json</code>，指定：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">baseUrl</code>：API服务地址</li>
+  <li><code class="language-plaintext highlighter-rouge">apiKey</code>：认证密钥</li>
+  <li><code class="language-plaintext highlighter-rouge">api</code>：API协议类型（如 <code class="language-plaintext highlighter-rouge">openai-chat</code>、<code class="language-plaintext highlighter-rouge">anthropic-messages</code>）</li>
+  <li><code class="language-plaintext highlighter-rouge">models</code>：模型列表和参数</li>
+</ul>
+
+<p><strong>优势</strong>：</p>
+<ul>
+  <li>✅ 灵活性高，支持任何兼容的API</li>
+  <li>✅ 可以使用小众模型</li>
+  <li>✅ 可以自定义模型参数</li>
+  <li>✅ 适合企业定制化需求</li>
+</ul>
+
+<p><strong>劣势</strong>：</p>
+<ul>
+  <li>⚠️ 配置复杂，需要了解JSON格式</li>
+  <li>⚠️ 需要手动维护配置</li>
+  <li>⚠️ 参数错误可能导致无法使用</li>
+</ul>
+
+<p><strong>使用场景</strong>：</p>
+<ul>
+  <li>🎯 进阶用户</li>
+  <li>🎯 使用非主流模型</li>
+  <li>🎯 企业内部部署</li>
+  <li>🎯 需要精细控制参数</li>
+</ul>
+
+<h3 id="配置方式对比">配置方式对比</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>特性</th>
+      <th>内置API模型</th>
+      <th>自定义API</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>配置难度</td>
+      <td>⭐ 简单</td>
+      <td>⭐⭐⭐⭐ 复杂</td>
+    </tr>
+    <tr>
+      <td>适用人群</td>
+      <td>新手</td>
+      <td>进阶用户</td>
+    </tr>
+    <tr>
+      <td>模型选择</td>
+      <td>主流模型</td>
+      <td>任意模型</td>
+    </tr>
+    <tr>
+      <td>配置方式</td>
+      <td>向导选择</td>
+      <td>手动编辑</td>
+    </tr>
+    <tr>
+      <td>维护成本</td>
+      <td>低</td>
+      <td>高</td>
+    </tr>
+    <tr>
+      <td>灵活性</td>
+      <td>中</td>
+      <td>高</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="推荐配置路径">推荐配置路径</h3>
+
+<p><strong>新手推荐</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 使用内置API模型
+2. 选择国产模型（如 Kimi、DeepSeek）
+3. 通过 openclaw onboard 向导配置
+4. 先体验，熟悉后再考虑自定义
+</code></pre></div></div>
+
+<p><strong>进阶用户</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 先用内置API模型熟悉OpenClaw
+2. 了解配置文件结构
+3. 根据需求添加自定义API
+4. 测试验证后投入使用
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="内置api模型配置详细教程">内置API模型配置（详细教程）</h3>
+
+<p>以下是几个常用的内置API模型配置教程。</p>
+
+<h4 id="1-kimi-25-配置推荐">1. Kimi 2.5 配置（推荐）</h4>
+
+<p><strong>特点</strong>：</p>
+<ul>
+  <li>📚 <strong>超长上下文</strong>：支持200万字</li>
+  <li>📄 <strong>长文档处理</strong>：论文、报告分析专家</li>
+  <li>🎯 <strong>中文理解好</strong>：适合中文场景</li>
+  <li>💰 <strong>套餐划算</strong>：重度使用建议购买套餐</li>
+</ul>
+
+<p><strong>配置步骤</strong>：</p>
+
+<p><strong>第一步：访问Kimi Code平台</strong></p>
+
+<p>访问：https://www.kimi.com/code</p>
+
+<p><strong>第二步：购买套餐（可选）</strong></p>
+
+<blockquote>
+  <p>💡 <strong>提示</strong>：OpenClaw消耗token较大，建议购买套餐更划算。</p>
+</blockquote>
+
+<p>推荐套餐：</p>
+<ul>
+  <li><strong>Allegretto套餐</strong>：适合日常使用</li>
+  <li>按需选择其他套餐</li>
+</ul>
+
+<p><strong>第三步：创建API Key</strong></p>
+
+<ol>
+  <li>打开控制台</li>
+  <li>创建API Key</li>
+  <li>名称随便取</li>
+</ol>
+
+<p><strong>第四步：保存API Key</strong></p>
+
+<p>⚠️ <strong>重要</strong>：这个API Key一定要复制并保存！点击”完成”后就无法再查看了。</p>
+
+<p><strong>第五步：配置到OpenClaw</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行配置向导</span>
+openclaw onboard
+
+<span class="c"># 配置流程：</span>
+<span class="c"># 1. 选择 QuickStart</span>
+<span class="c"># 2. 选择模型供应商：Moonshot AI</span>
+<span class="c"># 3. 粘贴刚才复制的API Key</span>
+<span class="c"># 4. 选择默认模型：kimi-code/kimi-for-codi</span>
+<span class="c"># 5. 完成其他配置</span>
+</code></pre></div></div>
+
+<p><strong>成本估算</strong>：</p>
+<ul>
+  <li>轻度使用：10-20元/月</li>
+  <li>中度使用：30-50元/月</li>
+  <li>重度使用：建议购买套餐</li>
+</ul>
+
+<hr />
+
+<h4 id="2-deepseek-配置性价比之王">2. DeepSeek 配置（性价比之王）</h4>
+
+<p><strong>特点</strong>：</p>
+<ul>
+  <li>💰 <strong>最便宜</strong>：输入0.001元/千tokens</li>
+  <li>🧠 <strong>推理能力强</strong>：适合复杂任务</li>
+  <li>💻 <strong>编程能力出色</strong>：代码生成质量高</li>
+</ul>
+
+<p><strong>配置步骤</strong>：</p>
+
+<p><strong>第一步：注册并充值</strong></p>
+
+<p>访问：https://platform.deepseek.com/</p>
+
+<blockquote>
+  <p>⚠️ <strong>注意</strong>：DeepSeek采用按量付费，账户余额必须大于0才能调用API。</p>
+</blockquote>
+
+<p><strong>第二步：充值账户</strong></p>
+
+<p>建议先充值10元试用。</p>
+
+<p><strong>第三步：创建API Key</strong></p>
+
+<ol>
+  <li>保证账号有余额</li>
+  <li>点击”API keys”</li>
+  <li>点击”创建API key”</li>
+</ol>
+
+<p><strong>第四步：保存API Key</strong></p>
+
+<p>⚠️ <strong>重要</strong>：API Key只显示一次，务必复制保存！</p>
+
+<p><strong>第五步：配置到OpenClaw</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行配置向导</span>
+openclaw onboard
+
+<span class="c"># 配置流程：</span>
+<span class="c"># 1. 选择 QuickStart</span>
+<span class="c"># 2. 选择模型供应商：DeepSeek</span>
+<span class="c"># 3. 粘贴API Key</span>
+<span class="c"># 4. 选择默认模型：deepseek-chat</span>
+<span class="c"># 5. 完成其他配置</span>
+</code></pre></div></div>
+
+<p><strong>成本估算</strong>：</p>
+<ul>
+  <li>日常使用：5-10元/月</li>
+  <li>中度使用：10-30元/月</li>
+  <li>重度使用：30-50元/月</li>
+</ul>
+
+<hr />
+
+<h4 id="3-其他国产大模型">3. 其他国产大模型</h4>
+
+<p><strong>GLM-4（智谱AI）</strong></p>
+
+<ul>
+  <li>官网：https://open.bigmodel.cn/</li>
+  <li>特点：多模态能力强，中文理解好</li>
+  <li>价格：中等</li>
+  <li>配置方式：与Kimi类似</li>
+</ul>
+
+<p><strong>通义千问（阿里）</strong></p>
+
+<ul>
+  <li>官网：https://dashscope.aliyun.com/</li>
+  <li>特点：阿里生态，稳定可靠</li>
+  <li>价格：中等</li>
+  <li>配置方式：与Kimi类似</li>
+</ul>
+
+<p><strong>文心一言（百度）</strong></p>
+
+<ul>
+  <li>官网：https://cloud.baidu.com/</li>
+  <li>特点：百度生态，中文语料丰富</li>
+  <li>价格：中高</li>
+  <li>配置方式：与Kimi类似</li>
+</ul>
+
+<hr />
+
+<h3 id="自定义api配置进阶用户">自定义API配置（进阶用户）</h3>
+
+<blockquote>
+  <p>⚠️ <strong>适合人群</strong>：进阶用户、需要使用非主流模型、企业定制化需求</p>
+</blockquote>
+
+<h4 id="什么时候需要自定义api">什么时候需要自定义API？</h4>
+
+<p>如果你遇到以下情况，需要使用自定义API配置：</p>
+
+<ol>
+  <li><strong>使用非内置模型</strong>：
+    <ul>
+      <li>OpenClaw未内置的小众模型</li>
+      <li>新发布的模型（OpenClaw还未更新）</li>
+      <li>区域限定的模型</li>
+    </ul>
+  </li>
+  <li><strong>使用第三方代理</strong>：
+    <ul>
+      <li>API代理服务（如 OpenRouter、API2D）</li>
+      <li>企业内部的API网关</li>
+      <li>自建的模型服务</li>
+    </ul>
+  </li>
+  <li><strong>精细控制参数</strong>：
+    <ul>
+      <li>自定义模型参数</li>
+      <li>调整上下文窗口大小</li>
+      <li>修改默认配置</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="配置文件位置">配置文件位置</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置文件路径</span>
+~/.openclaw/openclaw.json
+
+<span class="c"># 编辑配置文件</span>
+nano ~/.openclaw/openclaw.json
+</code></pre></div></div>
+
+<h4 id="配置文件结构">配置文件结构</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merge"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"你的供应商名称"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"baseUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API服务地址"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"你的API 密钥"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"auth"</span><span class="p">:</span><span class="w"> </span><span class="s2">"认证方式"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="s2">"API协议类型"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"模型ID"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"模型显示名称"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"contextWindow"</span><span class="p">:</span><span class="w"> </span><span class="err">上下文窗口大小</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="err">最大输出tokens</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"agents"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"defaults"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"model"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"primary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"供应商名称/模型ID"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="示例1配置deepseek自定义方式">示例1：配置DeepSeek（自定义方式）</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merge"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"deepseek"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"baseUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.deepseek.com"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sk-你的API 密钥"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"auth"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api-key"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openai-chat"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek-chat"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DeepSeek Chat"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"contextWindow"</span><span class="p">:</span><span class="w"> </span><span class="mi">64000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="w">
+          </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek-coder"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DeepSeek Coder"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"contextWindow"</span><span class="p">:</span><span class="w"> </span><span class="mi">64000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"agents"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"defaults"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"model"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"primary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek/deepseek-chat"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="示例2配置第三方api代理">示例2：配置第三方API代理</h4>
+
+<p>如果你使用API代理服务（如OpenRouter），配置如下：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merge"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"openrouter"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"baseUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://openrouter.ai/api/v1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sk-or-v1-你的密钥"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"auth"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api-key"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openai-chat"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"anthropic/claude-3.5-sonnet"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Claude 3.5 Sonnet"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"contextWindow"</span><span class="p">:</span><span class="w"> </span><span class="mi">200000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">8192</span><span class="w">
+          </span><span class="p">},</span><span class="w">
+          </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openai/gpt-4"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"GPT-4"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"contextWindow"</span><span class="p">:</span><span class="w"> </span><span class="mi">128000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"agents"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"defaults"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"model"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"primary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openrouter/anthropic/claude-3.5-sonnet"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="示例3配置多个模型供应商">示例3：配置多个模型供应商</h4>
+
+<p>你可以同时配置多个供应商，根据需要切换：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"mode"</span><span class="p">:</span><span class="w"> </span><span class="s2">"merge"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"deepseek"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"baseUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.deepseek.com"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sk-你的DeepSeek密钥"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"auth"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api-key"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openai-chat"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek-chat"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"DeepSeek Chat"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"contextWindow"</span><span class="p">:</span><span class="w"> </span><span class="mi">64000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"moonshot"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"baseUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.moonshot.cn/v1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sk-你的Kimi密钥"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"auth"</span><span class="p">:</span><span class="w"> </span><span class="s2">"api-key"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openai-chat"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+          </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"moonshot-v1-128k"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Kimi 128K"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"contextWindow"</span><span class="p">:</span><span class="w"> </span><span class="mi">128000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">4096</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"agents"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"defaults"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"model"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"primary"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek/deepseek-chat"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"fallback"</span><span class="p">:</span><span class="w"> </span><span class="s2">"moonshot/moonshot-v1-128k"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="配置参数说明">配置参数说明</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>参数</th>
+      <th>说明</th>
+      <th>示例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">baseUrl</code></td>
+      <td>API服务地址</td>
+      <td><code class="language-plaintext highlighter-rouge">https://api.deepseek.com</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">apiKey</code></td>
+      <td>API 密钥</td>
+      <td><code class="language-plaintext highlighter-rouge">sk-xxx</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">auth</code></td>
+      <td>认证方式</td>
+      <td><code class="language-plaintext highlighter-rouge">api-key</code> 或 <code class="language-plaintext highlighter-rouge">bearer</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">api</code></td>
+      <td>API协议</td>
+      <td><code class="language-plaintext highlighter-rouge">openai-chat</code>、<code class="language-plaintext highlighter-rouge">anthropic-messages</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">id</code></td>
+      <td>模型ID</td>
+      <td><code class="language-plaintext highlighter-rouge">deepseek-chat</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">name</code></td>
+      <td>显示名称</td>
+      <td><code class="language-plaintext highlighter-rouge">DeepSeek Chat</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">contextWindow</code></td>
+      <td>上下文窗口</td>
+      <td><code class="language-plaintext highlighter-rouge">64000</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">maxTokens</code></td>
+      <td>最大输出</td>
+      <td><code class="language-plaintext highlighter-rouge">4096</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="常见api协议类型">常见API协议类型</h4>
+
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">openai-chat</code>：OpenAI兼容接口（最常用）</li>
+  <li><code class="language-plaintext highlighter-rouge">anthropic-messages</code>：Anthropic Claude接口</li>
+  <li><code class="language-plaintext highlighter-rouge">google-generative-ai</code>：Google Gemini接口</li>
+  <li><code class="language-plaintext highlighter-rouge">azure-openai</code>：Azure OpenAI接口</li>
+</ul>
+
+<h4 id="配置后重启服务">配置后重启服务</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 方式1：重启Gateway</span>
+openclaw gateway restart
+
+<span class="c"># 方式2：停止后重新启动</span>
+systemctl <span class="nt">--user</span> stop openclaw-gateway.service
+systemctl <span class="nt">--user</span> start openclaw-gateway.service
+
+<span class="c"># 方式3：完全重启</span>
+systemctl <span class="nt">--user</span> restart op
+<span class="nt">------------</span> | <span class="nt">----------------</span> | <span class="nt">----------</span> |
+| DeepSeek         | 0.001元/千tokens | 0.002元/千tokens | 5-30元     |
+| Kimi             | 0.012元/千tokens | 0.012元/千tokens | 10-50元    |
+| GLM-4            | 0.005元/千tokens | 0.005元/千tokens | 10-40元    |
+| Claude（第三方） | 0.015元/千tokens | 0.075元/千tokens | 50-200元   |
+| GPT-4（第三方）  | 0.03元/千tokens  | 0.06元/千tokens  | 100-300元  |
+
+💡 <span class="k">**</span>省钱技巧<span class="k">**</span>：
+- 日常对话用DeepSeek（最便宜）
+- 长文档用Kimi（长上下文）
+- 复杂任务用Claude（质量最高）
+
+<span class="nt">---</span>
+
+<span class="c">## 版本升级指南</span>
+
+<span class="o">&gt;</span> 🔄 <span class="k">**</span>保持最新<span class="k">**</span>：定期升级OpenClaw以获得新功能、性能优化和安全修复。
+
+<span class="o">&gt;</span> ⚠️ <span class="k">**</span>重要提示<span class="k">**</span>：目前推荐使用 <span class="k">**</span>2026.2.9<span class="k">**</span> 版本。2026.2.12 版本存在已知 bug（[Issue <span class="c">#15141](https://github.com/openclaw/openclaw/issues/15141)），会导致 heartbeat 和消息处理功能异常。</span>
+
+<span class="c">### 推荐版本</span>
+
+<span class="k">**</span>当前推荐版本<span class="k">**</span>：2026.2.9
+
+<span class="k">**</span>已知问题版本<span class="k">**</span>：
+- ❌ 2026.2.12：Session 路径验证 bug，影响 heartbeat 和 Telegram/飞书消息处理
+
+<span class="c">### 为什么要升级？</span>
+
+OpenClaw持续迭代更新，升级可以获得：
+- ✅ 新功能和改进
+- ✅ 性能优化
+- ✅ 安全修复
+- ✅ Bug修复
+- ✅ 更好的兼容性
+
+<span class="c">### 检查当前版本</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 查看当前版本</span>
+openclaw <span class="nt">--version</span>
+
+<span class="c"># 查看配置文件版本</span>
+<span class="nb">cat</span> ~/.openclaw/openclaw.json | <span class="nb">grep </span>version
+</code></pre></div></div>
+
+<p>如果配置文件版本比当前版本新，说明需要升级。</p>
+
+<h3 id="升级方式选择">升级方式选择</h3>
+
+<p>根据你的安装方式选择对应的升级方法：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>安装方式</th>
+      <th>升级方法</th>
+      <th>难度</th>
+      <th>推荐度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>云端部署</td>
+      <td>重新部署镜像</td>
+      <td>⭐</td>
+      <td>⭐⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>Docker</td>
+      <td>拉取新镜像</td>
+      <td>⭐⭐</td>
+      <td>⭐⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>本地安装（npm）</td>
+      <td>npm升级</td>
+      <td>⭐⭐⭐</td>
+      <td>⭐⭐⭐⭐</td>
+    </tr>
+    <tr>
+      <td>本地安装（源码）</td>
+      <td>git pull</td>
+      <td>⭐⭐⭐⭐</td>
+      <td>⭐⭐⭐</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="方式一npm直接升级推荐">方式一：npm直接升级（推荐）</h3>
+
+<p>这是最可靠的升级方式，适用于通过npm安装的用户。</p>
+
+<h4 id="升级步骤">升级步骤</h4>
+
+<p><strong>第一步：备份配置</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 备份整个配置目录</span>
+<span class="nb">cp</span> <span class="nt">-r</span> ~/.openclaw ~/.openclaw.backup-<span class="si">$(</span><span class="nb">date</span> +%Y%m%d<span class="si">)</span>
+
+<span class="c"># 验证备份</span>
+<span class="nb">ls</span> <span class="nt">-la</span> ~/.openclaw.backup-<span class="k">*</span>
+</code></pre></div></div>
+
+<p><strong>第二步：停止Gateway服务</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 停止Gateway</span>
+openclaw gateway stop
+
+<span class="c"># 验证已停止</span>
+openclaw gateway status
+</code></pre></div></div>
+
+<p><strong>第三步：卸载旧版本</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 卸载旧版本</span>
+npm uninstall <span class="nt">-g</span> openclaw
+
+<span class="c"># 验证卸载</span>
+which openclaw  <span class="c"># 应该没有输出</span>
+</code></pre></div></div>
+
+<p><strong>第四步：安装新版本</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装推荐版本 2026.2.9（需要使用--force参数）</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> openclaw@2026.2.9 <span class="nt">--force</span>
+</code></pre></div></div>
+
+<blockquote>
+  <p>⚠️ <strong>版本选择说明</strong>：</p>
+  <ul>
+    <li>推荐安装 2026.2.9 版本（稳定）</li>
+    <li>避免安装 2026.2.12 版本（存在 session 路径 bug）</li>
+    <li>如果需要最新功能，等待 2026.2.13+ 版本修复后再升级</li>
+  </ul>
+</blockquote>
+
+<blockquote>
+  <p>⚠️ <strong>为什么需要–force？</strong>
+npm会检测到已存在的文件，使用<code class="language-plaintext highlighter-rouge">--force</code>强制覆盖。</p>
+</blockquote>
+
+<p><strong>第五步：修复配置</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行doctor工具自动修复配置</span>
+openclaw doctor <span class="nt">--fix</span>
+</code></pre></div></div>
+
+<p>doctor工具会自动：</p>
+<ul>
+  <li>更新Gateway服务入口点路径</li>
+  <li>检查配置兼容性</li>
+  <li>修复已知问题</li>
+  <li>重新安装LaunchAgent（macOS）或systemd服务（Linux）</li>
+</ul>
+
+<p><strong>第六步：重启Gateway</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 重启Gateway</span>
+openclaw gateway restart
+
+<span class="c"># 等待几秒后检查状态</span>
+<span class="nb">sleep </span>5
+openclaw gateway status
+</code></pre></div></div>
+
+<p><strong>第七步：验证升级</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查版本</span>
+openclaw <span class="nt">--version</span>
+
+<span class="c"># 检查Gateway状态</span>
+openclaw gateway status
+
+<span class="c"># 测试连接</span>
+openclaw channels status
+</code></pre></div></div>
+
+<p>成功的输出应该显示：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>2026.2.9
+
+Runtime: running (pid xxxxx, state active)
+RPC probe: ok
+Listening: *:18789
+Dashboard: http://127.0.0.1:18789/
+</code></pre></div></div>
+
+<h3 id="方式二官方脚本升级">方式二：官方脚本升级</h3>
+
+<p>使用官方提供的一键升级脚本。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行升级脚本</span>
+curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | bash
+</code></pre></div></div>
+
+<p><strong>优点</strong>：</p>
+<ul>
+  <li>✅ 一键完成</li>
+  <li>✅ 自动处理依赖</li>
+</ul>
+
+<p><strong>缺点</strong>：</p>
+<ul>
+  <li>❌ 可能遇到npm错误</li>
+  <li>❌ 不如方式一可靠</li>
+</ul>
+
+<p><strong>如果遇到错误</strong>：</p>
+<ul>
+  <li>切换到方式一（npm直接升级）</li>
+  <li>或查看下文的故障排查</li>
+</ul>
+
+<h3 id="方式三docker升级">方式三：Docker升级</h3>
+
+<p>如果使用Docker部署，升级非常简单。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 停止并删除旧容器</span>
+docker compose down
+
+<span class="c"># 拉取最新镜像</span>
+docker compose pull
+
+<span class="c"># 启动新容器</span>
+docker compose up <span class="nt">-d</span> openclaw-cn-gateway
+
+<span class="c"># 查看日志</span>
+docker compose logs <span class="nt">-f</span> openclaw-cn-gateway
+</code></pre></div></div>
+
+<h3 id="方式四云端部署升级">方式四：云端部署升级</h3>
+
+<h4 id="腾讯云lighthouse">腾讯云Lighthouse</h4>
+
+<ol>
+  <li>进入轻量应用服务器控制台</li>
+  <li>选择你的OpenClaw实例</li>
+  <li>点击”重置应用”</li>
+  <li>选择最新的OpenClaw镜像</li>
+  <li>等待重置完成</li>
+  <li>重新配置API（配置会保留）</li>
+</ol>
+
+<h3 id="升级后的变化">升级后的变化</h3>
+
+<h4 id="配置文件自动迁移">配置文件自动迁移</h4>
+
+<p>升级后，doctor工具会自动：</p>
+<ul>
+  <li>更新配置文件格式</li>
+  <li>迁移旧版本配置</li>
+  <li>创建备份文件：<code class="language-plaintext highlighter-rouge">~/.openclaw/openclaw.json.bak</code></li>
+</ul>
+
+<h4 id="服务管理改进">服务管理改进</h4>
+
+<p><strong>macOS</strong>：</p>
+<ul>
+  <li>LaunchAgent自动重新安装</li>
+  <li>服务路径更新为新版本</li>
+  <li>日志位置：<code class="language-plaintext highlighter-rouge">~/.openclaw/logs/gateway.log</code></li>
+</ul>
+
+<p><strong>Linux</strong>：</p>
+<ul>
+  <li>systemd服务自动更新</li>
+  <li>服务路径更新为新版本</li>
+  <li>日志位置：<code class="language-plaintext highlighter-rouge">~/.openclaw/logs/gateway.log</code></li>
+</ul>
+
+<h4 id="已知警告">已知警告</h4>
+
+<p>升级后可能看到一些警告，这些通常不影响使用：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Config warnings:
+- plugins.entries.feishu: plugin feishu: duplicate plugin id detected
+</code></pre></div></div>
+
+<p><strong>说明</strong>：这是一个已知的插件重复警告，不影响正常使用。</p>
+
+<h3 id="升级故障排查">升级故障排查</h3>
+
+<h4 id="问题1npm-install报错eexist">问题1：npm install报错EEXIST</h4>
+
+<p><strong>症状</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm error code EEXIST
+npm error path /usr/local/bin/openclaw
+npm error EEXIST: file already exists
+</code></pre></div></div>
+
+<p><strong>解决方案</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用--force参数强制覆盖</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> openclaw@2026.2.9 <span class="nt">--force</span>
+</code></pre></div></div>
+
+<h4 id="问题2gateway启动失败">问题2：Gateway启动失败</h4>
+
+<p><strong>症状</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Gateway not running
+</code></pre></div></div>
+
+<p><strong>解决方案</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行doctor修复</span>
+openclaw doctor <span class="nt">--fix</span>
+
+<span class="c"># 重启Gateway</span>
+openclaw gateway restart
+
+<span class="c"># 查看详细日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+</code></pre></div></div>
+
+<h4 id="问题3配置文件版本不匹配">问题3：配置文件版本不匹配</h4>
+
+<p><strong>症状</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Config was last written by a newer OpenClaw (2026.2.6-3);
+current version is 2026.2.1-zh.3
+</code></pre></div></div>
+
+<p><strong>解决方案</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 升级到推荐版本 2026.2.9</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> openclaw@2026.2.9 <span class="nt">--force</span>
+openclaw doctor <span class="nt">--fix</span>
+</code></pre></div></div>
+
+<h4 id="问题4插件加载失败">问题4：插件加载失败</h4>
+
+<p><strong>症状</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>plugin not found: xxx
+</code></pre></div></div>
+
+<p><strong>解决方案</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 重新安装插件</span>
+openclaw plugins <span class="nb">install</span> &lt;plugin-name&gt;
+
+<span class="c"># 或禁用有问题的插件</span>
+openclaw config <span class="nb">set </span>plugins.allow <span class="o">[]</span>
+</code></pre></div></div>
+
+<h4 id="问题5端口被占用">问题5：端口被占用</h4>
+
+<p><strong>症状</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Error: listen EADDRINUSE: address already in use :::18789
+</code></pre></div></div>
+
+<p><strong>解决方案</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查找占用端口的进程</span>
+lsof <span class="nt">-i</span> :18789
+
+<span class="c"># 停止旧的Gateway进程</span>
+<span class="nb">kill</span> <span class="nt">-9</span> &lt;PID&gt;
+
+<span class="c"># 或修改端口</span>
+openclaw config <span class="nb">set </span>gateway.port 18790
+openclaw gateway restart
+</code></pre></div></div>
+
+<h3 id="回滚到旧版本">回滚到旧版本</h3>
+
+<p>如果升级后遇到问题，可以回滚到旧版本。</p>
+
+<h4 id="方式一从备份恢复">方式一：从备份恢复</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 停止Gateway</span>
+openclaw gateway stop
+
+<span class="c"># 恢复配置</span>
+<span class="nb">cp</span> <span class="nt">-r</span> ~/.openclaw.backup-20260213/<span class="k">*</span> ~/.openclaw/
+
+<span class="c"># 降级到旧版本（以中文版为例）</span>
+npm uninstall <span class="nt">-g</span> openclaw
+npm <span class="nb">install</span> <span class="nt">-g</span> @qingchencloud/openclaw-zh@2026.2.1-zh.3 <span class="nt">--force</span>
+
+<span class="c"># 重启Gateway</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<h4 id="方式二安装指定版本">方式二：安装指定版本</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看可用版本</span>
+npm view openclaw versions
+
+<span class="c"># 安装指定版本</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> openclaw@2026.2.8 <span class="nt">--force</span>
+
+<span class="c"># 修复配置</span>
+openclaw doctor <span class="nt">--fix</span>
+
+<span class="c"># 重启Gateway</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<h3 id="升级最佳实践">升级最佳实践</h3>
+
+<h4 id="升级前必做">升级前必做</h4>
+
+<ol>
+  <li><strong>备份配置</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cp</span> <span class="nt">-r</span> ~/.openclaw ~/.openclaw.backup-<span class="si">$(</span><span class="nb">date</span> +%Y%m%d<span class="si">)</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>记录当前版本</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw <span class="nt">--version</span> <span class="o">&gt;</span> ~/openclaw-version-before-upgrade.txt
+</code></pre></div>    </div>
+  </li>
+  <li><strong>导出重要配置</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw config get <span class="o">&gt;</span> ~/openclaw-config-backup.json
+</code></pre></div>    </div>
+  </li>
+  <li><strong>检查磁盘空间</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">df</span> <span class="nt">-h</span> ~
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h4 id="升级时注意">升级时注意</h4>
+
+<ol>
+  <li><strong>使用–force参数</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npm <span class="nb">install</span> <span class="nt">-g</span> openclaw@2026.2.9 <span class="nt">--force</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>运行doctor修复</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw doctor <span class="nt">--fix</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>检查Gateway状态</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw gateway status
+</code></pre></div>    </div>
+  </li>
+  <li><strong>查看日志</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h4 id="升级后验证">升级后验证</h4>
+
+<ol>
+  <li><strong>检查版本号</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw <span class="nt">--version</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>测试Gateway连接</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw channels status
+</code></pre></div>    </div>
+  </li>
+  <li><strong>验证插件功能</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw plugins list
+</code></pre></div>    </div>
+  </li>
+  <li><strong>测试频道连接</strong>：
+    <ul>
+      <li>发送测试消息</li>
+      <li>验证AI回复</li>
+      <li>检查Skills功能</li>
+    </ul>
+  </li>
+  <li><strong>检查API消耗</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw stats api
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="已知问题版本警告">已知问题版本警告</h3>
+
+<h4 id="2026212-版本问题">2026.2.12 版本问题</h4>
+
+<p><strong>不推荐使用 2026.2.12 版本</strong>，该版本存在严重 bug：</p>
+
+<p><strong>问题描述</strong>：</p>
+<ul>
+  <li>Session 文件路径验证逻辑错误</li>
+  <li>导致 heartbeat 功能失败</li>
+  <li>导致 Telegram/飞书消息处理异常</li>
+  <li>错误信息：<code class="language-plaintext highlighter-rouge">Session file path must be within sessions directory</code></li>
+</ul>
+
+<p><strong>影响范围</strong>：</p>
+<ul>
+  <li>❌ Heartbeat 功能完全不可用</li>
+  <li>❌ Telegram bot 无法响应消息</li>
+  <li>❌ 飞书 bot 可能无法正常回复</li>
+  <li>✅ 网页版不受影响</li>
+</ul>
+
+<p><strong>官方 Issue</strong>：</p>
+<ul>
+  <li><a href="https://github.com/openclaw/openclaw/issues/15141">Issue #15141</a></li>
+  <li>状态：已确认，等待修复</li>
+</ul>
+
+<p><strong>解决方案</strong>：</p>
+
+<ol>
+  <li><strong>不要升级到 2026.2.12</strong></li>
+  <li><strong>如果已升级，回退到 2026.2.9</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw gateway stop
+npm uninstall <span class="nt">-g</span> openclaw
+npm <span class="nb">install</span> <span class="nt">-g</span> openclaw@2026.2.9 <span class="nt">--force</span>
+openclaw doctor <span class="nt">--fix</span>
+openclaw gateway restart
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<p><strong>推荐做法</strong>：</p>
+<ul>
+  <li>使用 2026.2.9 版本（当前最稳定）</li>
+  <li>等待 2026.2.13+ 版本修复后再升级</li>
+  <li>关注官方 GitHub Issues 获取最新信息</li>
+</ul>
+
+<hr />
+
+<h3 id="升级时间建议">升级时间建议</h3>
+
+<p><strong>推荐升级时机</strong>：</p>
+<ul>
+  <li>🌙 晚上或周末（使用量低）</li>
+  <li>📅 每月检查一次更新</li>
+  <li>🐛 发现Bug时及时升级</li>
+  <li>🔒 安全更新立即升级</li>
+</ul>
+
+<p><strong>不推荐升级时机</strong>：</p>
+<ul>
+  <li>❌ 工作日高峰期</li>
+  <li>❌ 重要任务进行中</li>
+  <li>❌ 网络不稳定时</li>
+  <li>❌ 没有备份时</li>
+</ul>
+
+<h3 id="升级检查清单">升级检查清单</h3>
+
+<p><strong>升级前</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />备份配置目录</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />记录当前版本</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />检查磁盘空间</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />选择合适的升级时间</li>
+</ul>
+
+<p><strong>升级中</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />停止Gateway服务</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />卸载旧版本</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />安装新版本（使用–force）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />运行doctor修复</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />重启Gateway</li>
+</ul>
+
+<p><strong>升级后</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />验证版本号</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />测试Gateway连接</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />验证插件功能</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />测试频道连接</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />检查日志无错误</li>
+</ul>
+
+<hr />
+
+<h2 id="本章小结">本章小结</h2>
+
+<p>本章介绍了OpenClaw的维护升级相关内容：</p>
+
+<ol>
+  <li><strong>更新和维护</strong>：日常维护、备份、监控和故障排查</li>
+  <li><strong>API配置详解</strong>：内置API模型和自定义API的详细配置方法</li>
+  <li><strong>版本升级指南</strong>：完整的升级流程、故障排查和最佳实践</li>
+</ol>
+
+<h3 id="下一步">下一步</h3>
+
+<ul>
+  <li>📖 <strong>快速安装</strong> → <a href="/backups/format-simple-20260220-160949/02-installation.html">第2章：快速安装</a></li>
+  <li>🔧 <strong>进阶部署</strong> → <a href="03-advanced-deployment.md">第3章：进阶部署</a></li>
+  <li>🚀 <strong>快速上手</strong> → <a href="05-quick-start.md">第5章：快速上手</a></li>
+  <li>🔗 <strong>平台集成</strong> → <a href="../03-advanced/11-multi-platform-integration.md">第11章：多平台集成</a></li>
+</ul>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

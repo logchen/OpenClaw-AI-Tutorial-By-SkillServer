@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>飞书Bot配置检查清单 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>飞书Bot配置检查清单 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="飞书Bot配置检查清单" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/appendix/J-feishu-checklist.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/appendix/J-feishu-checklist.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="飞书Bot配置检查清单" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"飞书Bot配置检查清单","url":"https://openclaw.indev.cn/appendix/J-feishu-checklist.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>✅ 使用本清单确保飞书Bot配置完整，避免常见问题</p>
+</blockquote>
+
+<hr />
+
+<h2 id="-配置前准备">📋 配置前准备</h2>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />已安装 OpenClaw（版本 2026.2.9+）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />已注册飞书开放平台账号</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />已创建企业/团队（个人也可以）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />网络可以访问飞书开放平台</li>
+</ul>
+
+<hr />
+
+<h2 id="-应用创建飞书开放平台">🔧 应用创建（飞书开放平台）</h2>
+
+<h3 id="1-创建应用">1. 创建应用</h3>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />登录飞书开放平台：https://open.feishu.cn</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />点击”创建企业自建应用”</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />填写应用信息：
+    <ul class="task-list">
+      <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />应用名称（如：OpenClaw助手）</li>
+      <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />应用描述</li>
+      <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />应用图标</li>
+    </ul>
+  </li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />记录 App ID 和 App Secret</li>
+</ul>
+
+<h3 id="2-配置机器人">2. 配置机器人</h3>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />进入”应用功能” → “机器人”</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />启用机器人功能</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />设置机器人名称</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />设置机器人描述</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />上传机器人头像</li>
+</ul>
+
+<h3 id="3-配置权限-重要">3. 配置权限（⭐ 重要）</h3>
+
+<p>在”权限管理”页面，添加以下权限：</p>
+
+<h4 id="必需权限缺一不可">必需权限（缺一不可）</h4>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">im:message</code> - 获取与发送单聊、群组消息</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">im:message:send_as_bot</code> - 以应用身份发消息</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">contact:contact.base:readonly</code> - 获取通讯录基本信息 ⭐</li>
+</ul>
+
+<blockquote>
+  <p>⚠️ <strong>特别注意</strong>：<code class="language-plaintext highlighter-rouge">contact:contact.base:readonly</code> 是最容易遗漏的权限！</p>
+
+  <p>如果缺少此权限：</p>
+
+  <ul>
+    <li>❌ 机器人无法识别用户</li>
+    <li>❌ 无法响应任何消息</li>
+    <li>❌ 日志中会出现 “User not found” 错误</li>
+  </ul>
+</blockquote>
+
+<h4 id="可选权限根据需要添加">可选权限（根据需要添加）</h4>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">im:message:group_at_msg:readonly</code> - 获取群组中@机器人的消息</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">im:message:group_msg:readonly</code> - 获取群组消息</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">im:chat</code> - 获取群组信息</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" /><code class="language-plaintext highlighter-rouge">contact:user.base:readonly</code> - 获取用户详细信息</li>
+</ul>
+
+<h3 id="4-配置事件订阅">4. 配置事件订阅</h3>
+
+<p>在”事件订阅”页面：</p>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />选择”使用长连接接收事件”（WebSocket 模式）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />添加事件：<code class="language-plaintext highlighter-rouge">im.message.receive_v1</code>（接收消息）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />确认长连接状态显示”已连接”</li>
+</ul>
+
+<blockquote>
+  <p>💡 <strong>提示</strong>：如果长连接无法建立，请先完成下面的 OpenClaw 配置步骤</p>
+</blockquote>
+
+<h3 id="5-发布应用">5. 发布应用</h3>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />点击”版本管理与发布”</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />创建版本</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />填写版本说明</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />提交审核（企业自建应用通常自动通过）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />确认应用状态为”已发布”</li>
+</ul>
+
+<h3 id="6-设置可用范围">6. 设置可用范围</h3>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />在”可用性”页面设置可用范围</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />添加可使用的部门或成员</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />或选择”全员可用”</li>
+</ul>
+
+<hr />
+
+<h2 id="-openclaw-配置">💻 OpenClaw 配置</h2>
+
+<h3 id="1-添加飞书渠道">1. 添加飞书渠道</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行添加渠道命令</span>
+openclaw channels add
+
+<span class="c"># 选择 Feishu</span>
+<span class="c"># 输入 App ID</span>
+<span class="c"># 输入 App Secret</span>
+<span class="sb">```</span>text
+<span class="k">**</span>检查配置<span class="k">**</span>：
+<span class="sb">```</span>bash
+<span class="c"># 查看渠道列表</span>
+openclaw channels list
+
+<span class="c"># 应该看到 feishu 渠道</span>
+<span class="sb">```</span>text
+<span class="c">### 2. 启动网关</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 启动网关</span>
+openclaw gateway start
+
+<span class="c"># 检查状态</span>
+openclaw gateway status
+
+<span class="c"># 应该显示 "running"</span>
+<span class="sb">```</span>text
+<span class="c">### 3. 验证配置</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 测试飞书连接</span>
+openclaw channels <span class="nb">test </span>feishu
+
+<span class="c"># 应该显示连接成功</span>
+<span class="sb">```</span>text
+<span class="nt">---</span>
+
+<span class="c">## 🧪 测试验证</span>
+
+<span class="c">### 1. 基础测试</span>
+
+- <span class="o">[</span> <span class="o">]</span> 在飞书中搜索并添加机器人
+- <span class="o">[</span> <span class="o">]</span> 发送消息：<span class="s2">"你好"</span>
+- <span class="o">[</span> <span class="o">]</span> 机器人应该回复
+
+<span class="c">### 2. 功能测试</span>
+
+- <span class="o">[</span> <span class="o">]</span> 测试文本消息
+- <span class="o">[</span> <span class="o">]</span> 测试文件发送（如果需要）
+- <span class="o">[</span> <span class="o">]</span> 测试图片发送（如果需要）
+- <span class="o">[</span> <span class="o">]</span> 测试群组消息（需要@机器人）
+
+<span class="c">### 3. 权限测试</span>
+
+- <span class="o">[</span> <span class="o">]</span> 机器人能识别用户名
+- <span class="o">[</span> <span class="o">]</span> 机器人能正常回复
+- <span class="o">[</span> <span class="o">]</span> 访问控制正常工作（如果配置了）
+
+<span class="nt">---</span>
+
+<span class="c">## 🔍 故障排查</span>
+
+<span class="c">### 机器人不回复？</span>
+
+按以下顺序检查：
+
+1. <span class="k">**</span>检查权限（最常见问题）<span class="k">**</span>
+   <span class="sb">```</span>text
+   ✅ im:message
+   ✅ im:message:send_as_bot
+   ✅ contact:contact.base:readonly ⭐ 必需
+</code></pre></div></div>
+
+<ol>
+  <li>
+    <p><strong>检查事件订阅</strong></p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>✅ 已选择"长连接"模式
+✅ 已添加 im.message.receive_v1
+✅ 长连接状态"已连接"
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>检查应用状态</strong></p>
+
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>✅ 应用已发布
+✅ 应用已通过审核
+✅ 用户在可用范围内
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>检查 OpenClaw</strong></p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查网关状态</span>
+openclaw gateway status
+
+<span class="c"># 查看日志</span>
+openclaw logs <span class="nt">--follow</span>
+
+<span class="c"># 检查渠道配置</span>
+openclaw channels list
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="查看详细日志">查看详细日志</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 实时查看日志</span>
+openclaw logs <span class="nt">--follow</span>
+
+<span class="c"># 过滤飞书相关日志</span>
+openclaw logs <span class="nt">--follow</span> | <span class="nb">grep </span>feishu
+
+<span class="c"># 查看最近100行日志</span>
+openclaw logs <span class="nt">--tail</span> 100
+</code></pre></div></div>
+
+<h3 id="常见错误及解决">常见错误及解决</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>错误信息</th>
+      <th>原因</th>
+      <th>解决方案</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Permission denied</code></td>
+      <td>缺少权限</td>
+      <td>添加所有必需权限</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">User not found</code></td>
+      <td>缺少通讯录权限</td>
+      <td>添加 <code class="language-plaintext highlighter-rouge">contact:contact.base:readonly</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Connection failed</code></td>
+      <td>网关未启动</td>
+      <td>运行 <code class="language-plaintext highlighter-rouge">openclaw gateway start</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Invalid app_id</code></td>
+      <td>AppID错误</td>
+      <td>检查配置</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">Long connection failed</code></td>
+      <td>长连接失败</td>
+      <td>确保网关已启动再配置事件订阅</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-相关文档">📚 相关文档</h2>
+
+<ul>
+  <li><a href="09-multi-platform-integration.md">第9章：多平台集成</a></li>
+  <li><a href="../../appendix/E-common-problems.md#问题14飞书bot不回复">附录E：常见问题速查</a></li>
+  <li><a href="https://open.feishu.cn/document/">飞书开放平台文档</a></li>
+</ul>
+
+<hr />
+
+<h2 id="-最佳实践">💡 最佳实践</h2>
+
+<h3 id="开发建议">开发建议</h3>
+
+<ol>
+  <li><strong>先测试后发布</strong>
+    <ul>
+      <li>在测试环境完成配置</li>
+      <li>充分测试后再发布到生产环境</li>
+    </ul>
+  </li>
+  <li><strong>权限最小化</strong>
+    <ul>
+      <li>只添加必需的权限</li>
+      <li>定期审查权限使用情况</li>
+    </ul>
+  </li>
+  <li><strong>日志监控</strong>
+    <ul>
+      <li>定期查看日志</li>
+      <li>及时发现和解决问题</li>
+    </ul>
+  </li>
+  <li><strong>备份配置</strong>
+    <ul>
+      <li>定期备份 OpenClaw 配置</li>
+      <li>记录飞书应用的配置信息</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="安全建议">安全建议</h3>
+
+<ol>
+  <li><strong>保护密钥</strong>
+    <ul>
+      <li>不要将 App Secret 提交到代码仓库</li>
+      <li>使用环境变量存储敏感信息</li>
+    </ul>
+  </li>
+  <li><strong>访问控制</strong>
+    <ul>
+      <li>配置 allowlist 限制可访问用户</li>
+      <li>定期审查访问日志</li>
+    </ul>
+  </li>
+  <li><strong>定期更新</strong>
+    <ul>
+      <li>保持 OpenClaw 版本最新</li>
+      <li>关注飞书平台的更新公告</li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<p><strong>最后更新</strong>：2026年2月14日<br />
+<strong>适用版本</strong>：OpenClaw 2026.2.9+</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

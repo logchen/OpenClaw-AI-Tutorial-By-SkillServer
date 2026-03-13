@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎯 OpenClaw 7天学习路径 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>🎯 OpenClaw 7天学习路径 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="🎯 OpenClaw 7天学习路径" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/LEARNING-PATH.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/LEARNING-PATH.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="🎯 OpenClaw 7天学习路径" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"🎯 OpenClaw 7天学习路径","url":"https://openclaw.indev.cn/LEARNING-PATH.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>💡 <strong>从零到精通</strong>：跟着这个路径学习，7天掌握OpenClaw核心技能</p>
+</blockquote>
+
+<hr />
+
+<h2 id="-学习计划概览">📅 学习计划概览</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>天数</th>
+      <th>主题</th>
+      <th>学习时间</th>
+      <th>核心目标</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Day 1</td>
+      <td>了解和部署</td>
+      <td>1-2小时</td>
+      <td>完成安装，发送第一条消息</td>
+    </tr>
+    <tr>
+      <td>Day 2</td>
+      <td>基础功能</td>
+      <td>2小时</td>
+      <td>掌握文件管理和基础命令</td>
+    </tr>
+    <tr>
+      <td>Day 3</td>
+      <td>知识管理</td>
+      <td>2小时</td>
+      <td>搭建个人知识库</td>
+    </tr>
+    <tr>
+      <td>Day 4</td>
+      <td>多平台集成</td>
+      <td>2小时</td>
+      <td>接入飞书/企微，随时使用</td>
+    </tr>
+    <tr>
+      <td>Day 5</td>
+      <td>Skills扩展</td>
+      <td>2小时</td>
+      <td>安装必备Skills，扩展能力</td>
+    </tr>
+    <tr>
+      <td>Day 6</td>
+      <td>自动化工作流</td>
+      <td>2-3小时</td>
+      <td>搭建第一个自动化任务</td>
+    </tr>
+    <tr>
+      <td>Day 7</td>
+      <td>实战项目</td>
+      <td>3小时</td>
+      <td>完成一个完整的实战项目</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>总学习时间</strong>：14-16小时<br />
+<strong>建议节奏</strong>：每天2小时，一周完成</p>
+
+<hr />
+
+<h2 id="-详细学习路径">📚 详细学习路径</h2>
+
+<h3 id="day-1了解和部署-openclaw">Day 1：了解和部署 OpenClaw</h3>
+
+<p><strong>学习目标</strong>：</p>
+<ul>
+  <li>✅ 了解OpenClaw是什么，能做什么</li>
+  <li>✅ 完成安装部署</li>
+  <li>✅ 发送第一条消息</li>
+  <li>✅ 配置基础设置</li>
+</ul>
+
+<p><strong>学习内容</strong>：</p>
+
+<h4 id="上午30分钟了解openclaw">上午（30分钟）：了解OpenClaw</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/01-basics/01-introduction.html">第1章：认识OpenClaw</a>
+    <ul>
+      <li>OpenClaw vs ChatGPT/Copilot</li>
+      <li>4大核心优势</li>
+      <li>5类人群的应用场景</li>
+    </ul>
+  </li>
+</ul>
+
+<p>💡 <strong>学习要点</strong>：</p>
+<ul>
+  <li>OpenClaw的核心价值是什么？</li>
+  <li>为什么选择OpenClaw而不是ChatGPT？</li>
+  <li>你属于哪类人群？</li>
+</ul>
+
+<h4 id="下午1-15小时完成部署">下午（1-1.5小时）：完成部署</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/01-basics/02-installation.html">第2章：环境搭建</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+
+<p><strong>如果你有Mac</strong>：</p>
+<ol>
+  <li>安装Node.js 22+</li>
+  <li>运行一键安装脚本</li>
+  <li>配置API密钥（推荐DeepSeek）</li>
+  <li>启动Gateway</li>
+</ol>
+
+<p><strong>如果你没有Mac</strong>：</p>
+<ol>
+  <li>选择云端部署（腾讯云/火山引擎）</li>
+  <li>跟着图文教程操作</li>
+  <li>配置API密钥</li>
+  <li>测试连接</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />OpenClaw Gateway成功启动</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />访问 http://localhost:18789 看到管理界面</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />API密钥配置成功</li>
+</ul>
+
+<h4 id="晚上30分钟第一次对话">晚上（30分钟）：第一次对话</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/01-basics/03-quick-start.html">第3章：快速上手</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+<ol>
+  <li>发送第一条消息：”你好”</li>
+  <li>测试基础功能：”今天天气怎么样？”</li>
+  <li>测试文件访问：”列出我的桌面文件”</li>
+  <li>配置人设（可选）</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />成功收到AI回复</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />测试了3个以上功能</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />理解了基本对话方式</li>
+</ul>
+
+<hr />
+
+<h3 id="day-2掌握文件管理功能">Day 2：掌握文件管理功能</h3>
+
+<p><strong>学习目标</strong>：</p>
+<ul>
+  <li>✅ 掌握智能文件搜索</li>
+  <li>✅ 学会批量文件处理</li>
+  <li>✅ 了解自动整理功能</li>
+</ul>
+
+<p><strong>学习内容</strong>：</p>
+
+<h4 id="上午1小时智能搜索">上午（1小时）：智能搜索</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/02-core-features/04-file-management.html#智能搜索">第4章：文件管理</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+<ol>
+  <li>搜索特定类型文件：”找出所有PDF文件”</li>
+  <li>内容搜索：”找包含’发票’的文件”</li>
+  <li>时间范围搜索：”找最近一周的文档”</li>
+  <li>复杂搜索：”找去年的跑步机发票”</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />成功搜索到目标文件</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />理解搜索语法</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />能够组合多个条件搜索</li>
+</ul>
+
+<h4 id="下午1小时批量处理">下午（1小时）：批量处理</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/02-core-features/04-file-management.html#批量处理">第4章：文件管理</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+<ol>
+  <li>批量重命名：”把这些照片按日期重命名”</li>
+  <li>批量转换：”把这些PNG转成JPG”</li>
+  <li>批量提取信息：”从这些PDF中提取标题”</li>
+  <li>自动整理：”整理下载文件夹”</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />成功批量处理10+文件</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />理解批量操作的语法</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />节省了至少30分钟手动操作时间</li>
+</ul>
+
+<hr />
+
+<h3 id="day-3搭建个人知识库">Day 3：搭建个人知识库</h3>
+
+<p><strong>学习目标</strong>：</p>
+<ul>
+  <li>✅ 学会网页剪藏</li>
+  <li>✅ 管理论文和文档</li>
+  <li>✅ 搭建知识库系统</li>
+</ul>
+
+<p><strong>学习内容</strong>：</p>
+
+<h4 id="上午1小时网页剪藏">上午（1小时）：网页剪藏</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/02-core-features/05-knowledge-management.html#网页剪藏">第5章：知识管理</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+<ol>
+  <li>保存技术文章到备忘录</li>
+  <li>自动生成摘要和标签</li>
+  <li>保存GitHub项目信息</li>
+  <li>批量保存多个网页</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />成功保存5+篇文章</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />自动生成了摘要</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />建立了标签系统</li>
+</ul>
+
+<h4 id="下午1小时知识库搭建">下午（1小时）：知识库搭建</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/02-core-features/05-knowledge-management.html#知识库搭建">第5章：知识管理</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+<ol>
+  <li>选择知识库工具（备忘录/Notion/Obsidian）</li>
+  <li>设计分类体系</li>
+  <li>导入现有文档</li>
+  <li>建立知识图谱</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />建立了清晰的分类体系</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />导入了至少20篇文档</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />能够快速检索知识</li>
+</ul>
+
+<hr />
+
+<h3 id="day-4多平台集成">Day 4：多平台集成</h3>
+
+<p><strong>学习目标</strong>：</p>
+<ul>
+  <li>✅ 配置飞书/企微Bot</li>
+  <li>✅ 实现随时随地使用</li>
+  <li>✅ 掌握多平台切换</li>
+</ul>
+
+<p><strong>学习内容</strong>：</p>
+
+<h4 id="上午1小时飞书bot配置">上午（1小时）：飞书Bot配置</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/03-advanced/09-multi-platform-integration.html#91-飞书bot配置">第9章：飞书Bot配置</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+<ol>
+  <li>创建飞书应用</li>
+  <li>配置机器人权限</li>
+  <li>获取App ID和Secret</li>
+  <li>配置OpenClaw</li>
+  <li>测试对话</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />飞书Bot成功回复</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />能在手机上使用</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />测试了文件发送功能</li>
+</ul>
+
+<h4 id="下午1小时多平台使用">下午（1小时）：多平台使用</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/03-advanced/09-multi-platform-integration.html">第9章：多平台集成</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+<ol>
+  <li>在飞书中发送文件</li>
+  <li>在飞书中搜索文件</li>
+  <li>在飞书中创建日程</li>
+  <li>测试跨平台同步</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />在手机上成功使用</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />测试了5+个功能</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />理解了多平台的优势</li>
+</ul>
+
+<hr />
+
+<h3 id="day-5skills扩展">Day 5：Skills扩展</h3>
+
+<p><strong>学习目标</strong>：</p>
+<ul>
+  <li>✅ 了解Skills生态</li>
+  <li>✅ 安装必备Skills</li>
+  <li>✅ 学会Skills管理</li>
+</ul>
+
+<p><strong>学习内容</strong>：</p>
+
+<h4 id="上午1小时了解skills">上午（1小时）：了解Skills</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/03-advanced/08-skills-extension.html">第8章：Skills扩展</a></li>
+</ul>
+
+<p>💡 <strong>学习要点</strong>：</p>
+<ul>
+  <li>Skills是什么？</li>
+  <li>为什么需要Skills？</li>
+  <li>有哪些必装Skills？</li>
+</ul>
+
+<h4 id="下午1小时安装skills">下午（1小时）：安装Skills</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/03-advanced/08-skills-extension.html#必装skills推荐">第8章：必装Skills</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+<ol>
+  <li>安装Brave Search（网页搜索）</li>
+  <li>安装File Search（文件搜索）</li>
+  <li>安装Calendar Sync（日历同步）</li>
+  <li>安装Notion（知识管理）</li>
+  <li>测试每个Skills</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />成功安装5+个Skills</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />测试了每个Skills的功能</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />理解了Skills的价值</li>
+</ul>
+
+<hr />
+
+<h3 id="day-6自动化工作流">Day 6：自动化工作流</h3>
+
+<p><strong>学习目标</strong>：</p>
+<ul>
+  <li>✅ 搭建第一个自动化任务</li>
+  <li>✅ 学会定时任务</li>
+  <li>✅ 掌握网站监控</li>
+</ul>
+
+<p><strong>学习内容</strong>：</p>
+
+<h4 id="上午1小时定时任务">上午（1小时）：定时任务</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/02-core-features/07-automation-workflow.html#定时任务">第7章：自动化工作流</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+<ol>
+  <li>创建每日AI日报推送</li>
+  <li>设置每周工作总结</li>
+  <li>配置定时备份</li>
+  <li>测试任务执行</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />成功创建3+个定时任务</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />任务按时执行</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />收到了推送通知</li>
+</ul>
+
+<h4 id="下午1-2小时网站监控">下午（1-2小时）：网站监控</h4>
+
+<p>📖 <strong>阅读材料</strong>：</p>
+<ul>
+  <li><a href="/docs/02-core-features/07-automation-workflow.html#网站监控">第7章：自动化工作流</a></li>
+</ul>
+
+<p>🎯 <strong>实践任务</strong>：</p>
+<ol>
+  <li>监控技术博客更新</li>
+  <li>监控产品价格变化</li>
+  <li>监控GitHub项目更新</li>
+  <li>配置通知方式</li>
+</ol>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />成功监控3+个网站</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />收到了更新通知</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />理解了监控原理</li>
+</ul>
+
+<hr />
+
+<h3 id="day-7完整实战项目">Day 7：完整实战项目</h3>
+
+<p><strong>学习目标</strong>：</p>
+<ul>
+  <li>✅ 完成一个完整的实战项目</li>
+  <li>✅ 综合运用所学知识</li>
+  <li>✅ 体验效率提升</li>
+</ul>
+
+<p><strong>项目选择</strong>（选一个）：</p>
+
+<h4 id="项目1个人知识管理系统">项目1：个人知识管理系统</h4>
+
+<p>📖 <strong>参考材料</strong>：</p>
+<ul>
+  <li><a href="/docs/04-practical-cases/12-personal-productivity.html">第12章：知识工作者实战</a></li>
+</ul>
+
+<p>🎯 <strong>项目目标</strong>：</p>
+<ol>
+  <li>搭建完整的知识库</li>
+  <li>配置自动剪藏</li>
+  <li>建立知识图谱</li>
+  <li>实现跨设备同步</li>
+</ol>
+
+<p>⏱️ <strong>预计时间</strong>：3小时</p>
+
+<h4 id="项目2自动化内容创作">项目2：自动化内容创作</h4>
+
+<p>📖 <strong>参考材料</strong>：</p>
+<ul>
+  <li><a href="/docs/04-practical-cases/13-advanced-automation.html">第13章：高级自动化</a></li>
+</ul>
+
+<p>🎯 <strong>项目目标</strong>：</p>
+<ol>
+  <li>搭建选题监控系统</li>
+  <li>自动生成文章大纲</li>
+  <li>配置AI绘图</li>
+  <li>多平台自动发布</li>
+</ol>
+
+<p>⏱️ <strong>预计时间</strong>：3小时</p>
+
+<h4 id="项目3团队协作助手">项目3：团队协作助手</h4>
+
+<p>📖 <strong>参考材料</strong>：</p>
+<ul>
+  <li><a href="/docs/04-practical-cases/15-solo-entrepreneur-cases.html">第15章：超级个体实战</a></li>
+</ul>
+
+<p>🎯 <strong>项目目标</strong>：</p>
+<ol>
+  <li>配置多Agent系统</li>
+  <li>搭建项目管理流程</li>
+  <li>自动化日报生成</li>
+  <li>客户沟通自动化</li>
+</ol>
+
+<p>⏱️ <strong>预计时间</strong>：3小时</p>
+
+<p>✅ <strong>完成标志</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />项目完整运行</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />实现了预期功能</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />效率提升明显</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />可以持续使用</li>
+</ul>
+
+<hr />
+
+<h2 id="-学习建议">🎓 学习建议</h2>
+
+<h3 id="学习方法">学习方法</h3>
+
+<ol>
+  <li><strong>边学边练</strong>
+    <ul>
+      <li>不要只看不做</li>
+      <li>每个功能都要亲自测试</li>
+      <li>遇到问题及时查文档</li>
+    </ul>
+  </li>
+  <li><strong>记录笔记</strong>
+    <ul>
+      <li>记录常用命令</li>
+      <li>记录遇到的问题和解决方案</li>
+      <li>建立自己的知识库</li>
+    </ul>
+  </li>
+  <li><strong>循序渐进</strong>
+    <ul>
+      <li>不要跳过基础内容</li>
+      <li>先掌握核心功能</li>
+      <li>再学习高级技巧</li>
+    </ul>
+  </li>
+  <li><strong>实战为主</strong>
+    <ul>
+      <li>结合自己的实际需求</li>
+      <li>解决真实的工作问题</li>
+      <li>积累使用经验</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="常见问题">常见问题</h3>
+
+<p><strong>Q1：我没有编程基础，能学会吗？</strong></p>
+
+<p>A：完全可以！OpenClaw的使用不需要编程基础，只需要：</p>
+<ul>
+  <li>会打字</li>
+  <li>会用电脑</li>
+  <li>愿意尝试新工具</li>
+</ul>
+
+<p><strong>Q2：每天2小时太多了，能不能更少？</strong></p>
+
+<p>A：可以！你可以：</p>
+<ul>
+  <li>延长学习周期到2-3周</li>
+  <li>每天学习1小时</li>
+  <li>周末集中学习</li>
+</ul>
+
+<p><strong>Q3：学完后能达到什么水平？</strong></p>
+
+<p>A：完成7天学习后，你将能够：</p>
+<ul>
+  <li>独立部署和配置OpenClaw</li>
+  <li>使用核心功能提升工作效率</li>
+  <li>搭建自动化工作流</li>
+  <li>解决常见问题</li>
+</ul>
+
+<p><strong>Q4：学习过程中遇到问题怎么办？</strong></p>
+
+<p>A：多种解决方案：</p>
+<ul>
+  <li>查看<a href="docs/05-troubleshooting/16-common-problems.md">常见问题</a></li>
+  <li>搜索<a href="https://github.com/xianyu110/awesome-openclaw-tutorial/discussions">GitHub Discussions</a></li>
+  <li>提交<a href="https://github.com/xianyu110/awesome-openclaw-tutorial/issues">Issue</a></li>
+</ul>
+
+<hr />
+
+<h2 id="-学习进度追踪">📊 学习进度追踪</h2>
+
+<h3 id="第1天了解和部署">第1天：了解和部署</h3>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />阅读第1章</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />完成部署</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />发送第一条消息</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />配置基础设置</li>
+</ul>
+
+<h3 id="第2天文件管理">第2天：文件管理</h3>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />学习智能搜索</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />练习批量处理</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />测试自动整理</li>
+</ul>
+
+<h3 id="第3天知识管理">第3天：知识管理</h3>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />学习网页剪藏</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />搭建知识库</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />导入现有文档</li>
+</ul>
+
+<h3 id="第4天多平台集成">第4天：多平台集成</h3>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />配置飞书Bot</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />测试手机使用</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />掌握跨平台功能</li>
+</ul>
+
+<h3 id="第5天skills扩展">第5天：Skills扩展</h3>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />了解Skills生态</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />安装必备Skills</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />测试Skills功能</li>
+</ul>
+
+<h3 id="第6天自动化">第6天：自动化</h3>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />创建定时任务</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />配置网站监控</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />测试自动化流程</li>
+</ul>
+
+<h3 id="第7天实战项目">第7天：实战项目</h3>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />选择项目</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />完成项目</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />总结经验</li>
+</ul>
+
+<hr />
+
+<h2 id="-下一步">🎯 下一步</h2>
+
+<p>完成7天学习后，你可以：</p>
+
+<ol>
+  <li><strong>深入学习</strong>
+    <ul>
+      <li>学习高级配置</li>
+      <li>开发自定义Skills</li>
+      <li>探索更多应用场景</li>
+    </ul>
+  </li>
+  <li><strong>分享经验</strong>
+    <ul>
+      <li>写使用心得</li>
+      <li>分享实战案例</li>
+      <li>帮助其他新手</li>
+    </ul>
+  </li>
+  <li><strong>持续优化</strong>
+    <ul>
+      <li>优化工作流程</li>
+      <li>提升自动化程度</li>
+      <li>探索新功能</li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<p><strong>祝你学习愉快！</strong> 🎉</p>
+
+<p>有问题随时查看<a href="/README.html#遇到问题快速解决">FAQ</a>或提交<a href="https://github.com/xianyu110/awesome-openclaw-tutorial/issues">Issue</a>。</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

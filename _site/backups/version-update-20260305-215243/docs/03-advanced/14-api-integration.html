@@ -1,0 +1,3355 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第14章 API服务集成（绘图/Notion/视频/语音） - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第14章 API服务集成（绘图/Notion/视频/语音） | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第14章 API服务集成（绘图/Notion/视频/语音）" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/03-advanced/14-api-integration.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/03-advanced/14-api-integration.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第14章 API服务集成（绘图/Notion/视频/语音）" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第14章 API服务集成（绘图/Notion/视频/语音）","url":"https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/03-advanced/14-api-integration.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>接入第三方服务，让AI能力更强大</p>
+</blockquote>
+
+<p>本章将介绍如何将OpenClaw与各种第三方API服务集成，扩展AI的能力边界。重点介绍4个实用场景的配置方法：AI绘图、Notion数据同步、视频生成和语音合成。</p>
+
+<p>提示： <strong>本章重点</strong>：API集成的配置方法和基础使用。详细的实战案例请参考第18章《创意应用探索》。</p>
+
+<hr />
+
+<h2 id="ai绘图服务集成">AI绘图服务集成</h2>
+
+<h3 id="1411-服务选择">14.1.1 服务选择</h3>
+
+<p>OpenClaw支持多种AI绘图服务：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>服务</th>
+      <th>特点</th>
+      <th>成本</th>
+      <th>推荐场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Gemini图像生成</td>
+      <td>中文好、白板图擅长</td>
+      <td>低（0.05-0.4元/张）</td>
+      <td>教程配图、白板图</td>
+    </tr>
+    <tr>
+      <td>DALL-E 3</td>
+      <td>质量高、风格多</td>
+      <td>中</td>
+      <td>创意设计</td>
+    </tr>
+    <tr>
+      <td>Midjourney</td>
+      <td>艺术性强</td>
+      <td>高</td>
+      <td>艺术创作</td>
+    </tr>
+    <tr>
+      <td>Stable Diffusion</td>
+      <td>开源免费</td>
+      <td>免费（需自建）</td>
+      <td>批量生成</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>推荐：Gemini图像生成</strong></p>
+
+<ul>
+  <li>√ 集成简单（Chat API）</li>
+  <li>√ 成本低廉</li>
+  <li>√ 中文支持好</li>
+  <li>√ 适合教程配图、白板图</li>
+</ul>
+
+<h3 id="1412-安装bananapro-image-gen-skill">14.1.2 安装bananapro-image-gen Skill</h3>
+
+<p><strong>方式1：从GitHub安装（推荐）</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 克隆技能仓库</span>
+git clone https://github.com/xianyu110/awesome-openclaw-tutorial.git
+
+<span class="c"># 复制到OpenClaw的skills目录</span>
+<span class="nb">cp</span> <span class="nt">-r</span> expert-skills-hub/skills/bananapro-image-gen ~/.openclaw/skills/
+
+<span class="c"># 安装依赖</span>
+<span class="nb">cd</span> ~/.openclaw/skills/bananapro-image-gen
+pip3 <span class="nb">install</span> <span class="nt">-r</span> requirements.txt
+</code></pre></div></div>
+<p><strong>方式2：使用npx命令</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx skills add https://github.com/xianyu110/awesome-openclaw-tutorial <span class="nt">--skill</span> bananapro-image-gen
+</code></pre></div></div>
+<p><strong>验证安装：</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">ls</span> ~/.openclaw/skills/bananapro-image-gen
+<span class="c"># 应该看到：SKILL.md, README.md, scripts/, test.sh 等文件</span>
+</code></pre></div></div>
+<h3 id="1413-配置api">14.1.3 配置API</h3>
+
+<p><strong>步骤1：获取API 密钥</strong></p>
+
+<ol>
+  <li>访问中转API服务商（推荐支持Gemini的服务）</li>
+  <li>注册并充值（建议10-20元测试）</li>
+  <li>获取API Key</li>
+</ol>
+
+<p><strong>步骤2：配置 OpenClaw</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>nano ~/.openclaw/openclaw.json
+</code></pre></div></div>
+<p>添加配置：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"gemini"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your-api-key-here"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"baseUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://apipro.maynor1024.live"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gemini-3-pro-image-preview"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+<p><strong>步骤3：测试连接</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> ~/.openclaw/skills/bananapro-image-gen
+bash test.sh
+</code></pre></div></div>
+<p>如果看到生成的图片，说明配置成功！</p>
+
+<p><strong>成本参考：</strong></p>
+<ul>
+  <li>生成1张1K图片：约0.05-0.1元</li>
+  <li>生成1张2K图片：约0.1-0.2元</li>
+  <li>生成1张4K图片：约0.2-0.4元</li>
+</ul>
+
+<p>提示： <strong>省钱技巧：</strong> 日常使用1K分辨率即可，只有需要打印或高清展示时才用2K/4K。</p>
+
+<h3 id="1414-基础使用教程">14.1.4 基础使用教程</h3>
+
+<p>安装完成后，你可以直接在OpenClaw中使用绘图功能。</p>
+
+<p><strong>示例1：生成Logo</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：帮我设计1个Logo，主题是"超级个体"，要求：
+
+- 简洁现代
+- 使用蓝色和橙色
+- 包含一个人和AI的元素
+- 适合用在社交媒体头像
+
+</code></pre></div></div>
+<p>OpenClaw会自动调用绘图Skill，生成Logo并保存到本地。</p>
+
+<p><strong>示例2：生成白板图</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：生成一张白板图片，手写字体风格，内容是：
+
+标题：OpenClaw核心优势
+
+4大优势：
+
+1. 本地部署 - 保护隐私
+2. 文件访问 - 智能搜索
+3. Skills扩展 - 无限可能
+4. 多平台支持 - 随时随地
+
+用手写字体，添加箭头、框图等手绘元素
+
+</code></pre></div></div>
+<p><strong>示例3：生成社交媒体配图</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：生成一张小红书配图，主题是"AI时代的超级个体"，要求：
+
+- 9:16竖版
+- 温暖的配色
+- 包含文字：一个人 + AI = 无限可能
+- 简约风格
+
+</code></pre></div></div>
+<h3 id="1415-命令行使用进阶">14.1.5 命令行使用（进阶）</h3>
+
+<p>如果你想批量生成图片或集成到自动化脚本中，可以直接使用命令行：</p>
+
+<p><strong>基础用法：</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cd</span> ~/.openclaw/skills/bananapro-image-gen
+
+<span class="c"># 生成图片（OpenAI格式）</span>
+python3 scripts/generate_image.py <span class="se">\</span>
+    <span class="nt">--prompt</span> <span class="s2">"1个简约的Logo设计，主题是AI助手"</span> <span class="se">\</span>
+    <span class="nt">--filename</span> output.png <span class="se">\</span>
+    <span class="nt">--api-format</span> openai
+
+<span class="c"># 生成高清图片（Gemini格式）</span>
+python3 scripts/generate_image.py <span class="se">\</span>
+    <span class="nt">--prompt</span> <span class="s2">"一张白板图，手写风格"</span> <span class="se">\</span>
+    <span class="nt">--filename</span> whiteboard.png <span class="se">\</span>
+    <span class="nt">--api-format</span> gemini <span class="se">\</span>
+    <span class="nt">--resolution</span> 2K
+</code></pre></div></div>
+<p><strong>参数说明：</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>参数</th>
+      <th>说明</th>
+      <th>默认值</th>
+      <th>示例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--prompt</code></td>
+      <td>图片描述（必填）</td>
+      <td>-</td>
+      <td>“1个Logo设计”</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--filename</code></td>
+      <td>输出文件名</td>
+      <td>output.png</td>
+      <td>my_image.png</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--api-format</code></td>
+      <td>API格式</td>
+      <td>openai</td>
+      <td>openai/gemini</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">--resolution</code></td>
+      <td>分辨率</td>
+      <td>1K</td>
+      <td>1K/2K/4K</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>批量生成示例：</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建批量生成脚本</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> batch_generate.sh <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+#!/bin/bash
+
+# 生成5张不同主题的图片
+prompts=(
+    "Logo设计：超级个体"
+    "白板图：AI工作流"
+    "海报：效率提升10倍"
+    "配图：知识管理系统"
+    "图标：自动化工具"
+)
+
+for i in "</span><span class="k">${</span><span class="p">!prompts[@]</span><span class="k">}</span><span class="sh">"; do
+    echo "生成第 </span><span class="k">$((</span>i+1<span class="k">))</span><span class="sh"> 张图片..."
+    python3 scripts/generate_image.py </span><span class="se">\</span><span class="sh">
+        --prompt "</span><span class="k">${</span><span class="nv">prompts</span><span class="p">[</span><span class="nv">$i</span><span class="p">]</span><span class="k">}</span><span class="sh">" </span><span class="se">\</span><span class="sh">
+        --filename "output_</span><span class="k">$((</span>i+1<span class="k">))</span><span class="sh">.png"
+done
+
+echo "批量生成完成！"
+</span><span class="no">EOF
+
+</span><span class="nb">chmod</span> +x batch_generate.sh
+./batch_generate.sh
+</code></pre></div></div>
+<h3 id="1416-提示词技巧">14.1.6 提示词技巧</h3>
+
+<p>好的提示词是生成高质量图片的关键。以下是一些实用技巧：</p>
+
+<p><strong>技巧1：明确风格</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+× 不好：生成一张图片
+√ 好：生成一张白板图片，手写字体风格，简约现代
+
+</code></pre></div></div>
+<p><strong>技巧2：详细描述</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+× 不好：画1个Logo
+√ 好：设计1个Logo，圆形，蓝色渐变，中间是1个抽象的大脑图案，
+周围有数据流动的线条，现代科技感
+
+</code></pre></div></div>
+<p><strong>技巧3：指定元素</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+× 不好：画一张架构图
+√ 好：画一张系统架构图，包含：- 用户端（手机图标）- 网关（云图标）- 数据库（圆柱图标）- 用箭头连接各个组件 - 添加文字标注
+
+</code></pre></div></div>
+<p><strong>技巧4：参考风格</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+√ 好：生成一张图片，风格类似：- 手绘白板风格 - 扁平化设计 - 水彩画风格 - 像素艺术风格
+
+</code></pre></div></div>
+<p><strong>提示词模板库：</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Logo设计模板</span>
+<span class="s2">"设计1个[主题]Logo，要求：
+- 形状：[圆形/方形/抽象]
+- 颜色：[主色调]
+- 元素：[核心元素]
+- 风格：[现代/复古/简约]
+- 用途：[社交媒体/网站/名片]"</span>
+
+<span class="c"># 白板图模板</span>
+<span class="s2">"生成一张白板图片，手写字体风格，内容是：
+标题：[标题文字]
+核心要点：
+1. [要点1]
+2. [要点2]
+3. [要点3]
+用手写字体，添加箭头、框图、下划线等手绘元素"</span>
+
+<span class="c"># 社交媒体配图模板</span>
+<span class="s2">"生成一张[平台]配图，主题是[主题]，要求：
+- 尺寸：[9:16/16:9/1:1]
+- 配色：[温暖/冷色/对比]
+- 文字：[核心文案]
+- 风格：[简约/丰富/创意]"</span>
+
+<span class="c"># 架构图模板</span>
+<span class="s2">"生成一张[系统名称]架构图，包含：
+组件：
+- [组件1]：[描述]
+- [组件2]：[描述]
+- [组件3]：[描述]
+连接关系：
+- [组件1] --&gt; [组件2]
+- [组件2] --&gt; [组件3]
+用框图、箭头、图标等元素，清晰展示系统结构"</span>
+</code></pre></div></div>
+<h3 id="1417-实战案例">14.1.7 实战案例</h3>
+
+<p><strong>案例1：为教程生成章节总结图</strong></p>
+
+<p>场景：你在写一本OpenClaw教程，需要为每章生成一张总结白板图。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用提供的测试脚本</span>
+<span class="nb">cd</span> ~/.openclaw/skills/bananapro-image-gen
+bash test_chapters.sh
+</code></pre></div></div>
+<p>这个脚本会自动生成4张图片：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">chapter1_summary.png</code> - 第1章总结</li>
+  <li><code class="language-plaintext highlighter-rouge">architecture.png</code> - 核心架构图</li>
+  <li><code class="language-plaintext highlighter-rouge">chapter2_deployment.png</code> - 部署方式对比</li>
+  <li><code class="language-plaintext highlighter-rouge">chapter3_persona.png</code> - 人设配置</li>
+</ul>
+
+<p><strong>效果：</strong></p>
+<ul>
+  <li>时间节省：手动画图需要30分钟/张，AI生成只需1分钟</li>
+  <li>成本：每张约0.1元</li>
+  <li>质量：手写风格，适合教程配图</li>
+</ul>
+
+<p><strong>案例2：批量生成社交媒体配图</strong></p>
+
+<p>场景：你是内容创作者，需要为10篇文章生成配图。</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># create_social_images.py
+</span><span class="kn">import</span> <span class="nn">subprocess</span>
+<span class="kn">import</span> <span class="nn">json</span>
+
+<span class="c1"># 文章标题列表
+</span><span class="n">articles</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s">"AI时代的超级个体"</span><span class="p">,</span>
+    <span class="s">"效率提升10倍的秘密"</span><span class="p">,</span>
+    <span class="s">"一个人的无限可能"</span><span class="p">,</span>
+    <span class="c1"># ... 更多标题
+</span><span class="p">]</span>
+
+<span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">title</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">articles</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="sa">f</span><span class="s">"""生成一张小红书配图，主题是"</span><span class="si">{</span><span class="n">title</span><span class="si">}</span><span class="s">"，要求：
+    - 9:16竖版
+    - 温暖的配色
+    - 包含标题文字
+    - 简约现代风格
+    """</span>
+
+    <span class="n">subprocess</span><span class="p">.</span><span class="n">run</span><span class="p">([</span>
+        <span class="s">"python3"</span><span class="p">,</span> <span class="s">"scripts/generate_image.py"</span><span class="p">,</span>
+        <span class="s">"--prompt"</span><span class="p">,</span> <span class="n">prompt</span><span class="p">,</span>
+        <span class="s">"--filename"</span><span class="p">,</span> <span class="sa">f</span><span class="s">"social_</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s">.png"</span><span class="p">,</span>
+        <span class="s">"--resolution"</span><span class="p">,</span> <span class="s">"2K"</span>
+    <span class="p">])</span>
+
+    <span class="k">print</span><span class="p">(</span><span class="sa">f</span><span class="s">"√ 生成第</span><span class="si">{</span><span class="n">i</span><span class="si">}</span><span class="s">张配图"</span><span class="p">)</span>
+
+<span class="k">print</span><span class="p">(</span><span class="s">"🎉 批量生成完成！"</span><span class="p">)</span>
+</code></pre></div></div>
+<p><strong>效果：</strong></p>
+<ul>
+  <li>生成10张配图：约10分钟</li>
+  <li>成本：约2元（2K分辨率）</li>
+  <li>手动设计：需要5小时+，成本500元+</li>
+</ul>
+
+<p><strong>案例3：自动化Logo设计</strong></p>
+
+<p>场景：你需要为多个项目快速生成Logo方案。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建Logo生成脚本</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> generate_logos.sh <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+#!/bin/bash
+
+# 项目列表
+projects=(
+    "超级个体:蓝色:现代科技"
+    "知识管理:绿色:简约"
+    "效率工具:橙色:活力"
+)
+
+for project in "</span><span class="k">${</span><span class="nv">projects</span><span class="p">[@]</span><span class="k">}</span><span class="sh">"; do
+    IFS=':' read -r name color style &lt;&lt;&lt; "</span><span class="nv">$project</span><span class="sh">"
+
+    prompt="设计1个</span><span class="k">${</span><span class="nv">name</span><span class="k">}</span><span class="sh">的Logo，要求：
+    - 主色调：</span><span class="k">${</span><span class="nv">color</span><span class="k">}</span><span class="sh">
+    - 风格：</span><span class="k">${</span><span class="nv">style</span><span class="k">}</span><span class="sh">
+    - 简洁现代
+    - 适合用在社交媒体"
+
+    python3 scripts/generate_image.py </span><span class="se">\</span><span class="sh">
+        --prompt "</span><span class="nv">$prompt</span><span class="sh">" </span><span class="se">\</span><span class="sh">
+        --filename "logo_</span><span class="k">${</span><span class="nv">name</span><span class="k">}</span><span class="sh">.png"
+
+    echo "√ 生成 </span><span class="k">${</span><span class="nv">name</span><span class="k">}</span><span class="sh"> Logo"
+done
+</span><span class="no">EOF
+
+</span><span class="nb">chmod</span> +x generate_logos.sh
+./generate_logos.sh
+</code></pre></div></div>
+<h3 id="1418-常见问题">14.1.8 常见问题</h3>
+
+<p><strong>Q1：生成的图片不符合预期怎么办？</strong></p>
+
+<p>A：优化提示词，增加更多细节描述。可以尝试：</p>
+<ul>
+  <li>添加参考风格</li>
+  <li>明确指定元素</li>
+  <li>调整分辨率</li>
+  <li>多生成几次选最好的</li>
+</ul>
+
+<p><strong>Q2：如何控制成本？</strong></p>
+
+<p>A：</p>
+<ul>
+  <li>日常使用1K分辨率（约0.05元/张）</li>
+  <li>批量生成时使用脚本，避免重复生成</li>
+  <li>设置每日预算上限</li>
+  <li>使用中转API，成本更低</li>
+</ul>
+
+<p><strong>Q3：支持哪些图片格式？</strong></p>
+
+<p>A：目前支持PNG格式，这是最通用的格式。如需其他格式，可以使用转换工具：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 转换为JPG</span>
+convert output.png output.jpg
+
+<span class="c"># 转换为WebP（更小的文件）</span>
+convert output.png output.webp
+</code></pre></div></div>
+<p><strong>Q4：生成速度慢怎么办？</strong></p>
+
+<p>A：</p>
+<ul>
+  <li>检查网络连接</li>
+  <li>使用国内中转API</li>
+  <li>降低分辨率（1K最快）</li>
+  <li>避免高峰时段</li>
+</ul>
+
+<p><strong>Q5：如何集成到自动化工作流？</strong></p>
+
+<p>A：参考10.1.5的批量生成示例，或者在OpenClaw的自动化任务中调用：</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># 在OpenClaw的自动化脚本中
+</span><span class="kn">from</span> <span class="nn">skills.nano_banana_image_gen</span> <span class="kn">import</span> <span class="n">generate_image</span>
+
+<span class="c1"># 生成图片
+</span><span class="n">image_path</span> <span class="o">=</span> <span class="n">generate_image</span><span class="p">(</span>
+    <span class="n">prompt</span><span class="o">=</span><span class="s">"你的提示词"</span><span class="p">,</span>
+    <span class="n">filename</span><span class="o">=</span><span class="s">"output.png"</span><span class="p">,</span>
+    <span class="n">resolution</span><span class="o">=</span><span class="s">"1K"</span>
+<span class="p">)</span>
+
+<span class="k">print</span><span class="p">(</span><span class="sa">f</span><span class="s">"图片已生成：</span><span class="si">{</span><span class="n">image_path</span><span class="si">}</span><span class="s">"</span><span class="p">)</span>
+</code></pre></div></div>
+<h3 id="1419-进阶技巧">14.1.9 进阶技巧</h3>
+
+<p><strong>技巧1：使用两种API格式</strong></p>
+
+<p>Skill支持两种API格式，可以根据需求切换：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># OpenAI格式（兼容性好）</span>
+python3 scripts/generate_image.py <span class="se">\</span>
+    <span class="nt">--api-format</span> openai <span class="se">\</span>
+    <span class="nt">--prompt</span> <span class="s2">"你的提示词"</span>
+
+<span class="c"># Gemini格式（功能更强）</span>
+python3 scripts/generate_image.py <span class="se">\</span>
+    <span class="nt">--api-format</span> gemini <span class="se">\</span>
+    <span class="nt">--prompt</span> <span class="s2">"你的提示词"</span> <span class="se">\</span>
+    <span class="nt">--resolution</span> 2K
+</code></pre></div></div>
+<p><strong>技巧2：图片后处理</strong></p>
+
+<p>生成图片后，可以使用Python进行后处理：</p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kn">from</span> <span class="nn">PIL</span> <span class="kn">import</span> <span class="n">Image</span><span class="p">,</span> <span class="n">ImageDraw</span><span class="p">,</span> <span class="n">ImageFont</span>
+
+<span class="c1"># 打开生成的图片
+</span><span class="n">img</span> <span class="o">=</span> <span class="n">Image</span><span class="p">.</span><span class="nb">open</span><span class="p">(</span><span class="s">"output.png"</span><span class="p">)</span>
+
+<span class="c1"># 添加水印
+</span><span class="n">draw</span> <span class="o">=</span> <span class="n">ImageDraw</span><span class="p">.</span><span class="n">Draw</span><span class="p">(</span><span class="n">img</span><span class="p">)</span>
+<span class="n">font</span> <span class="o">=</span> <span class="n">ImageFont</span><span class="p">.</span><span class="n">truetype</span><span class="p">(</span><span class="s">"Arial.ttf"</span><span class="p">,</span> <span class="mi">36</span><span class="p">)</span>
+<span class="n">draw</span><span class="p">.</span><span class="n">text</span><span class="p">((</span><span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="s">"© 2026"</span><span class="p">,</span> <span class="n">fill</span><span class="o">=</span><span class="s">"white"</span><span class="p">,</span> <span class="n">font</span><span class="o">=</span><span class="n">font</span><span class="p">)</span>
+
+<span class="c1"># 调整大小
+</span><span class="n">img</span> <span class="o">=</span> <span class="n">img</span><span class="p">.</span><span class="n">resize</span><span class="p">((</span><span class="mi">800</span><span class="p">,</span> <span class="mi">600</span><span class="p">))</span>
+
+<span class="c1"># 保存
+</span><span class="n">img</span><span class="p">.</span><span class="n">save</span><span class="p">(</span><span class="s">"output_processed.png"</span><span class="p">)</span>
+</code></pre></div></div>
+<p><strong>技巧3：创建图片模板</strong></p>
+
+<div class="language-python highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1"># image_templates.py
+</span><span class="n">TEMPLATES</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s">"logo"</span><span class="p">:</span> <span class="s">"""设计1个{theme}Logo，要求：
+    - 形状：{shape}
+    - 颜色：{color}
+    - 风格：{style}
+    - 用途：{usage}"""</span><span class="p">,</span>
+
+    <span class="s">"whiteboard"</span><span class="p">:</span> <span class="s">"""生成一张白板图片，手写字体风格，内容是：
+    标题：{title}
+    {content}
+    用手写字体，添加箭头、框图等手绘元素"""</span><span class="p">,</span>
+
+    <span class="s">"social"</span><span class="p">:</span> <span class="s">"""生成一张{platform}配图，主题是{theme}，要求：
+    - 尺寸：{ratio}
+    - 配色：{color_scheme}
+    - 文字：{text}
+    - 风格：{style}"""</span>
+<span class="p">}</span>
+
+<span class="k">def</span> <span class="nf">generate_from_template</span><span class="p">(</span><span class="n">template_name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+    <span class="n">prompt</span> <span class="o">=</span> <span class="n">TEMPLATES</span><span class="p">[</span><span class="n">template_name</span><span class="p">].</span><span class="nb">format</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+    <span class="c1"># 调用生成函数
+</span>    <span class="k">return</span> <span class="n">generate_image</span><span class="p">(</span><span class="n">prompt</span><span class="p">)</span>
+
+<span class="c1"># 使用模板
+</span><span class="n">generate_from_template</span><span class="p">(</span>
+    <span class="s">"logo"</span><span class="p">,</span>
+    <span class="n">theme</span><span class="o">=</span><span class="s">"AI助手"</span><span class="p">,</span>
+    <span class="n">shape</span><span class="o">=</span><span class="s">"圆形"</span><span class="p">,</span>
+    <span class="n">color</span><span class="o">=</span><span class="s">"蓝色渐变"</span><span class="p">,</span>
+    <span class="n">style</span><span class="o">=</span><span class="s">"现代科技"</span><span class="p">,</span>
+    <span class="n">usage</span><span class="o">=</span><span class="s">"社交媒体"</span>
+<span class="p">)</span>
+</code></pre></div></div>
+<hr />
+
+<h2 id="notion数据同步封装">Notion数据同步封装</h2>
+
+<p>Notion是流行的知识管理工具，通过OpenClaw集成Notion API，可以实现自动化的数据同步和内容管理。</p>
+
+<p><img src="https://upload.maynor1024.live/file/1770869312061_image-20260212120817415.png" alt="Notion工作空间 - 知识管理和协作平台" /></p>
+
+<h3 id="1421-为什么要集成notion">14.2.1 为什么要集成Notion？</h3>
+
+<p><strong>应用场景：</strong></p>
+<ul>
+  <li>【说明】 自动创建笔记：OpenClaw处理的内容自动保存到Notion</li>
+  <li>【数据】 数据库同步：自动更新Notion数据库</li>
+  <li>📅 任务管理：自动创建和更新任务</li>
+  <li>🔄 双向同步：Notion和OpenClaw数据互通</li>
+</ul>
+
+<p><strong>效率提升：</strong></p>
+<ul>
+  <li>手动复制粘贴：5分钟/次</li>
+  <li>自动同步：5秒/次</li>
+  <li>效率提升：98%</li>
+</ul>
+
+<h3 id="1422-notion集成方案">14.2.2 Notion集成方案</h3>
+
+<p>由于 ClawHub 市场上目前没有现成的 Notion Skills，你可以通过以下方式集成 Notion：</p>
+
+<p><strong>方案1：使用 Notion API（推荐）</strong></p>
+
+<p>直接使用 Notion 官方 API 进行集成：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装 Notion SDK</span>
+npm <span class="nb">install</span> @notionhq/client
+
+<span class="c"># 或使用 Python SDK</span>
+pip <span class="nb">install </span>notion-client
+</code></pre></div></div>
+<p><strong>方案2：自定义 Skill</strong></p>
+
+<p>创建自己的 Notion Skill：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建 Skill 目录</span>
+<span class="nb">mkdir</span> <span class="nt">-p</span> ~/.openclaw/skills/my-notion-skill
+<span class="nb">cd</span> ~/.openclaw/skills/my-notion-skill
+
+<span class="c"># 创建 skill.json</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> skill.json <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+{
+  "name": "my-notion-skill",
+  "version": "1.0.0",
+  "description": "Custom Notion integration",
+  "main": "index.js"
+}
+</span><span class="no">EOF
+
+</span><span class="c"># 安装依赖</span>
+npm init <span class="nt">-y</span>
+npm <span class="nb">install</span> @notionhq/client
+</code></pre></div></div>
+<p><strong>方案3：使用 MCP 服务器</strong></p>
+
+<p>如果你使用的是支持 MCP (Model Context Protocol) 的版本，可以配置 Notion MCP 服务器：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"mcpServers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"notion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"command"</span><span class="p">:</span><span class="w"> </span><span class="s2">"npx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"args"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"-y"</span><span class="p">,</span><span class="w"> </span><span class="s2">"@modelcontextprotocol/server-notion"</span><span class="p">],</span><span class="w">
+      </span><span class="nl">"env"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"NOTION_API_KEY"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your-api-key"</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+<p>提示： <strong>注意</strong>：由于 ClawHub 市场的 Skills 在不断更新，建议：</p>
+<ol>
+  <li>访问 https://clawhub.com 查看最新可用的 Skills</li>
+  <li>使用 <code class="language-plaintext highlighter-rouge">npx clawhub@latest search notion</code> 搜索相关 Skills</li>
+  <li>如果没有现成的 Skill，可以自己创建或使用 API 直接集成</li>
+</ol>
+
+<h3 id="1423-notion-api-完整配置指南">14.2.3 Notion API 完整配置指南</h3>
+
+<p>要使用 Notion skill，您需要先进行一些设置。这个技能通过 Notion API 来管理页面、数据库和块。</p>
+
+<h4 id="步骤1创建-notion-integration">步骤1：创建 Notion Integration</h4>
+
+<ol>
+  <li><strong>访问集成页面</strong>
+    <ul>
+      <li>打开浏览器，访问 https://www.notion.so/my-integrations</li>
+      <li>使用你的 Notion 账号登录</li>
+    </ul>
+  </li>
+  <li><strong>创建新集成</strong>
+    <ul>
+      <li>点击页面右上角的 “+ New integration” 按钮</li>
+      <li>填写集成信息：
+        <ul>
+          <li><strong>Name</strong>：OpenClaw Integration（或你喜欢的名称）</li>
+          <li><strong>Associated workspace</strong>：选择你要使用的工作区</li>
+          <li><strong>Logo</strong>：可选，上传1个图标</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><strong>配置权限</strong>
+    <ul>
+      <li>在 “Capabilities” 部分，勾选以下权限：
+        <ul>
+          <li>√ <strong>Read content</strong>：读取页面和数据库内容</li>
+          <li>√ <strong>Update content</strong>：更新现有内容</li>
+          <li>√ <strong>Insert content</strong>：创建新页面和数据库条目</li>
+          <li>√ <strong>Read comments</strong>：读取评论（可选）</li>
+          <li>√ <strong>Insert comments</strong>：添加评论（可选）</li>
+        </ul>
+      </li>
+    </ul>
+  </li>
+  <li><strong>提交创建</strong>
+    <ul>
+      <li>点击 “Submit” 按钮</li>
+      <li>系统会生成1个 API 密钥（Secret）</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="步骤2获取并保存-api-key">步骤2：获取并保存 API Key</h4>
+
+<ol>
+  <li><strong>复制 API Key</strong>
+    <ul>
+      <li>在集成详情页面，找到 “Internal Integration Token”</li>
+      <li>点击 “Show” 按钮显示密钥</li>
+      <li>点击 “Copy” 按钮复制密钥</li>
+      <li>API 密钥格式通常是：<code class="language-plaintext highlighter-rouge">secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx</code></li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>保存 API Key 到配置文件</strong></p>
+
+    <p><strong>方式1：使用 OpenClaw 配置文件</strong></p>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 编辑 OpenClaw 配置</span>
+nano ~/.openclaw/openclaw.json
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<p>添加 Notion 配置：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"notion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-06-28"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>方式2：使用环境变量</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 添加到 ~/.bashrc 或 ~/.zshrc</span>
+<span class="nb">export </span><span class="nv">NOTION_API_KEY</span><span class="o">=</span><span class="s2">"secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span>
+<span class="nb">export </span><span class="nv">NOTION_VERSION</span><span class="o">=</span><span class="s2">"2022-06-28"</span>
+
+<span class="c"># 重新加载配置</span>
+<span class="nb">source</span> ~/.bashrc  <span class="c"># 或 source ~/.zshrc</span>
+</code></pre></div></div>
+
+<p><strong>方式3：使用独立配置文件</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建 Notion 配置文件</span>
+<span class="nb">mkdir</span> <span class="nt">-p</span> ~/.openclaw/config
+<span class="nb">cat</span> <span class="o">&gt;</span> ~/.openclaw/config/notion.json <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+{
+  "apiKey": "secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+  "version": "2022-06-28"
+}
+</span><span class="no">EOF
+
+</span><span class="c"># 设置文件权限（保护密钥安全）</span>
+<span class="nb">chmod </span>600 ~/.openclaw/config/notion.json
+</code></pre></div></div>
+
+<h4 id="步骤3分享页面数据库给-integration">步骤3：分享页面/数据库给 Integration</h4>
+
+<p>这是最关键的一步！即使有了 API Key，Integration 也只能访问明确分享给它的页面和数据库。</p>
+
+<p><strong>分享单个页面：</strong></p>
+
+<ol>
+  <li>打开你想要 OpenClaw 访问的 Notion 页面</li>
+  <li>点击页面右上角的 “Share” 按钮</li>
+  <li>在弹出的对话框中，点击 “Invite” 输入框</li>
+  <li>搜索你创建的集成名称（例如：OpenClaw Integration）</li>
+  <li>点击集成名称，然后点击 “Invite”</li>
+  <li>现在这个页面及其所有子页面都可以被 Integration 访问了</li>
+</ol>
+
+<p><strong>分享数据库：</strong></p>
+
+<ol>
+  <li>打开你的 Notion 数据库页面</li>
+  <li>点击右上角的 “…” 菜单</li>
+  <li>选择 “Connections” –&gt; “Connect to”</li>
+  <li>搜索并选择你的集成（OpenClaw Integration）</li>
+  <li>点击 “Confirm”</li>
+</ol>
+
+<p><strong>批量分享（推荐）：</strong></p>
+
+<p>如果你想让 OpenClaw 访问整个工作区：</p>
+
+<ol>
+  <li>在工作区的根页面（通常是 “Workspace” 页面）</li>
+  <li>点击 “Share” –&gt; 连接你的 Integration</li>
+  <li>这样所有子页面和数据库都会被自动分享</li>
+</ol>
+
+<h4 id="步骤4获取-database-id如需操作数据库">步骤4：获取 Database ID（如需操作数据库）</h4>
+
+<p>如果你要让 OpenClaw 操作特定的数据库，需要获取 Database ID。</p>
+
+<p><strong>方法1：从 URL 获取</strong></p>
+
+<ol>
+  <li>在浏览器中打开 Notion 数据库页面</li>
+  <li>复制浏览器地址栏的 URL</li>
+  <li>Database ID 是 URL 中的 32 位字符串</li>
+</ol>
+
+<p>示例 URL：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>https://www.notion.so/workspace/DatabaseName-1234567890abcdef1234567890abcdef?v=...
+                                                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                                 这部分就是 Database ID
+</code></pre></div></div>
+<p>去掉连字符后的格式：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+1234567890abcdef1234567890abcdef
+
+</code></pre></div></div>
+<p><strong>方法2：使用 Notion API 查询</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用 curl 查询所有可访问的数据库</span>
+curl <span class="nt">-X</span> POST https://api.notion.com/v1/search <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Notion-Version: 2022-06-28"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{
+    "filter": {
+      "property": "object",
+      "value": "database"
+    }
+  }'</span>
+</code></pre></div></div>
+<p><strong>保存 Database ID：</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 添加到 OpenClaw 配置</span>
+nano ~/.openclaw/openclaw.json
+</code></pre></div></div>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"notion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-06-28"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"notion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"databases"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234567890abcdef1234567890abcdef"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tasks"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abcdef1234567890abcdef1234567890"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"projects"</span><span class="p">:</span><span class="w"> </span><span class="s2">"567890abcdef1234567890abcdef1234"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"defaultDatabase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"notes"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="步骤5测试连接">步骤5：测试连接</h4>
+
+<p><strong>测试1：使用 curl 测试</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 设置变量</span>
+<span class="nv">NOTION_API_KEY</span><span class="o">=</span><span class="s2">"secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span>
+<span class="nv">NOTION_VERSION</span><span class="o">=</span><span class="s2">"2022-06-28"</span>
+
+<span class="c"># 测试 API 连接</span>
+curl <span class="nt">-X</span> GET https://api.notion.com/v1/users/me <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$NOTION_API_KEY</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Notion-Version: </span><span class="nv">$NOTION_VERSION</span><span class="s2">"</span>
+
+<span class="c"># 如果成功，会返回你的用户信息</span>
+</code></pre></div></div>
+<p><strong>测试2：查询数据库</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查询特定数据库</span>
+<span class="nv">DATABASE_ID</span><span class="o">=</span><span class="s2">"1234567890abcdef1234567890abcdef"</span>
+
+curl <span class="nt">-X</span> POST <span class="s2">"https://api.notion.com/v1/databases/</span><span class="nv">$DATABASE_ID</span><span class="s2">/query"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$NOTION_API_KEY</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Notion-Version: </span><span class="nv">$NOTION_VERSION</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{}'</span>
+
+<span class="c"># 如果成功，会返回数据库中的条目</span>
+</code></pre></div></div>
+<p><strong>测试3：创建页面</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 在数据库中创建1个测试页面</span>
+curl <span class="nt">-X</span> POST https://api.notion.com/v1/pages <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$NOTION_API_KEY</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Notion-Version: </span><span class="nv">$NOTION_VERSION</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{
+    "parent": {
+      "database_id": "'</span><span class="nv">$DATABASE_ID</span><span class="s1">'"
+    },
+    "properties": {
+      "Name": {
+        "title": [
+          {
+            "text": {
+              "content": "OpenClaw 测试页面"
+            }
+          }
+        ]
+      }
+    }
+  }'</span>
+
+<span class="c"># 如果成功，会返回新创建页面的信息</span>
+</code></pre></div></div>
+<p><strong>测试4：使用 OpenClaw 测试</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 如果安装了 Notion Skill</span>
+openclaw notion <span class="nb">test</span>
+
+<span class="c"># 或者直接在 OpenClaw 中测试</span>
+你：测试 Notion 连接
+
+OpenClaw：正在测试 Notion API 连接...
+
+√ API 连接成功！
+
+【数据】 连接信息：
+• API 版本：2022-06-28
+• 用户名：Your Name
+• 工作区：Your Workspace
+• 可访问页面：15个
+• 可访问数据库：3个
+
+【文件夹】 可用数据库：
+1. 笔记数据库 <span class="o">(</span>notes<span class="o">)</span>
+2. 任务数据库 <span class="o">(</span>tasks<span class="o">)</span>
+3. 项目数据库 <span class="o">(</span>projects<span class="o">)</span>
+
+√ Notion 集成配置完成！
+</code></pre></div></div>
+<h4 id="常见问题排查">常见问题排查</h4>
+
+<p><strong>问题1：API 调用返回 401 Unauthorized</strong></p>
+
+<p>原因：API Key 错误或未正确配置</p>
+
+<p>解决方案：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查 API Key 格式</span>
+<span class="nb">echo</span> <span class="nv">$NOTION_API_KEY</span>
+<span class="c"># 应该是：secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx</span>
+
+<span class="c"># 重新复制 API Key</span>
+<span class="c"># 访问 https://www.notion.so/my-integrations</span>
+<span class="c"># 重新复制密钥并更新配置</span>
+</code></pre></div></div>
+<p><strong>问题2：API 调用返回 404 Not Found</strong></p>
+
+<p>原因：页面或数据库未分享给 Integration</p>
+
+<p>解决方案：</p>
+<ol>
+  <li>确认页面/数据库已分享给 Integration</li>
+  <li>检查 Database ID 是否正确</li>
+  <li>确认 Integration 有访问权限</li>
+</ol>
+
+<p><strong>问题3：无法创建页面</strong></p>
+
+<p>原因：Integration 缺少 “Insert content” 权限</p>
+
+<p>解决方案：</p>
+<ol>
+  <li>访问 https://www.notion.so/my-integrations</li>
+  <li>选择你的 Integration</li>
+  <li>在 “Capabilities” 中勾选 “Insert content”</li>
+  <li>保存更改</li>
+</ol>
+
+<p><strong>问题4：Database ID 找不到</strong></p>
+
+<p>解决方案：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用 API 搜索所有数据库</span>
+curl <span class="nt">-X</span> POST https://api.notion.com/v1/search <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Authorization: Bearer </span><span class="nv">$NOTION_API_KEY</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Notion-Version: </span><span class="nv">$NOTION_VERSION</span><span class="s2">"</span> <span class="se">\</span>
+  <span class="nt">-H</span> <span class="s2">"Content-Type: application/json"</span> <span class="se">\</span>
+  <span class="nt">-d</span> <span class="s1">'{
+    "filter": {
+      "property": "object",
+      "value": "database"
+    }
+  }'</span> | jq <span class="s1">'.results[] | {id: .id, title: .title}'</span>
+</code></pre></div></div>
+<h4 id="安全建议">安全建议</h4>
+
+<p><strong>1. 保护 API Key</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 设置配置文件权限</span>
+<span class="nb">chmod </span>600 ~/.openclaw/config/notion.json
+
+<span class="c"># 不要将 API Key 提交到 Git</span>
+<span class="nb">echo</span> <span class="s2">"*.json"</span> <span class="o">&gt;&gt;</span> ~/.openclaw/.gitignore
+<span class="nb">echo</span> <span class="s2">"openclaw.json"</span> <span class="o">&gt;&gt;</span> ~/.gitignore
+</code></pre></div></div>
+<p><strong>2. 使用环境变量</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 在 ~/.bashrc 或 ~/.zshrc 中设置</span>
+<span class="nb">export </span><span class="nv">NOTION_API_KEY</span><span class="o">=</span><span class="s2">"secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span>
+
+<span class="c"># 在脚本中使用</span>
+<span class="nv">NOTION_API_KEY</span><span class="o">=</span><span class="s2">"</span><span class="k">${</span><span class="nv">NOTION_API_KEY</span><span class="k">}</span><span class="s2">"</span>
+</code></pre></div></div>
+<p><strong>3. 定期轮换密钥</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 每3-6个月更换一次 API Key</span>
+<span class="c"># 1. 在 Notion 中创建新的 Integration</span>
+<span class="c"># 2. 更新配置文件</span>
+<span class="c"># 3. 删除旧的 Integration</span>
+</code></pre></div></div>
+<p><strong>4. 最小权限原则</strong></p>
+<ul>
+  <li>只授予必要的权限</li>
+  <li>只分享需要访问的页面/数据库</li>
+  <li>定期审查 Integration 的访问权限</li>
+</ul>
+
+<h4 id="完整配置示例">完整配置示例</h4>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"notion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"secret_xxxxxxxxxxxxxxxxxxxxxxxxxxxxx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-06-28"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">30000</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"retries"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"notion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"databases"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"notes"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1234567890abcdef1234567890abcdef"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tasks"</span><span class="p">:</span><span class="w"> </span><span class="s2">"abcdef1234567890abcdef1234567890"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"projects"</span><span class="p">:</span><span class="w"> </span><span class="s2">"567890abcdef1234567890abcdef1234"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"meetings"</span><span class="p">:</span><span class="w"> </span><span class="s2">"890abcdef1234567890abcdef1234567"</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"defaultDatabase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"notes"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"autoSync"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"syncInterval"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"templates"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"note"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"Tags"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"学习笔记"</span><span class="p">],</span><span class="w">
+          </span><span class="nl">"Status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"草稿"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"task"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"Status"</span><span class="p">:</span><span class="w"> </span><span class="s2">"待办"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"Priority"</span><span class="p">:</span><span class="w"> </span><span class="s2">"中"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+<p>完成这些设置后，你就可以通过 OpenClaw 调用 Notion API 来创建、读取和更新 Notion 中的内容了！</p>
+
+<h3 id="1424-配置notion集成">14.2.4 配置Notion集成</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 编辑OpenClaw 配置</span>
+nano ~/.openclaw/openclaw.json
+</code></pre></div></div>
+<p>添加Notion配置：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"notion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"secret_xxxxxxxxxxxxx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"2022-06-28"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"notion"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"defaultDatabase"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your-database-id"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"autoSync"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"syncInterval"</span><span class="p">:</span><span class="w"> </span><span class="mi">300</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+<p><strong>配置说明：</strong></p>
+
+<table>
+  <thead>
+    <tr>
+      <th>参数</th>
+      <th>说明</th>
+      <th>示例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>apiKey</td>
+      <td>Notion API 密钥</td>
+      <td>secret_xxx</td>
+    </tr>
+    <tr>
+      <td>version</td>
+      <td>API版本</td>
+      <td>2022-06-28</td>
+    </tr>
+    <tr>
+      <td>defaultDatabase</td>
+      <td>默认数据库ID</td>
+      <td>32位字符串</td>
+    </tr>
+    <tr>
+      <td>autoSync</td>
+      <td>自动同步</td>
+      <td>true/false</td>
+    </tr>
+    <tr>
+      <td>syncInterval</td>
+      <td>同步间隔（秒）</td>
+      <td>300</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="1425-基础使用与实战案例">14.2.5 基础使用与实战案例</h3>
+
+<p><strong>示例1：自动创建笔记</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：把这篇文章保存到Notion
+
+标题：OpenClaw使用心得
+内容：
+今天学习了OpenClaw的API集成功能，
+主要收获有：
+
+1. 学会了配置Gemini API
+2. 成功生成了第一张AI图片
+3. 了解了Skills扩展机制
+
+OpenClaw：好的，正在保存到Notion...
+
+【说明】 【创建Notion页面】
+
+√ 页面创建成功！
+
+【文件】 页面信息：
+• 标题：OpenClaw使用心得
+• 创建时间：2026-02-12 10:30
+• 页面ID：abc123...
+• 链接：https://notion.so/abc123
+
+【数据】 内容统计：
+• 字数：120字
+• 段落：4段
+• 列表项：3项
+
+已自动添加：
+• 标签：#学习笔记 #OpenClaw
+• 分类：技术文档
+• 创建日期：2026-02-12
+
+🔗 在Notion中打开：
+https://notion.so/abc123
+
+</code></pre></div></div>
+<p><strong>示例2：批量导入文档</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：把这个文件夹里的所有Markdown文件导入到Notion
+
+文件夹：~/Documents/notes/
+
+OpenClaw：好的，正在扫描文件...
+
+【文件夹】 【批量导入Notion】
+
+【数据】 扫描结果：
+• 文件夹：~/Documents/notes/
+• 文件数量：15个
+• 总大小：2.5MB
+• 预计时间：2分钟
+
+⏳ 导入进度：
+
+[████████████████████] 100% (15/15)
+
+√ 导入完成！
+
+【数据】 导入统计：
+• 成功：15个
+• 失败：0个
+• 总耗时：1分45秒
+
+【文件夹】 Notion结构：
+笔记导入/
+├── 学习笔记/
+│ ├── 学习笔记.md
+│ └── 技术文档.md
+├── 项目管理/
+│ ├── 项目规划.md
+│ └── 会议记录.md
+└── 产品设计/
+└── 产品需求.md
+
+🔗 在Notion中查看：
+https://notion.so/workspace/notes-import
+
+</code></pre></div></div>
+<h3 id="1426-进阶技巧">14.2.6 进阶技巧</h3>
+
+<p><strong>技巧1：自定义模板</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建会议记录模板</span>
+openclaw notion template create <span class="s2">"meeting"</span> <span class="se">\</span>
+  <span class="nt">--title</span> <span class="s2">"会议记录-{date}"</span> <span class="se">\</span>
+  <span class="nt">--properties</span> <span class="s2">"主题,时间,参会人,内容,决策,任务"</span> <span class="se">\</span>
+  <span class="nt">--database</span> <span class="s2">"meetings-db-id"</span>
+
+<span class="c"># 使用模板</span>
+你：用会议模板创建今天的会议记录
+</code></pre></div></div>
+<p><strong>技巧2：自动化工作流</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 设置自动同步规则</span>
+openclaw config <span class="nb">set </span>notion.auto-rules <span class="s1">'{
+  "markdown-to-notion": {
+    "watch": "~/Documents/notes/",
+    "target": "notes-db-id",
+    "trigger": "file-save"
+  },
+  "task-sync": {
+    "watch": "~/Projects/tasks.md",
+    "target": "tasks-db-id",
+    "trigger": "file-change"
+  }
+}'</span>
+</code></pre></div></div>
+<p><strong>技巧3：双向同步</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 启用双向同步</span>
+openclaw config <span class="nb">set </span>notion.bidirectional <span class="nb">true</span>
+
+<span class="c"># Notion更新会自动同步到本地</span>
+<span class="c"># 本地更新会自动同步到Notion</span>
+</code></pre></div></div>
+<h3 id="1427-常见问题">14.2.7 常见问题</h3>
+
+<p><strong>Q1：API调用失败怎么办？</strong></p>
+
+<p>A：检查以下几点：</p>
+<ul>
+  <li>API Key是否正确</li>
+  <li>Integration是否已分享给页面</li>
+  <li>API版本是否匹配</li>
+  <li>网络连接是否正常</li>
+</ul>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 测试API连接</span>
+openclaw notion <span class="nb">test</span>
+
+<span class="c"># 查看错误日志</span>
+openclaw logs <span class="nt">--filter</span> notion
+</code></pre></div></div>
+<p><strong>Q2：如何处理大量数据？</strong></p>
+
+<p>A：使用批量操作和分页：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 批量导入（自动分批）</span>
+openclaw notion import ~/notes/ <span class="se">\</span>
+  <span class="nt">--batch-size</span> 10 <span class="se">\</span>
+  <span class="nt">--delay</span> 1000
+
+<span class="c"># 分页查询</span>
+openclaw notion query <span class="se">\</span>
+  <span class="nt">--database</span> <span class="s2">"db-id"</span> <span class="se">\</span>
+  <span class="nt">--page-size</span> 100
+</code></pre></div></div>
+<p><strong>Q3：如何避免重复创建？</strong></p>
+
+<p>A：使用唯一标识符：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置去重规则</span>
+openclaw config <span class="nb">set </span>notion.dedup <span class="s1">'{
+  "enabled": true,
+  "field": "title",
+  "action": "skip"
+}'</span>
+</code></pre></div></div>
+<h3 id="1428-效率提升数据">14.2.8 效率提升数据</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>任务类型</th>
+      <th>手动操作</th>
+      <th>自动化</th>
+      <th>节省时间</th>
+      <th>提升比例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>创建笔记</td>
+      <td>5分钟</td>
+      <td>5秒</td>
+      <td>4分55秒</td>
+      <td>98.3%</td>
+    </tr>
+    <tr>
+      <td>更新数据库</td>
+      <td>10分钟</td>
+      <td>10秒</td>
+      <td>9分50秒</td>
+      <td>98.3%</td>
+    </tr>
+    <tr>
+      <td>批量导入</td>
+      <td>60分钟</td>
+      <td>2分钟</td>
+      <td>58分钟</td>
+      <td>96.7%</td>
+    </tr>
+    <tr>
+      <td>会议记录</td>
+      <td>30分钟</td>
+      <td>1分钟</td>
+      <td>29分钟</td>
+      <td>96.7%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>成本参考：</strong></p>
+<ul>
+  <li>Notion API：免费（有速率限制）</li>
+  <li>OpenClaw Skills：免费</li>
+  <li>总成本：$0/月</li>
+</ul>
+
+<hr />
+
+<h2 id="视频生成服务">视频生成服务</h2>
+
+<p>AI视频生成是新兴的创意工具，可以将文字脚本自动转换为视频。</p>
+
+<h3 id="1431-为什么要集成视频服务">14.3.1 为什么要集成视频服务？</h3>
+
+<p><strong>应用场景：</strong></p>
+<ul>
+  <li>【脚本】 短视频创作：快速生成抖音、快手短视频</li>
+  <li>📺 长视频制作：B站、YouTube教程视频</li>
+  <li>【视频】 营销视频：产品介绍、广告宣传</li>
+  <li>🎞️ 教育视频：课程讲解、知识分享</li>
+</ul>
+
+<p><strong>效率提升：</strong></p>
+<ul>
+  <li>手动剪辑：2-4小时/视频</li>
+  <li>AI生成：10-30分钟/视频</li>
+  <li>效率提升：80-90%</li>
+</ul>
+
+<h3 id="1432-推荐的视频生成skills">14.3.2 推荐的视频生成Skills</h3>
+
+<p>根据ClawHub技能市场，以下是推荐的视频生成Skills：</p>
+
+<p><strong>1. video-agent - HeyGen视频生成</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装</span>
+npx clawhub@latest <span class="nb">install </span>video-agent
+
+<span class="c"># 功能</span>
+• 使用HeyGen API生成AI头像视频
+• 支持多种语言和音色
+• 专业级视频质量
+• 适合教程和营销视频
+</code></pre></div></div>
+<p><strong>2. sora-video-gen - OpenAI Sora</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装</span>
+npx clawhub@latest <span class="nb">install </span>sora-video-gen
+
+<span class="c"># 功能</span>
+• 使用OpenAI Sora API
+• 文本生成视频
+• 高质量视频输出
+• 创意视频制作
+</code></pre></div></div>
+<p><strong>3. veo3-video-gen - Google Veo</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装</span>
+npx clawhub@latest <span class="nb">install </span>veo3-video-gen
+
+<span class="c"># 功能</span>
+• 使用Google Veo 3.x
+• 生成和拼接短视频
+• 支持多种风格
+• 适合短视频创作
+</code></pre></div></div>
+<p><strong>4. tube-cog - YouTube内容创作</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装</span>
+npx clawhub@latest <span class="nb">install </span>tube-cog
+
+<span class="c"># 功能</span>
+• YouTube内容创作
+• 由CellCog提供支持
+• 完整视频制作流程
+• 自动化发布
+</code></pre></div></div>
+<p><strong>5. video-cog - 长篇视频制作</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装</span>
+npx clawhub@latest <span class="nb">install </span>video-cog
+
+<span class="c"># 功能</span>
+• 长篇AI视频制作
+• 多智能体协作
+• 专业级视频输出
+• 适合教程和课程
+</code></pre></div></div>
+<h3 id="1433-配置视频服务">14.3.3 配置视频服务</h3>
+
+<p><strong>配置HeyGen（推荐）：</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 编辑OpenClaw 配置</span>
+nano ~/.openclaw/openclaw.json
+</code></pre></div></div>
+<p>添加HeyGen配置：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"heygen"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your-heygen-api-key"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"baseUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.heygen.com/v1"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"video"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"defaultAvatar"</span><span class="p">:</span><span class="w"> </span><span class="s2">"avatar-id"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"defaultVoice"</span><span class="p">:</span><span class="w"> </span><span class="s2">"voice-id"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"quality"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mp4"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+<p><strong>获取HeyGen API Key：</strong></p>
+<ol>
+  <li>访问 https://www.heygen.com</li>
+  <li>注册并登录账号</li>
+  <li>进入 API Settings</li>
+  <li>创建并复制 API Key</li>
+</ol>
+
+<p><strong>成本参考：</strong></p>
+<ul>
+  <li>HeyGen：$0.5-2/分钟（根据质量）</li>
+  <li>Sora：$0.1-0.5/秒</li>
+  <li>Veo：$0.05-0.2/秒</li>
+</ul>
+
+<h3 id="1434-基础使用">14.3.4 基础使用</h3>
+
+<p><strong>示例1：生成AI头像视频</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：生成1个30秒的AI头像视频，内容是：
+
+主题：OpenClaw快速入门
+脚本：
+您好，我是OpenClaw AI助手。
+今天介绍如何快速上手OpenClaw。
+只需3步：安装、配置、使用。
+开始吧！
+
+要求：
+
+- 头像：专业男性
+- 音色：温和
+- 背景：科技感
+- 字幕：中文
+
+OpenClaw：好的，正在生成视频...
+
+【脚本】 【AI视频生成】OpenClaw快速入门
+
+【数据】 视频信息：
+• 时长：30秒
+• 分辨率：1080p
+• 格式：MP4
+• 大小：约15MB
+
+⏳ 生成进度：
+
+1. 脚本分析 [████████████████████] 100%
+2. 头像渲染 [████████████████████] 100%
+3. 语音合成 [████████████████████] 100%
+4. 视频合成 [████████████████████] 100%
+5. 字幕添加 [████████████████████] 100%
+
+√ 视频生成完成！
+
+📹 视频预览：
+[视频缩略图]
+
+【数据】 视频详情：
+• 头像：专业男性（ID: avatar-001）
+• 音色：温和男声（ID: voice-cn-male-01）
+• 背景：科技蓝色渐变
+• 字幕：中文，白色，底部居中
+
+【成本】 成本：
+• 生成费用：$1.00
+• 存储费用：$0.01
+• 总计：$1.01
+
+【文件夹】 文件已保存：
+• 视频文件：openclaw_intro.mp4
+• 字幕文件：openclaw_intro.srt
+• 脚本文件：openclaw_intro.txt
+
+🔗 在线预览：
+https://video.openclaw.com/abc123
+
+</code></pre></div></div>
+<p><strong>示例2：批量生成系列视频</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：批量生成OpenClaw教程系列视频，共5集
+
+第1集：什么是OpenClaw
+第2集：如何安装 OpenClaw
+第3集：基础配置教程
+第4集：Skills扩展使用
+第5集：实战案例分享
+
+OpenClaw：好的，正在批量生成...
+
+【脚本】 【批量视频生成】OpenClaw教程系列
+
+【数据】 任务信息：
+• 视频数量：5集
+• 每集时长：3-5分钟
+• 总时长：约20分钟
+• 预计时间：15分钟
+
+⏳ 生成进度：
+
+第1集：什么是OpenClaw
+[████████████████████] 100% √
+
+第2集：如何安装 OpenClaw
+[████████████████████] 100% √
+
+第3集：基础配置教程
+[████████████████████] 100% √
+
+第4集：Skills扩展使用
+[████████████████████] 100% √
+
+第5集：实战案例分享
+[████████████████████] 100% √
+
+√ 全部生成完成！
+
+【数据】 生成统计：
+• 成功：5集
+• 失败：0集
+• 总耗时：12分30秒
+• 总大小：150MB
+
+【文件夹】 文件列表：
+
+1. √ 01\_什么是OpenClaw.mp4 (30MB)
+2. √ 02\_如何安装 OpenClaw.mp4 (28MB)
+3. √ 03\_基础配置教程.mp4 (32MB)
+4. √ 04_Skills扩展使用.mp4 (35MB)
+5. √ 05\_实战案例分享.mp4 (25MB)
+
+【成本】 总成本：
+• 生成费用：$15.00
+• 存储费用：$0.15
+• 总计：$15.15
+
+【包】 已打包：
+• OpenClaw教程系列.zip (150MB)
+
+🔗 下载链接：
+https://video.openclaw.com/series/abc123
+
+</code></pre></div></div>
+<h3 id="1435-实战案例">14.3.5 实战案例</h3>
+
+<p><strong>案例1：自动化短视频创作</strong></p>
+
+<p>场景：每天自动生成一条知识分享短视频。</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建自动化脚本</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> daily_video.sh <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+#!/bin/bash
+
+# 获取今日主题
+topic=</span><span class="si">$(</span>openclaw ask <span class="s2">"推荐1个适合短视频的技术主题"</span><span class="si">)</span><span class="sh">
+
+# 生成脚本
+script=</span><span class="si">$(</span>openclaw ask <span class="s2">"为主题'</span><span class="k">${</span><span class="nv">topic</span><span class="k">}</span><span class="s2">'生成60秒短视频脚本"</span><span class="si">)</span><span class="sh">
+
+# 生成视频
+openclaw video generate </span><span class="se">\</span><span class="sh">
+  --script "</span><span class="nv">$script</span><span class="sh">" </span><span class="se">\</span><span class="sh">
+  --duration 60 </span><span class="se">\</span><span class="sh">
+  --avatar "professional-male" </span><span class="se">\</span><span class="sh">
+  --voice "cn-male-01" </span><span class="se">\</span><span class="sh">
+  --output "daily_</span><span class="si">$(</span><span class="nb">date</span> +%Y%m%d<span class="si">)</span><span class="sh">.mp4"
+
+echo "√ 今日视频生成完成：</span><span class="k">${</span><span class="nv">topic</span><span class="k">}</span><span class="sh">"
+</span><span class="no">EOF
+
+</span><span class="nb">chmod</span> +x daily_video.sh
+
+<span class="c"># 设置定时任务（每天早上9点）</span>
+openclaw schedule add <span class="s2">"daily-video"</span> <span class="se">\</span>
+  <span class="nt">--time</span> <span class="s2">"09:00"</span> <span class="se">\</span>
+  <span class="nt">--command</span> <span class="s2">"./daily_video.sh"</span>
+</code></pre></div></div>
+<p><strong>案例2：产品介绍视频生成</strong></p>
+
+<p>场景：为新产品快速生成多语言介绍视频。</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：为OpenClaw生成产品介绍视频，需要中英日3个版本
+
+产品特点：
+
+1. 本地部署，保护隐私
+2. 文件访问，智能搜索
+3. Skills扩展，无限可能
+4. 多平台支持，随时随地
+
+OpenClaw：好的，正在生成多语言版本...
+
+【脚本】 【多语言视频生成】
+
+【数据】 任务信息：
+• 语言版本：3个（中文、英文、日文）
+• 视频时长：每个2分钟
+• 预计时间：10分钟
+
+⏳ 生成进度：
+
+中文版本：
+[████████████████████] 100% √
+
+英文版本：
+[████████████████████] 100% √
+
+日文版本：
+[████████████████████] 100% √
+
+√ 全部生成完成！
+
+【文件夹】 文件列表：
+
+1. √ OpenClaw_Intro_CN.mp4 (40MB)
+2. √ OpenClaw_Intro_EN.mp4 (38MB)
+3. √ OpenClaw_Intro_JP.mp4 (39MB)
+
+【成本】 总成本：$6.00
+
+🔗 在线预览：
+• 中文：https://video.openclaw.com/cn/abc123
+• 英文：https://video.openclaw.com/en/abc123
+• 日文：https://video.openclaw.com/jp/abc123
+
+</code></pre></div></div>
+<h3 id="1436-进阶技巧">14.3.6 进阶技巧</h3>
+
+<p><strong>技巧1：自定义头像</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 上传自定义头像照片</span>
+openclaw video avatar upload <span class="se">\</span>
+  <span class="nt">--photo</span> <span class="s2">"my_photo.jpg"</span> <span class="se">\</span>
+  <span class="nt">--name</span> <span class="s2">"my-avatar"</span>
+
+<span class="c"># 使用自定义头像</span>
+openclaw video generate <span class="se">\</span>
+  <span class="nt">--avatar</span> <span class="s2">"my-avatar"</span> <span class="se">\</span>
+  <span class="nt">--script</span> <span class="s2">"你的脚本"</span>
+</code></pre></div></div>
+<p><strong>技巧2：视频后期处理</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 添加片头片尾</span>
+openclaw video edit <span class="se">\</span>
+  <span class="nt">--input</span> <span class="s2">"video.mp4"</span> <span class="se">\</span>
+  <span class="nt">--intro</span> <span class="s2">"intro.mp4"</span> <span class="se">\</span>
+  <span class="nt">--outro</span> <span class="s2">"outro.mp4"</span> <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"final.mp4"</span>
+
+<span class="c"># 添加背景音乐</span>
+openclaw video edit <span class="se">\</span>
+  <span class="nt">--input</span> <span class="s2">"video.mp4"</span> <span class="se">\</span>
+  <span class="nt">--bgm</span> <span class="s2">"music.mp3"</span> <span class="se">\</span>
+  <span class="nt">--volume</span> 0.3 <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"with_music.mp4"</span>
+</code></pre></div></div>
+<p><strong>技巧3：批量处理优化</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 并行生成多个视频</span>
+openclaw video batch <span class="se">\</span>
+  <span class="nt">--scripts</span> <span class="s2">"scripts/*.txt"</span> <span class="se">\</span>
+  <span class="nt">--parallel</span> 3 <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"videos/"</span>
+</code></pre></div></div>
+<h3 id="1437-常见问题">14.3.7 常见问题</h3>
+
+<p><strong>Q1：视频生成失败怎么办？</strong></p>
+
+<p>A：检查以下几点：</p>
+<ul>
+  <li>API Key是否正确</li>
+  <li>账户余额是否充足</li>
+  <li>脚本是否符合要求</li>
+  <li>网络连接是否稳定</li>
+</ul>
+
+<p><strong>Q2：如何提高视频质量？</strong></p>
+
+<p>A：</p>
+<ul>
+  <li>使用高质量模式</li>
+  <li>优化脚本内容</li>
+  <li>选择合适的头像和音色</li>
+  <li>添加背景音乐和特效</li>
+</ul>
+
+<p><strong>Q3：如何控制成本？</strong></p>
+
+<p>A：</p>
+<ul>
+  <li>使用标准质量模式</li>
+  <li>批量生成享受折扣</li>
+  <li>复用头像和音色</li>
+  <li>合理规划视频时长</li>
+</ul>
+
+<h3 id="1438-效率提升数据">14.3.8 效率提升数据</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>任务类型</th>
+      <th>手动制作</th>
+      <th>AI生成</th>
+      <th>节省时间</th>
+      <th>提升比例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>短视频（1分钟）</td>
+      <td>120分钟</td>
+      <td>10分钟</td>
+      <td>110分钟</td>
+      <td>91.7%</td>
+    </tr>
+    <tr>
+      <td>中视频（5分钟）</td>
+      <td>300分钟</td>
+      <td>30分钟</td>
+      <td>270分钟</td>
+      <td>90.0%</td>
+    </tr>
+    <tr>
+      <td>长视频（15分钟）</td>
+      <td>600分钟</td>
+      <td>60分钟</td>
+      <td>540分钟</td>
+      <td>90.0%</td>
+    </tr>
+    <tr>
+      <td>批量生成（5个）</td>
+      <td>1500分钟</td>
+      <td>120分钟</td>
+      <td>1380分钟</td>
+      <td>92.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>成本对比：</strong></p>
+<ul>
+  <li>人工制作：$50-200/分钟</li>
+  <li>AI生成：$0.5-2/分钟</li>
+  <li>成本节省：95-99%</li>
+</ul>
+
+<hr />
+
+<h2 id="语音合成接入">语音合成接入</h2>
+
+<p>将文字转换为语音，适用于有声读物、视频配音、语音助手等场景。</p>
+
+<h3 id="1441-为什么要集成语音服务">14.4.1 为什么要集成语音服务？</h3>
+
+<p><strong>应用场景：</strong></p>
+<ul>
+  <li>【文档】 有声读物：将文章、书籍转换为音频</li>
+  <li>🎙️ 视频配音：为视频添加专业配音</li>
+  <li>🔊 语音助手：实现语音交互功能</li>
+  <li>📻 播客制作：快速生成播客内容</li>
+</ul>
+
+<p><strong>效率提升：</strong></p>
+<ul>
+  <li>人工录音：30-60分钟/千字</li>
+  <li>AI合成：1-2分钟/千字</li>
+  <li>效率提升：95-98%</li>
+</ul>
+
+<h3 id="1442-推荐的语音合成skills">14.4.2 推荐的语音合成Skills</h3>
+
+<p>根据ClawHub技能市场，以下是推荐的语音合成Skills：</p>
+
+<p><strong>1. elevenlabs - 顶级语音合成</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装</span>
+npx clawhub@latest <span class="nb">install </span>elevenlabs
+
+<span class="c"># 功能</span>
+• 超自然的语音质量
+• 支持多种语言和音色
+• 情感表达丰富
+• 适合专业配音
+</code></pre></div></div>
+<p><strong>2. azure-tts - 微软语音服务</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装</span>
+npx clawhub@latest <span class="nb">install </span>azure-tts
+
+<span class="c"># 功能</span>
+• 支持140+语言
+• 神经网络语音
+• 高质量输出
+• 企业级稳定性
+</code></pre></div></div>
+<p><strong>3. google-tts - Google语音</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装</span>
+npx clawhub@latest <span class="nb">install </span>google-tts
+
+<span class="c"># 功能</span>
+• WaveNet技术
+• 自然流畅
+• 多语言支持
+• 性价比高
+</code></pre></div></div>
+<p><strong>4. openai-tts - OpenAI语音</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装</span>
+npx clawhub@latest <span class="nb">install </span>openai-tts
+
+<span class="c"># 功能</span>
+• 使用OpenAI TTS API
+• 6种高质量音色
+• 支持多种语言
+• 简单易用
+</code></pre></div></div>
+<h3 id="1443-支持的语音服务对比">14.4.3 支持的语音服务对比</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>服务</th>
+      <th>特点</th>
+      <th>成本</th>
+      <th>音质</th>
+      <th>语言支持</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>ElevenLabs</td>
+      <td>最自然</td>
+      <td>高</td>
+      <td>★★★★★</td>
+      <td>29种</td>
+    </tr>
+    <tr>
+      <td>Azure TTS</td>
+      <td>企业级</td>
+      <td>中</td>
+      <td>★★★★★</td>
+      <td>140+种</td>
+    </tr>
+    <tr>
+      <td>Google TTS</td>
+      <td>性价比高</td>
+      <td>中</td>
+      <td>★★★★</td>
+      <td>100+种</td>
+    </tr>
+    <tr>
+      <td>OpenAI TTS</td>
+      <td>简单易用</td>
+      <td>低</td>
+      <td>★★★★</td>
+      <td>50+种</td>
+    </tr>
+    <tr>
+      <td>讯飞语音</td>
+      <td>中文好</td>
+      <td>低</td>
+      <td>★★★★</td>
+      <td>中文为主</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="1444-配置语音服务">14.4.4 配置语音服务</h3>
+
+<p><strong>配置ElevenLabs（推荐）：</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 编辑OpenClaw 配置</span>
+nano ~/.openclaw/openclaw.json
+</code></pre></div></div>
+<p>添加ElevenLabs配置：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"api"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"elevenlabs"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your-elevenlabs-api-key"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"baseUrl"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://api.elevenlabs.io/v1"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">},</span><span class="w">
+  </span><span class="nl">"tts"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"defaultVoice"</span><span class="p">:</span><span class="w"> </span><span class="s2">"voice-id"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"defaultModel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"eleven_multilingual_v2"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"quality"</span><span class="p">:</span><span class="w"> </span><span class="s2">"high"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mp3"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+<p><strong>获取ElevenLabs API Key：</strong></p>
+<ol>
+  <li>访问 https://elevenlabs.io</li>
+  <li>注册并登录账号</li>
+  <li>进入 Profile –&gt; API Keys</li>
+  <li>创建并复制 API Key</li>
+</ol>
+
+<p><strong>成本参考：</strong></p>
+<ul>
+  <li>ElevenLabs：$0.30/千字符</li>
+  <li>Azure TTS：$0.016/千字符</li>
+  <li>Google TTS：$0.016/千字符</li>
+  <li>OpenAI TTS：$0.015/千字符</li>
+</ul>
+
+<h3 id="1445-基础使用">14.4.5 基础使用</h3>
+
+<p><strong>示例1：文本转语音</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：把这段文字转换为语音：
+
+OpenClaw是1个开源的AI助手框架，
+它可以访问本地文件，操作系统应用，
+扩展各种功能，让AI真正成为你的助手。
+
+要求：
+
+- 音色：专业男声
+- 语速：正常
+- 格式：MP3
+- 质量：高清
+
+OpenClaw：好的，正在转换...
+
+🔊 【文本转语音】
+
+【说明】 文本信息：
+• 字数：52字
+• 语言：中文
+• 预计时长：约15秒
+
+⏳ 转换进度：
+
+1. 文本分析 [████████████████████] 100%
+2. 语音合成 [████████████████████] 100%
+3. 音频处理 [████████████████████] 100%
+4. 格式转换 [████████████████████] 100%
+
+√ 转换完成！
+
+🎵 音频信息：
+• 时长：15秒
+• 格式：MP3
+• 比特率：192kbps
+• 大小：360KB
+
+【数据】 音频详情：
+• 音色：专业男声（ID: voice-cn-male-01）
+• 语速：正常（1.0x）
+• 音量：标准（0dB）
+• 质量：高清
+
+【成本】 成本：
+• 转换费用：$0.02
+• 存储费用：$0.001
+• 总计：$0.021
+
+【文件夹】 文件已保存：
+• 音频文件：openclaw_intro.mp3
+• 文本文件：openclaw_intro.txt
+
+🔗 在线试听：
+https://audio.openclaw.com/abc123
+
+</code></pre></div></div>
+<p><strong>示例2：批量转换文章</strong></p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：把这个文件夹里的所有文章都转换为音频
+
+文件夹：~/Documents/articles/
+
+OpenClaw：好的，正在扫描文件...
+
+🔊 【批量文本转语音】
+
+【数据】 扫描结果：
+• 文件夹：~/Documents/articles/
+• 文件数量：10篇
+• 总字数：25,000字
+• 预计时长：约50分钟
+• 预计时间：5分钟
+
+⏳ 转换进度：
+
+[████████████████████] 100% (10/10)
+
+√ 全部转换完成！
+
+【数据】 转换统计：
+• 成功：10篇
+• 失败：0篇
+• 总耗时：4分30秒
+• 总时长：48分钟
+• 总大小：115MB
+
+【文件夹】 文件列表：
+
+1. √ AI时代的超级个体.mp3 (12MB, 5分钟)
+2. √ 效率提升10倍的秘密.mp3 (10MB, 4分钟)
+3. √ 一个人的无限可能.mp3 (15MB, 6分钟)
+4. √ 知识管理系统搭建.mp3 (11MB, 4.5分钟)
+5. √ 自动化工作流设计.mp3 (13MB, 5.5分钟)
+   ... (共10个)
+
+【成本】 总成本：
+• 转换费用：$7.50
+• 存储费用：$0.12
+• 总计：$7.62
+
+【包】 已打包：
+• 有声文章合集.zip (115MB)
+
+🔗 下载链接：
+https://audio.openclaw.com/batch/abc123
+
+</code></pre></div></div>
+<h3 id="1446-实战案例">14.4.6 实战案例</h3>
+
+<p><strong>案例1：自动化有声读物制作</strong></p>
+
+<p>场景：将电子书自动转换为有声读物。</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：把这本电子书转换为有声读物
+
+文件：OpenClaw完全指南.pdf
+要求：
+
+- 分章节转换
+- 每章单独文件
+- 添加章节标题语音
+- 生成播放列表
+
+OpenClaw：好的，正在处理...
+
+【文档】 【有声读物制作】
+
+📖 电子书信息：
+• 书名：OpenClaw完全指南
+• 章节数：16章
+• 总字数：80,000字
+• 预计时长：约3小时
+
+⏳ 处理进度：
+
+1. PDF文本提取 [████████████████████] 100%
+2. 章节分割 [████████████████████] 100%
+3. 语音合成 [████████████████████] 100%
+4. 音频处理 [████████████████████] 100%
+5. 播放列表生成 [████████████████████] 100%
+
+√ 制作完成！
+
+【文件夹】 文件结构：
+OpenClaw完全指南*有声版/
+├── 00*书名和前言.mp3 (5分钟)
+├── 01*第1章\_OpenClaw简介.mp3 (10分钟)
+├── 02*第2章*快速开始.mp3 (12分钟)
+├── 03*第3章\_基础配置.mp3 (15分钟)
+... (共17个文件)
+├── playlist.m3u (播放列表)
+└── metadata.json (元数据)
+
+【数据】 制作统计：
+• 总时长：3小时5分钟
+• 总大小：450MB
+• 音频格式：MP3 192kbps
+• 章节数：16章 + 前言
+
+【成本】 总成本：$24.00
+
+【包】 已打包：
+• OpenClaw完全指南\_有声版.zip (450MB)
+
+🔗 下载链接：
+https://audio.openclaw.com/audiobook/abc123
+
+</code></pre></div></div>
+<p><strong>案例2：多语言配音生成</strong></p>
+
+<p>场景：为产品介绍视频生成多语言配音。</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+你：为这个视频脚本生成中英日三种语言的配音
+
+脚本：
+OpenClaw是1个开源的AI助手框架。
+它可以访问本地文件，操作系统应用。
+让AI真正成为你的超级助手。
+
+OpenClaw：好的，正在生成多语言配音...
+
+🎙️ 【多语言配音生成】
+
+【数据】 任务信息：
+• 语言版本：3个（中文、英文、日文）
+• 脚本字数：52字
+• 预计时长：每个约15秒
+
+⏳ 生成进度：
+
+中文配音：
+[████████████████████] 100% √
+
+英文配音：
+[████████████████████] 100% √
+
+日文配音：
+[████████████████████] 100% √
+
+√ 全部生成完成！
+
+【文件夹】 文件列表：
+
+1. √ openclaw_intro_cn.mp3 (360KB, 15秒)
+2. √ openclaw_intro_en.mp3 (380KB, 16秒)
+3. √ openclaw_intro_jp.mp3 (370KB, 15秒)
+
+【数据】 配音详情：
+• 中文：专业男声，语速正常
+• 英文：美式男声，语速正常
+• 日文：标准男声，语速正常
+
+【成本】 总成本：$0.06
+
+🔗 在线试听：
+• 中文：https://audio.openclaw.com/cn/abc123
+• 英文：https://audio.openclaw.com/en/abc123
+• 日文：https://audio.openclaw.com/jp/abc123
+
+</code></pre></div></div>
+<h3 id="1447-进阶技巧">14.4.7 进阶技巧</h3>
+
+<p><strong>技巧1：自定义音色</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 克隆自己的声音（ElevenLabs）</span>
+openclaw tts voice clone <span class="se">\</span>
+  <span class="nt">--samples</span> <span class="s2">"voice_samples/*.mp3"</span> <span class="se">\</span>
+  <span class="nt">--name</span> <span class="s2">"my-voice"</span>
+
+<span class="c"># 使用自定义音色</span>
+openclaw tts generate <span class="se">\</span>
+  <span class="nt">--text</span> <span class="s2">"你的文本"</span> <span class="se">\</span>
+  <span class="nt">--voice</span> <span class="s2">"my-voice"</span> <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"output.mp3"</span>
+</code></pre></div></div>
+<p><strong>技巧2：情感控制</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 添加情感标记</span>
+openclaw tts generate <span class="se">\</span>
+  <span class="nt">--text</span> <span class="s2">"这真是太棒了！[excited]"</span> <span class="se">\</span>
+  <span class="nt">--voice</span> <span class="s2">"voice-id"</span> <span class="se">\</span>
+  <span class="nt">--emotion</span> <span class="s2">"excited"</span> <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"excited.mp3"</span>
+</code></pre></div></div>
+<p><strong>技巧3：语速和音调调整</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 调整语速和音调</span>
+openclaw tts generate <span class="se">\</span>
+  <span class="nt">--text</span> <span class="s2">"你的文本"</span> <span class="se">\</span>
+  <span class="nt">--voice</span> <span class="s2">"voice-id"</span> <span class="se">\</span>
+  <span class="nt">--speed</span> 1.2 <span class="se">\</span>
+  <span class="nt">--pitch</span> 1.1 <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"adjusted.mp3"</span>
+</code></pre></div></div>
+<p><strong>技巧4：批量处理优化</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 并行转换多个文件</span>
+openclaw tts batch <span class="se">\</span>
+  <span class="nt">--input</span> <span class="s2">"texts/*.txt"</span> <span class="se">\</span>
+  <span class="nt">--voice</span> <span class="s2">"voice-id"</span> <span class="se">\</span>
+  <span class="nt">--parallel</span> 5 <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"audios/"</span>
+</code></pre></div></div>
+<h3 id="1448-常见问题">14.4.8 常见问题</h3>
+
+<p><strong>Q1：语音听起来不自然怎么办？</strong></p>
+
+<p>A：</p>
+<ul>
+  <li>使用更高质量的模型</li>
+  <li>优化文本标点符号</li>
+  <li>调整语速和音调</li>
+  <li>尝试不同的音色</li>
+</ul>
+
+<p><strong>Q2：如何处理长文本？</strong></p>
+
+<p>A：</p>
+<ul>
+  <li>自动分段处理</li>
+  <li>使用流式合成</li>
+  <li>批量转换后合并</li>
+</ul>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 长文本自动分段</span>
+openclaw tts generate <span class="se">\</span>
+  <span class="nt">--text-file</span> <span class="s2">"long_article.txt"</span> <span class="se">\</span>
+  <span class="nt">--auto-split</span> <span class="nb">true</span> <span class="se">\</span>
+  <span class="nt">--max-length</span> 5000 <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"output.mp3"</span>
+</code></pre></div></div>
+<p><strong>Q3：如何控制成本？</strong></p>
+
+<p>A：</p>
+<ul>
+  <li>选择性价比高的服务</li>
+  <li>批量处理享受折扣</li>
+  <li>复用常用音色</li>
+  <li>合理控制音频质量</li>
+</ul>
+
+<p><strong>Q4：支持哪些音频格式？</strong></p>
+
+<p>A：支持多种格式：</p>
+<ul>
+  <li>MP3：通用格式，文件小</li>
+  <li>WAV：无损格式，质量高</li>
+  <li>OGG：开源格式，压缩好</li>
+  <li>AAC：高质量，文件小</li>
+</ul>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 指定输出格式</span>
+openclaw tts generate <span class="se">\</span>
+  <span class="nt">--text</span> <span class="s2">"你的文本"</span> <span class="se">\</span>
+  <span class="nt">--format</span> <span class="s2">"wav"</span> <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"output.wav"</span>
+</code></pre></div></div>
+<h3 id="1449-效率提升数据">14.4.9 效率提升数据</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>任务类型</th>
+      <th>人工录音</th>
+      <th>AI合成</th>
+      <th>节省时间</th>
+      <th>提升比例</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>短文本（100字）</td>
+      <td>10分钟</td>
+      <td>30秒</td>
+      <td>9.5分钟</td>
+      <td>95.0%</td>
+    </tr>
+    <tr>
+      <td>中文本（1000字）</td>
+      <td>60分钟</td>
+      <td>2分钟</td>
+      <td>58分钟</td>
+      <td>96.7%</td>
+    </tr>
+    <tr>
+      <td>长文本（10000字）</td>
+      <td>600分钟</td>
+      <td>15分钟</td>
+      <td>585分钟</td>
+      <td>97.5%</td>
+    </tr>
+    <tr>
+      <td>批量转换（10篇）</td>
+      <td>6000分钟</td>
+      <td>120分钟</td>
+      <td>5880分钟</td>
+      <td>98.0%</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>成本对比：</strong></p>
+<ul>
+  <li>人工录音：$50-200/千字</li>
+  <li>AI合成：$0.015-0.30/千字</li>
+  <li>成本节省：99%+</li>
+</ul>
+
+<p><strong>质量对比：</strong></p>
+<ul>
+  <li>人工录音：★★★★★（最自然，但成本高）</li>
+  <li>AI合成（高端）：★★★★★（接近人工，成本低）</li>
+  <li>AI合成（标准）：★★★★（质量好，性价比高）</li>
+</ul>
+
+<hr />
+
+<h2 id="包-本章skills完整安装指南">【包】 本章Skills完整安装指南</h2>
+
+<h3 id="-重要说明">！ 重要说明</h3>
+
+<p>在安装 Skills 之前，请注意：</p>
+
+<ol>
+  <li><strong>验证 Skill 是否存在</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 搜索 Skill</span>
+npx clawhub@latest search &lt;skill-name&gt;
+   
+<span class="c"># 查看 Skill 详情</span>
+npx clawhub@latest info &lt;skill-name&gt;
+</code></pre></div>    </div>
+  </li>
+  <li><strong>ClawHub 市场动态变化</strong>
+    <ul>
+      <li>Skills 可能被移除、更名或更新</li>
+      <li>本文档中的某些 Skills 可能不存在</li>
+      <li>建议访问 https://clawhub.com 查看最新列表</li>
+    </ul>
+  </li>
+  <li><strong>替代方案</strong>
+    <ul>
+      <li>如果 Skill 不存在，可以使用服务的官方 API</li>
+      <li>可以自己创建自定义 Skill</li>
+      <li>可以在 GitHub 搜索社区贡献的 Skills</li>
+    </ul>
+  </li>
+  <li><strong>安全提示</strong>
+    <ul>
+      <li>只安装来自可信来源的 Skills</li>
+      <li>查看 Skill 的源代码和评价</li>
+      <li>注意保护 API 密钥等敏感信息</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="安装所有api集成skills">安装所有API集成Skills</h3>
+
+<p><strong>方式1：使用提供的批量安装脚本（推荐）</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 下载并运行批量安装脚本</span>
+curl <span class="nt">-O</span> https://raw.githubusercontent.com/xianyu110/awesome-openclaw-tutorial/main/scripts/install_api_skills.sh
+<span class="nb">chmod</span> +x install_api_skills.sh
+
+<span class="c"># 查看使用帮助</span>
+./install_api_skills.sh <span class="nt">--help</span>
+
+<span class="c"># 安装特定场景的Skills</span>
+./install_api_skills.sh content    <span class="c"># 内容创作者</span>
+./install_api_skills.sh video      <span class="c"># 视频UP主</span>
+./install_api_skills.sh knowledge  <span class="c"># 知识工作者</span>
+./install_api_skills.sh marketing  <span class="c"># 营销人员</span>
+./install_api_skills.sh education  <span class="c"># 教育工作者</span>
+
+<span class="c"># 安装所有Skills</span>
+./install_api_skills.sh all
+</code></pre></div></div>
+<p><strong>方式2：手动逐个安装</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># AI绘图服务 Skills（需要先验证是否存在）</span>
+<span class="c"># 使用前建议先搜索：npx clawhub@latest search &lt;skill-name&gt;</span>
+npx clawhub@latest <span class="nb">install </span>fal-ai
+npx clawhub@latest <span class="nb">install </span>nvidia-image-gen
+npx clawhub@latest <span class="nb">install </span>pollinations
+npx clawhub@latest <span class="nb">install </span>venice-ai
+npx clawhub@latest <span class="nb">install </span>recraft
+
+<span class="c"># Notion集成（目前ClawHub可能没有现成的Skill）</span>
+<span class="c"># 建议使用 Notion API 直接集成或自定义 Skill</span>
+
+<span class="c"># 视频生成服务 Skills</span>
+npx clawhub@latest <span class="nb">install </span>video-agent
+npx clawhub@latest <span class="nb">install </span>sora-video-gen
+npx clawhub@latest <span class="nb">install </span>veo3-video-gen
+npx clawhub@latest <span class="nb">install </span>tube-cog
+npx clawhub@latest <span class="nb">install </span>video-cog
+
+<span class="c"># 语音合成服务 Skills</span>
+npx clawhub@latest <span class="nb">install </span>elevenlabs
+npx clawhub@latest <span class="nb">install </span>azure-tts
+npx clawhub@latest <span class="nb">install </span>google-tts
+npx clawhub@latest <span class="nb">install </span>openai-tts
+</code></pre></div></div>
+<p><strong>提示： 重要提示</strong>：</p>
+<ul>
+  <li>ClawHub 市场的 Skills 在不断更新，某些 Skills 可能不存在或已更名</li>
+  <li>安装前建议先搜索：<code class="language-plaintext highlighter-rouge">npx clawhub@latest search &lt;skill-name&gt;</code></li>
+  <li>如果 Skill 不存在，可以：
+    <ol>
+      <li>使用对应服务的官方 API 直接集成</li>
+      <li>自己创建自定义 Skill</li>
+      <li>在 GitHub 上搜索社区贡献的 Skills</li>
+    </ol>
+  </li>
+</ul>
+
+<h3 id="分场景安装建议">分场景安装建议</h3>
+
+<p><strong>场景1：内容创作者（必装）</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx clawhub@latest <span class="nb">install </span>fal-ai
+npx clawhub@latest <span class="nb">install </span>elevenlabs
+<span class="c"># Notion 建议使用 API 直接集成</span>
+</code></pre></div></div>
+<ul>
+  <li>fal-ai：快速生成配图</li>
+  <li>elevenlabs：高质量配音</li>
+  <li>Notion：使用官方 API 集成（见 10.2.2 节）</li>
+</ul>
+
+<p><strong>场景2：视频UP主（推荐）</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx clawhub@latest <span class="nb">install </span>video-agent
+npx clawhub@latest <span class="nb">install </span>tube-cog
+npx clawhub@latest <span class="nb">install </span>elevenlabs
+</code></pre></div></div>
+<ul>
+  <li>video-agent：AI头像视频</li>
+  <li>tube-cog：YouTube内容创作</li>
+  <li>elevenlabs：专业配音</li>
+</ul>
+
+<p><strong>场景3：知识工作者（推荐）</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx clawhub@latest <span class="nb">install </span>openai-tts
+<span class="c"># Notion 建议使用 API 直接集成</span>
+</code></pre></div></div>
+<ul>
+  <li>openai-tts：文档转音频</li>
+  <li>Notion：使用官方 API 集成（见 10.2.2 节）</li>
+</ul>
+
+<p><strong>场景4：营销人员（推荐）</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx clawhub@latest <span class="nb">install </span>fal-ai
+npx clawhub@latest <span class="nb">install </span>video-agent
+npx clawhub@latest <span class="nb">install </span>elevenlabs
+</code></pre></div></div>
+<ul>
+  <li>fal-ai：营销素材生成</li>
+  <li>video-agent：产品介绍视频</li>
+  <li>elevenlabs：广告配音</li>
+</ul>
+
+<p><strong>场景5：教育工作者（推荐）</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>npx clawhub@latest <span class="nb">install </span>fal-ai
+npx clawhub@latest <span class="nb">install </span>video-cog
+npx clawhub@latest <span class="nb">install </span>openai-tts
+</code></pre></div></div>
+<ul>
+  <li>fal-ai：教学配图</li>
+  <li>video-cog：课程视频制作</li>
+  <li>openai-tts：有声课件</li>
+</ul>
+
+<h3 id="配置优先级">配置优先级</h3>
+
+<p><strong>必装Skills（优先级：★★★★★）</strong></p>
+<ul>
+  <li>notion - 知识管理（免费）</li>
+  <li>openai-tts - 语音合成（性价比高）</li>
+  <li>fal-ai - AI绘画（功能全面）</li>
+</ul>
+
+<p><strong>推荐Skills（优先级：★★★★）</strong></p>
+<ul>
+  <li>video-agent - 视频生成（质量高）</li>
+  <li>elevenlabs - 语音合成（最自然）</li>
+  <li>notion-mcp - Notion高级功能</li>
+</ul>
+
+<p><strong>可选Skills（优先级：★★★）</strong></p>
+<ul>
+  <li>根据具体需求选择安装</li>
+  <li>可以先试用再决定</li>
+</ul>
+
+<h3 id="成本预算参考">成本预算参考</h3>
+
+<p><strong>月度成本估算</strong>：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>使用场景</th>
+      <th>Skills组合</th>
+      <th>API成本</th>
+      <th>总成本/月</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>轻度使用</td>
+      <td>基础3个</td>
+      <td>$5-10</td>
+      <td>$5-10</td>
+    </tr>
+    <tr>
+      <td>中度使用</td>
+      <td>推荐6个</td>
+      <td>$20-50</td>
+      <td>$20-50</td>
+    </tr>
+    <tr>
+      <td>重度使用</td>
+      <td>全部安装</td>
+      <td>$50-150</td>
+      <td>$50-150</td>
+    </tr>
+    <tr>
+      <td>专业创作</td>
+      <td>高端组合</td>
+      <td>$100-300</td>
+      <td>$100-300</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>各服务成本明细</strong>：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>服务类型</th>
+      <th>轻度使用</th>
+      <th>中度使用</th>
+      <th>重度使用</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>AI绘图</td>
+      <td>$2-5</td>
+      <td>$10-20</td>
+      <td>$30-50</td>
+    </tr>
+    <tr>
+      <td>Notion</td>
+      <td>$0</td>
+      <td>$0</td>
+      <td>$0</td>
+    </tr>
+    <tr>
+      <td>视频生成</td>
+      <td>$5-10</td>
+      <td>$20-50</td>
+      <td>$50-100</td>
+    </tr>
+    <tr>
+      <td>语音合成</td>
+      <td>$2-5</td>
+      <td>$10-20</td>
+      <td>$20-50</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>成本优化建议</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+√ 使用国产模型（DeepSeek、Kimi）
+√ 批量处理任务
+√ 复用生成结果
+√ 设置Token限制
+√ 选择合适的质量等级
+√ 利用免费额度
+√ 批量购买享受折扣
+
+</code></pre></div></div>
+<h3 id="常见问题">常见问题</h3>
+
+<p><strong>Q1：Skills 安装失败怎么办？</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查网络连接</span>
+ping github.com
+
+<span class="c"># 使用国内镜像</span>
+npm config <span class="nb">set </span>registry https://registry.npmmirror.com
+
+<span class="c"># 重试安装</span>
+npx clawhub@latest <span class="nb">install</span> &lt;skill-name&gt;
+
+<span class="c"># 查看详细错误</span>
+npx clawhub@latest <span class="nb">install</span> &lt;skill-name&gt; <span class="nt">--verbose</span>
+</code></pre></div></div>
+<p><strong>Q2：Skills加载失败怎么办？</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看Skills列表</span>
+openclaw skills list
+
+<span class="c"># 检查Skills状态</span>
+openclaw skills check
+
+<span class="c"># 查看Skill详细信息</span>
+openclaw skills info &lt;skill-name&gt;
+
+<span class="c"># 重启OpenClaw</span>
+openclaw restart
+</code></pre></div></div>
+<p><strong>Q3：API调用失败怎么办？</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查API配置</span>
+openclaw config get api
+
+<span class="c"># 测试API连接</span>
+openclaw api <span class="nb">test</span> &lt;service-name&gt;
+
+<span class="c"># 查看错误日志</span>
+openclaw logs <span class="nt">--tail</span> 50 <span class="nt">--filter</span> &lt;service-name&gt;
+
+<span class="c"># 验证API 密钥</span>
+openclaw api verify &lt;service-name&gt;
+</code></pre></div></div>
+<p><strong>Q4：如何更新Skills？</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 更新单个Skill</span>
+npx clawhub@latest update &lt;skill-name&gt;
+
+<span class="c"># 更新所有Skills</span>
+npx clawhub@latest update <span class="nt">--all</span>
+
+<span class="c"># 查看可更新的Skills</span>
+npx clawhub@latest list <span class="nt">--outdated</span>
+
+<span class="c"># 查看更新日志</span>
+npx clawhub@latest changelog &lt;skill-name&gt;
+</code></pre></div></div>
+<p><strong>Q5：如何卸载不需要的Skills？</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 卸载单个Skill</span>
+npx clawhub@latest uninstall &lt;skill-name&gt;
+
+<span class="c"># 卸载多个Skills</span>
+npx clawhub@latest uninstall &lt;skill1&gt; &lt;skill2&gt; &lt;skill3&gt;
+
+<span class="c"># 检查Skills依赖</span>
+openclaw skills check
+</code></pre></div></div>
+<h3 id="最佳实践">最佳实践</h3>
+
+<p><strong>1. 渐进式安装</strong></p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+第1周：安装基础Skills（notion, openai-tts）
+熟悉基本使用，建立工作流程
+
+第2周：添加创作Skills（fal-ai, video-agent）
+根据需求扩展功能
+
+第3周：优化配置和成本
+调整参数，提升效率
+
+第4周：建立自动化工作流
+整合所有Skills，实现自动化
+
+</code></pre></div></div>
+<p><strong>2. 定期维护</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 每周检查更新</span>
+npx clawhub@latest list <span class="nt">--outdated</span>
+
+<span class="c"># 定期检查Skills状态</span>
+openclaw skills check
+
+<span class="c"># 每季度备份配置</span>
+openclaw backup create
+
+<span class="c"># 每半年评估使用情况</span>
+openclaw stats <span class="nt">--period</span> 6m
+</code></pre></div></div>
+<p><strong>3. 性能优化</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 只加载需要的Skills</span>
+openclaw config <span class="nb">set </span>skills.lazy-load <span class="nb">true</span>
+
+<span class="c"># 设置并发限制</span>
+openclaw config <span class="nb">set </span>skills.max-concurrent 3
+
+<span class="c"># 启用缓存</span>
+openclaw config <span class="nb">set </span>skills.cache.enabled <span class="nb">true
+</span>openclaw config <span class="nb">set </span>skills.cache.ttl 3600
+
+<span class="c"># 设置超时时间</span>
+openclaw config <span class="nb">set </span>skills.timeout 30000
+</code></pre></div></div>
+<p><strong>4. 成本监控</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看API使用统计</span>
+openclaw stats api <span class="nt">--period</span> 1m
+
+<span class="c"># 设置成本预警</span>
+openclaw config <span class="nb">set </span>cost.alert.enabled <span class="nb">true
+</span>openclaw config <span class="nb">set </span>cost.alert.threshold 100
+
+<span class="c"># 查看成本报告</span>
+openclaw cost report <span class="nt">--period</span> 1m
+
+<span class="c"># 导出成本数据</span>
+openclaw cost <span class="nb">export</span> <span class="nt">--format</span> csv
+</code></pre></div></div>
+<h3 id="进阶技巧">进阶技巧</h3>
+
+<p><strong>技巧1：使用配置文件管理Skills</strong></p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建内容创作配置</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> ~/.openclaw/profiles/content-creation.json <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+{
+  "skills": ["fal-ai", "video-agent", "elevenlabs", "notion"],
+  "description": "内容创作工具集"
+}
+</span><span class="no">EOF
+
+</span><span class="c"># 创建知识管理配置</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> ~/.openclaw/profiles/knowledge-management.json <span class="o">&lt;&lt;</span><span class="no">EOF</span><span class="sh">
+{
+  "skills": ["notion", "notion-mcp", "openai-tts"],
+  "description": "知识管理工具集"
+}
+</span><span class="no">EOF
+</span></code></pre></div></div>
+
+<p><strong>技巧2：自定义快捷命令</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建快捷命令</span>
+openclaw <span class="nb">alias </span>create <span class="s2">"画图"</span> <span class="s2">"使用fal-ai生成图片"</span>
+openclaw <span class="nb">alias </span>create <span class="s2">"记笔记"</span> <span class="s2">"保存到Notion"</span>
+openclaw <span class="nb">alias </span>create <span class="s2">"配音"</span> <span class="s2">"使用elevenlabs转语音"</span>
+openclaw <span class="nb">alias </span>create <span class="s2">"做视频"</span> <span class="s2">"使用video-agent生成视频"</span>
+
+<span class="c"># 使用快捷命令</span>
+你：画图 1个可爱的小龙虾
+你：记笔记 今天学习了API集成
+你：配音 这段文字
+你：做视频 产品介绍脚本
+</code></pre></div></div>
+<p><strong>技巧3：批量安装脚本</strong></p>
+
+<p>由于 <code class="language-plaintext highlighter-rouge">clawhub</code> 一次只能安装1个 Skill，可以创建批量安装脚本：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建批量安装脚本</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> install_skills.sh <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+#!/bin/bash
+
+# 定义要安装的Skills
+skills=(
+    "fal-ai"
+    "notion"
+    "elevenlabs"
+    "video-agent"
+)
+
+echo "开始批量安装 Skills..."
+
+for skill in "</span><span class="k">${</span><span class="nv">skills</span><span class="p">[@]</span><span class="k">}</span><span class="sh">"; do
+    echo "正在安装: </span><span class="nv">$skill</span><span class="sh">"
+    npx clawhub@latest install "</span><span class="nv">$skill</span><span class="sh">"
+
+    if [ </span><span class="nv">$?</span><span class="sh"> -eq 0 ]; then
+        echo "√ </span><span class="nv">$skill</span><span class="sh"> 安装成功"
+    else
+        echo "× </span><span class="nv">$skill</span><span class="sh"> 安装失败"
+    fi
+    echo "---"
+done
+
+echo "批量安装完成！"
+</span><span class="no">EOF
+
+</span><span class="nb">chmod</span> +x install_skills.sh
+./install_skills.sh
+</code></pre></div></div>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 批量生成图片</span>
+openclaw batch run <span class="s2">"fal-ai"</span> <span class="se">\</span>
+  <span class="nt">--input</span> <span class="s2">"prompts.txt"</span> <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"images/"</span> <span class="se">\</span>
+  <span class="nt">--parallel</span> 3
+
+<span class="c"># 批量转换音频</span>
+openclaw batch run <span class="s2">"elevenlabs"</span> <span class="se">\</span>
+  <span class="nt">--input</span> <span class="s2">"texts/"</span> <span class="se">\</span>
+  <span class="nt">--output</span> <span class="s2">"audios/"</span> <span class="se">\</span>
+  <span class="nt">--parallel</span> 5
+
+<span class="c"># 批量导入Notion</span>
+openclaw batch run <span class="s2">"notion"</span> <span class="se">\</span>
+  <span class="nt">--input</span> <span class="s2">"notes/"</span> <span class="se">\</span>
+  <span class="nt">--database</span> <span class="s2">"db-id"</span> <span class="se">\</span>
+  <span class="nt">--parallel</span> 2
+</code></pre></div></div>
+
+<p><strong>技巧4：工作流自动化</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建自动化工作流</span>
+openclaw workflow create <span class="s2">"daily-content"</span> <span class="se">\</span>
+  <span class="nt">--trigger</span> <span class="s2">"schedule:09:00"</span> <span class="se">\</span>
+  <span class="nt">--steps</span> <span class="s2">"
+    1. 生成今日主题（ask）
+    2. 生成配图（fal-ai）
+    3. 生成视频（video-agent）
+    4. 生成配音（elevenlabs）
+    5. 保存到Notion（notion）
+  "</span>
+
+<span class="c"># 启用工作流</span>
+openclaw workflow <span class="nb">enable</span> <span class="s2">"daily-content"</span>
+
+<span class="c"># 查看工作流状态</span>
+openclaw workflow status <span class="s2">"daily-content"</span>
+</code></pre></div></div>
+<h3 id="故障排查">故障排查</h3>
+
+<p><strong>问题1：Skills无法加载</strong></p>
+
+<p>可能原因：</p>
+<ul>
+  <li>依赖未安装</li>
+  <li>配置文件错误</li>
+  <li>权限不足</li>
+</ul>
+
+<p>解决方案：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看Skill依赖</span>
+openclaw skills info &lt;skill-name&gt;
+
+<span class="c"># 重新安装依赖</span>
+<span class="nb">cd</span> ~/.openclaw/skills/&lt;skill-name&gt;
+npm <span class="nb">install</span>
+
+<span class="c"># 检查配置</span>
+openclaw config validate
+
+<span class="c"># 修复权限</span>
+<span class="nb">chmod</span> <span class="nt">-R</span> 755 ~/.openclaw/skills/
+</code></pre></div></div>
+<p><strong>问题2：API调用超时</strong></p>
+
+<p>可能原因：</p>
+<ul>
+  <li>网络不稳定</li>
+  <li>API服务器繁忙</li>
+  <li>超时设置过短</li>
+</ul>
+
+<p>解决方案：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 增加超时时间</span>
+openclaw config <span class="nb">set </span>api.timeout 60000
+
+<span class="c"># 使用代理</span>
+openclaw config <span class="nb">set </span>api.proxy <span class="s2">"http://proxy:port"</span>
+
+<span class="c"># 重试机制</span>
+openclaw config <span class="nb">set </span>api.retry.enabled <span class="nb">true
+</span>openclaw config <span class="nb">set </span>api.retry.max 3
+</code></pre></div></div>
+<p><strong>问题3：成本超支</strong></p>
+
+<p>可能原因：</p>
+<ul>
+  <li>使用频率过高</li>
+  <li>质量设置过高</li>
+  <li>未设置限制</li>
+</ul>
+
+<p>解决方案：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 设置每日限额</span>
+openclaw config <span class="nb">set </span>cost.daily-limit 10
+
+<span class="c"># 降低质量设置</span>
+openclaw config <span class="nb">set </span>image.quality <span class="s2">"standard"</span>
+openclaw config <span class="nb">set </span>video.quality <span class="s2">"medium"</span>
+
+<span class="c"># 启用缓存</span>
+openclaw config <span class="nb">set </span>cache.enabled <span class="nb">true</span>
+
+<span class="c"># 查看成本明细</span>
+openclaw cost detail <span class="nt">--period</span> 1d
+</code></pre></div></div>
+<hr />
+
+<h2 id="本章小结">本章小结</h2>
+
+<p>本章详细介绍了OpenClaw与第三方API服务的集成方法，涵盖了4个核心应用场景：</p>
+
+<h3 id="核心内容回顾">核心内容回顾</h3>
+
+<p><strong>10.1 AI绘图服务集成</strong> - 效率提升90%+</p>
+<ul>
+  <li>完整的bananapro-image-gen Skill安装和配置教程</li>
+  <li>从基础使用到批量生成的实战案例</li>
+  <li>提示词优化技巧和成本控制方法</li>
+  <li>推荐5个ClawHub市场的AI绘画Skills</li>
+</ul>
+
+<p><strong>10.2 Notion数据同步</strong> - 效率提升98%+</p>
+<ul>
+  <li>3个推荐的Notion集成Skills（notion, notion-mcp, notion-database）</li>
+  <li>完整的API配置和权限设置流程</li>
+  <li>自动创建笔记、批量导入、会议记录等实战案例</li>
+  <li>自定义模板和自动化工作流配置</li>
+</ul>
+
+<p><strong>10.3 视频生成服务</strong> - 效率提升90%+</p>
+<ul>
+  <li>5个推荐的视频生成Skills（video-agent, sora-video-gen等）</li>
+  <li>HeyGen、Sora、Veo等主流服务的配置方法</li>
+  <li>AI头像视频、批量生成、多语言版本等实战案例</li>
+  <li>自定义头像、视频后期处理等进阶技巧</li>
+</ul>
+
+<p><strong>10.4 语音合成接入</strong> - 效率提升95%+</p>
+<ul>
+  <li>4个推荐的语音合成Skills（elevenlabs, azure-tts等）</li>
+  <li>ElevenLabs、Azure、Google等服务的对比和配置</li>
+  <li>文本转语音、有声读物、多语言配音等实战案例</li>
+  <li>自定义音色、情感控制、批量处理等进阶技巧</li>
+</ul>
+
+<h3 id="综合效率提升">综合效率提升</h3>
+
+<p><strong>平均效率提升</strong>：93%+
+<strong>平均成本节省</strong>：95%+
+<strong>适用场景</strong>：创作、管理、营销、教育</p>
+
+<h3 id="核心价值">核心价值</h3>
+
+<p><strong>1. 能力扩展</strong></p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+√ AI绘图：从文字到图像
+√ 知识管理：自动化笔记和数据库
+√ 视频创作：从脚本到成片
+√ 语音合成：从文字到声音
+
+</code></pre></div></div>
+<p><strong>2. 效率提升</strong></p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+√ 绘图：30分钟 --&gt; 1分钟
+√ 笔记：5分钟 --&gt; 5秒
+√ 视频：2小时 --&gt; 10分钟
+√ 配音：1小时 --&gt; 2分钟
+
+</code></pre></div></div>
+<p><strong>3. 成本优化</strong></p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+√ 绘图成本：$50 --&gt; $0.1
+√ Notion：免费
+√ 视频成本：$200 --&gt; $2
+√ 配音成本：$100 --&gt; $0.3
+
+</code></pre></div></div>
+<p><strong>4. 质量保证</strong></p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>
+√ 专业级输出质量
+√ 多语言支持
+√ 批量处理能力
+√ 自动化工作流
+
+</code></pre></div></div>
+
+<h3 id="实战技巧总结">实战技巧总结</h3>
+
+<p><strong>1. Skills选择</strong></p>
+<ul>
+  <li>根据需求选择合适的Skills</li>
+  <li>优先使用ClawHub市场的成熟Skills</li>
+  <li>关注成本和质量的平衡</li>
+</ul>
+
+<p><strong>2. 配置优化</strong></p>
+<ul>
+  <li>正确配置API 密钥和权限</li>
+  <li>设置合理的默认参数</li>
+  <li>启用自动化规则</li>
+</ul>
+
+<p><strong>3. 成本控制</strong></p>
+<ul>
+  <li>使用合适的质量等级</li>
+  <li>批量处理享受折扣</li>
+  <li>复用生成结果</li>
+</ul>
+
+<p><strong>4. 质量提升</strong></p>
+<ul>
+  <li>优化输入内容（提示词、脚本、文本）</li>
+  <li>使用高质量模型</li>
+  <li>进行后期处理</li>
+</ul>
+
+<h3 id="下一步行动">下一步行动</h3>
+
+<ol>
+  <li><strong>立即开始</strong>：选择1个场景，安装对应的Skills</li>
+  <li><strong>实践验证</strong>：通过实际案例测试效果</li>
+  <li><strong>优化流程</strong>：根据使用情况调整配置</li>
+  <li><strong>扩展应用</strong>：探索更多集成可能性</li>
+</ol>
+
+<p>通过API集成，OpenClaw从1个AI助手升级为全能创作平台。掌握这些集成方法，你将拥有：</p>
+<ul>
+  <li>【设计】 AI绘画能力</li>
+  <li>【说明】 自动化知识管理</li>
+  <li>【脚本】 视频创作能力</li>
+  <li>🎙️ 语音合成能力</li>
+</ul>
+
+<p>开始使用这些强大的API集成功能，让OpenClaw成为你的超级创作助手！</p>
+
+<hr />
+
+<p><strong>下一章预告：</strong> 第15章 高级配置（多模型切换/成本优化/性能调优）</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

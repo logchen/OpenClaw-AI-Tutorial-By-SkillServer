@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第13章：企业微信、钉钉与QQ配置 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第13章：企业微信、钉钉与QQ配置 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第13章：企业微信、钉钉与QQ配置" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/03-advanced/13-wework-dingtalk-qq.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/03-advanced/13-wework-dingtalk-qq.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第13章：企业微信、钉钉与QQ配置" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第13章：企业微信、钉钉与QQ配置","url":"https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/03-advanced/13-wework-dingtalk-qq.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <p>本章介绍如何将 OpenClaw 接入企业微信、钉钉和 QQ 三个平台。这三个平台在国内拥有庞大的用户基础，分别面向不同的使用场景：企业微信以与微信生态打通为核心优势，适合需要对外服务的企业；钉钉深耕办公自动化，适合审批流程和考勤管理需求较强的企业；QQ 则以个人社交为主，适合兴趣社区和个人开发者。读者可根据实际需求选择其中一个或多个平台接入。</p>
+
+<p>安装与基础配置请参阅第2章，多平台接入的统一架构说明请参阅第11章，飞书的接入方式已在第12章详细介绍。</p>
+
+<hr />
+
+<h2 id="本章导航">本章导航</h2>
+
+<p>本章按平台分为三个主要小节，依次介绍企业微信（13.1节）、钉钉（13.2节）和QQ（13.3节）的配置流程，最后在13.4节进行三平台对比与选择建议。</p>
+
+<ul>
+  <li>13.1节：企业微信Bot配置</li>
+  <li>13.2节：钉钉Bot配置</li>
+  <li>13.3节：QQ Bot配置</li>
+  <li>13.4节：三平台对比与选择建议</li>
+</ul>
+
+<hr />
+
+<h2 id="131-企业微信bot配置">13.1 企业微信Bot配置</h2>
+
+<h3 id="企业微信平台概述">企业微信平台概述</h3>
+
+<p>企业微信是腾讯面向企业用户推出的办公协作工具，其最显著的特点是与微信生态深度打通：企业可以向外部微信用户发送消息，用户无需下载企业微信客户端也能接收通知。这一特性使企业微信在客户服务、对外通知推送等场景中具有不可替代的优势。</p>
+
+<p>在 OpenClaw 的多平台接入方案中，企业微信频道适用于以下典型场景：团队内部的 AI 助手服务（成员通过企业微信与 Bot 对话）、面向微信用户的客户服务机器人，以及与企业工作流系统联动的自动化通知。企业微信的基础功能完全免费，且没有用户数量限制，部署成本较低。</p>
+
+<h3 id="创建企业微信应用">创建企业微信应用</h3>
+
+<h4 id="步骤1注册企业微信账号">步骤1：注册企业微信账号</h4>
+
+<p>如果所在企业尚未开通企业微信，需要先完成注册。访问企业微信开发者后台（在搜索引擎中搜索”企业微信开放平台”即可找到入口），点击”立即注册”，选择”企业注册”并填写企业名称、行业类型、企业规模和管理员信息，验证手机号后完成注册。已有企业微信账号的团队可直接跳过此步骤。</p>
+
+<h4 id="步骤2创建自建应用">步骤2：创建自建应用</h4>
+
+<p>注册完成后，使用管理员账号登录企业微信管理后台，进入”应用管理”页面，点击”创建应用”。填写以下信息：</p>
+
+<ul>
+  <li><strong>应用名称</strong>：填写 OpenClaw Bot 或自定义名称</li>
+  <li><strong>应用介绍</strong>：简要说明用途，例如”AI 对话助手”</li>
+  <li><strong>应用Logo</strong>：可上传图标，也可跳过</li>
+</ul>
+
+<p>点击”创建应用”后，系统会生成应用并跳转至应用详情页。</p>
+
+<h4 id="步骤3获取凭证信息">步骤3：获取凭证信息</h4>
+
+<p>应用详情页包含接入所需的三项核心凭证。请逐项记录，后续配置 OpenClaw 时需要用到：</p>
+
+<ul>
+  <li><strong>Corp ID</strong>（企业ID）：位于管理后台首页的”企业信息”模块</li>
+  <li><strong>Agent ID</strong>（应用ID）：位于应用详情页顶部</li>
+  <li><strong>Secret</strong>（应用密钥）：位于应用详情页的”Secret”字段，首次查看时需要手机验证</li>
+</ul>
+
+<p>需要注意的是，Secret 在创建后只会完整显示一次，必须立即复制并保存至安全位置。若不慎丢失，只能重新生成，旧 Secret 将立即失效。</p>
+
+<h4 id="步骤4配置应用权限与可见范围">步骤4：配置应用权限与可见范围</h4>
+
+<p>凭证记录完毕后，还需要为应用配置消息收发权限。在应用详情页点击”功能”选项卡，开启以下权限：</p>
+
+<ul>
+  <li>接收消息（允许用户主动向 Bot 发送消息）</li>
+  <li>发送消息（允许 Bot 向用户推送回复）</li>
+  <li>通讯录管理（若需要识别用户身份，可选择开启）</li>
+</ul>
+
+<p>同时，在”可见范围”配置中选择”全部成员”，或指定特定部门和成员。可见范围决定了哪些员工能在工作台中看到并使用该应用。完成上述配置后，企业微信开发者后台的操作即告完成。</p>
+
+<h3 id="配置openclaw接入企业微信">配置OpenClaw接入企业微信</h3>
+
+<p>凭证准备就绪后，可通过以下三种方式完成 OpenClaw 的配置。推荐首次接入的用户使用配置向导，熟悉流程后可改用手动配置或命令行方式。</p>
+
+<h4 id="方式一使用配置向导">方式一：使用配置向导</h4>
+
+<p>运行以下命令启动交互式配置向导：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw onboard
+</code></pre></div></div>
+
+<p>在向导中依次选择 Configure Channels、WeWork，然后按提示输入 Corp ID、Agent ID 和 Secret，向导完成后配置自动写入。</p>
+
+<h4 id="方式二手动编辑配置文件">方式二：手动编辑配置文件</h4>
+
+<p>直接编辑配置文件 <code class="language-plaintext highlighter-rouge">~/.openclaw/openclaw.json</code>，在 <code class="language-plaintext highlighter-rouge">channels</code> 字段下添加企业微信配置节：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">//</span><span class="w"> </span><span class="err">~/.openclaw/openclaw.json（企业微信配置节示例）</span><span class="w">
+</span><span class="p">{</span><span class="w">
+  </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"wework"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"corpId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ww_xxxxxxxxxx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"agentId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1000001"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"secret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your_secret_here"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p>其中 <code class="language-plaintext highlighter-rouge">corpId</code>、<code class="language-plaintext highlighter-rouge">agentId</code> 和 <code class="language-plaintext highlighter-rouge">secret</code> 替换为步骤3中记录的实际值。</p>
+
+<h4 id="方式三使用命令行逐项写入">方式三：使用命令行逐项写入</h4>
+
+<p>如果不希望直接编辑 JSON 文件，也可以使用 <code class="language-plaintext highlighter-rouge">openclaw config set</code> 命令逐项写入：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 第13章/openclaw-config-wework.sh</span>
+<span class="c"># 配置 Corp ID</span>
+openclaw config <span class="nb">set </span>channels.wework.corpId ww_xxxxxxxxxx
+
+<span class="c"># 配置 Agent ID</span>
+openclaw config <span class="nb">set </span>channels.wework.agentId 1000001
+
+<span class="c"># 配置 Secret</span>
+openclaw config <span class="nb">set </span>channels.wework.secret your_secret_here
+
+<span class="c"># 启用企业微信频道</span>
+openclaw config <span class="nb">set </span>channels.wework.enabled <span class="nb">true</span>
+</code></pre></div></div>
+
+<p>三条写入命令执行完毕后，最后一条命令将频道置为启用状态，配置即生效。</p>
+
+<h3 id="测试与验证">测试与验证</h3>
+
+<p>配置写入后，需要重启 Gateway 使新配置生效，然后通过实际发送消息来验证接入是否成功。</p>
+
+<p><strong>重启 Gateway 并检查状态</strong></p>
+
+<p>执行以下命令重启 Gateway 并确认运行状态：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 重启 Gateway</span>
+openclaw gateway restart
+
+<span class="c"># 检查运行状态</span>
+openclaw gateway status
+</code></pre></div></div>
+
+<p>状态输出中若显示企业微信频道为 <code class="language-plaintext highlighter-rouge">running</code>，说明 Gateway 已成功加载配置。</p>
+
+<p><strong>在企业微信中发送测试消息</strong></p>
+
+<p>打开企业微信客户端，点击底部导航栏的”工作台”，找到刚创建的应用（OpenClaw Bot），点击进入对话界面，发送以下测试消息：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你好，能听到我说话吗？
+</code></pre></div></div>
+
+<p>Bot 正常响应即表示配置成功。若 Bot 在30秒内未回复，可参阅下方常见问题进行排查。</p>
+
+<h3 id="常见问题企业微信">常见问题（企业微信）</h3>
+
+<p><strong>Q1：发送消息后 Bot 无响应</strong></p>
+
+<p>首先确认 Gateway 是否正在运行（<code class="language-plaintext highlighter-rouge">openclaw gateway status</code>），其次逐项核对 Corp ID、Agent ID、Secret 是否与开发者后台完全一致（注意区分大小写和首尾空格）。此外还需确认应用的可见范围包含当前测试账号，以及”接收消息”和”发送消息”权限均已开启。</p>
+
+<p><strong>Q2：如何限制只有特定用户可以使用 Bot</strong></p>
+
+<p>通过用户白名单可以控制访问权限。执行以下命令，将允许使用的用户 ID 写入配置：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置用户白名单（用户 ID 来自企业微信后台）</span>
+openclaw config <span class="nb">set </span>channels.wework.allowlist <span class="s1">'["user1","user2"]'</span>
+</code></pre></div></div>
+
+<p><strong>Q3：如何查看运行日志进行故障排查</strong></p>
+
+<p>企业微信频道的运行日志保存在以下路径，可实时跟踪输出：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 实时查看企业微信频道日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/wework.log
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="132-钉钉bot配置">13.2 钉钉Bot配置</h2>
+
+<p>与企业微信专注于微信生态打通不同，钉钉的核心竞争力在于办公自动化。作为阿里巴巴旗下的企业协作平台，钉钉与阿里云服务深度集成，其审批流程、智能考勤、DING 消息等功能在大型企业中有广泛应用。对于已经将内部流程迁移至钉钉的企业而言，在钉钉中接入 AI Bot 可以直接复用现有的员工账号体系和权限管理机制，无需额外建立用户管理系统。</p>
+
+<h3 id="钉钉平台概述">钉钉平台概述</h3>
+
+<p>钉钉在 OpenClaw 接入体系中适用于以下场景：在审批流程中引入 AI 辅助决策（如自动提取合同关键信息供审批人参考）、在企业内部 IM 中提供智能问答服务，以及与考勤、日报等钉钉原生功能联动的自动化场景。钉钉的基础功能对企业免费开放，开放平台的文档体系相对完善，适合有一定开发基础的技术团队接入。</p>
+
+<h3 id="创建钉钉应用">创建钉钉应用</h3>
+
+<h4 id="步骤1登录钉钉开放平台">步骤1：登录钉钉开放平台</h4>
+
+<p>访问钉钉开放平台开发者后台（在搜索引擎中搜索”钉钉开放平台”即可找到入口），使用钉钉账号登录。若是首次访问开发者后台，需要完成开发者认证，填写真实姓名和联系方式即可完成。</p>
+
+<h4 id="步骤2创建企业内部应用">步骤2：创建企业内部应用</h4>
+
+<p>登录成功后，进入”开发者后台”主页，点击”创建应用”，在弹出的应用类型选择中选择”企业内部应用”。填写以下信息后点击”确认创建”：</p>
+
+<ul>
+  <li><strong>应用名称</strong>：填写 OpenClaw Bot 或自定义名称</li>
+  <li><strong>应用描述</strong>：简要说明用途，例如”企业内部 AI 对话助手”</li>
+  <li><strong>应用图标</strong>：可上传图标，也可跳过</li>
+</ul>
+
+<p>企业内部应用只对本企业员工可见，与”第三方企业应用”（面向所有钉钉企业的应用市场）不同，此处应选择企业内部应用。</p>
+
+<h4 id="步骤3获取凭证信息-1">步骤3：获取凭证信息</h4>
+
+<p>应用创建完成后，进入应用详情页的”基础信息”页签，记录以下两项凭证：</p>
+
+<ul>
+  <li><strong>App Key</strong>：应用唯一标识，相当于企业微信的 Agent ID</li>
+  <li><strong>App Secret</strong>：应用密钥，用于接口鉴权</li>
+</ul>
+
+<p>App Secret 与企业微信的 Secret 一样，在首次创建后需要及时复制保存。若后续需要重置，旧密钥将立即失效，已接入的服务需要同步更新配置。</p>
+
+<h4 id="步骤4配置应用权限">步骤4：配置应用权限</h4>
+
+<p>进入应用详情页的”权限管理”页签，开启以下权限以保证消息收发功能正常运行：</p>
+
+<ul>
+  <li>企业内部通讯录只读权限（用于识别用户身份）</li>
+  <li>消息通知权限（允许 Bot 主动推送消息）</li>
+  <li>机器人消息权限（允许用户向 Bot 发送消息）</li>
+</ul>
+
+<p>在”发布管理”中，将应用的可见范围设置为”全部员工”或指定部门。权限配置完成后，应用需要经过发布流程才能对员工生效，按照页面提示完成发布即可。</p>
+
+<h3 id="配置openclaw接入钉钉">配置OpenClaw接入钉钉</h3>
+
+<p>钉钉频道的配置方式与企业微信类似，同样提供三种途径。完成企业微信接入的读者会发现钉钉的操作流程基本一致，主要区别在于凭证字段的名称不同。</p>
+
+<h4 id="方式一使用配置向导-1">方式一：使用配置向导</h4>
+
+<p>运行以下命令启动交互式配置向导：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw onboard
+</code></pre></div></div>
+
+<p>在向导中依次选择 Configure Channels、DingTalk，然后按提示输入 App Key 和 App Secret，向导完成后配置自动写入。</p>
+
+<h4 id="方式二手动编辑配置文件-1">方式二：手动编辑配置文件</h4>
+
+<p>直接编辑配置文件 <code class="language-plaintext highlighter-rouge">~/.openclaw/openclaw.json</code>，在 <code class="language-plaintext highlighter-rouge">channels</code> 字段下添加钉钉配置节：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">//</span><span class="w"> </span><span class="err">~/.openclaw/openclaw.json（钉钉配置节示例）</span><span class="w">
+</span><span class="p">{</span><span class="w">
+  </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"dingtalk"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"appKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ding_xxxxxxxxxx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"appSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your_secret_here"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="方式三使用命令行逐项写入-1">方式三：使用命令行逐项写入</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 第13章/openclaw-config-dingtalk.sh</span>
+<span class="c"># 配置 App Key</span>
+openclaw config <span class="nb">set </span>channels.dingtalk.appKey ding_xxxxxxxxxx
+
+<span class="c"># 配置 App Secret</span>
+openclaw config <span class="nb">set </span>channels.dingtalk.appSecret your_secret_here
+
+<span class="c"># 启用钉钉频道</span>
+openclaw config <span class="nb">set </span>channels.dingtalk.enabled <span class="nb">true</span>
+</code></pre></div></div>
+
+<p>三条命令依次执行完毕后，最后一条命令将频道置为启用状态，Gateway 重启后即可生效。</p>
+
+<h3 id="测试与验证-1">测试与验证</h3>
+
+<p><strong>重启 Gateway 并检查状态</strong></p>
+
+<p>执行以下命令重启 Gateway 并确认钉钉频道的运行状态：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 重启 Gateway</span>
+openclaw gateway restart
+
+<span class="c"># 检查运行状态</span>
+openclaw gateway status
+</code></pre></div></div>
+
+<p>状态输出中钉钉频道显示 <code class="language-plaintext highlighter-rouge">running</code> 即表示配置已加载。</p>
+
+<p><strong>在钉钉中发送测试消息</strong></p>
+
+<p>打开钉钉客户端，点击底部导航栏的”工作台”，找到刚发布的应用（OpenClaw Bot），点击进入对话界面，发送以下测试消息：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你好，能听到我说话吗？
+</code></pre></div></div>
+
+<p>Bot 正常响应即表示配置成功。</p>
+
+<h3 id="常见问题钉钉">常见问题（钉钉）</h3>
+
+<p><strong>Q1：发送消息后 Bot 无响应</strong></p>
+
+<p>依次检查以下几项：确认 Gateway 正在运行，确认 App Key 和 App Secret 与开发者后台完全一致，确认机器人消息权限已开启，确认应用已发布且当前测试账号在可见范围内。钉钉的”应用发布”步骤是很多开发者遗漏的环节——即使权限配置正确，未发布的应用也无法在工作台中被员工看到。</p>
+
+<p><strong>Q2：如何限制只有特定用户可以使用 Bot</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置用户白名单（用户 ID 来自钉钉开放平台）</span>
+openclaw config <span class="nb">set </span>channels.dingtalk.allowlist <span class="s1">'["user1","user2"]'</span>
+</code></pre></div></div>
+
+<p><strong>Q3：如何查看运行日志进行故障排查</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 实时查看钉钉频道日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/dingtalk.log
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="133-qq-bot配置">13.3 QQ Bot配置</h2>
+
+<p>企业微信和钉钉主要面向企业办公场景，而 QQ 的定位截然不同。QQ 是国内历史最悠久、用户基数最大的即时通讯工具之一，其用户群体以年轻人、学生和游戏玩家为主，在兴趣社区、游戏辅助和个人开发者场景中具有天然优势。对于不需要企业认证、希望快速面向个人用户提供 AI 服务的开发者而言，QQ 是门槛较低的接入选择。</p>
+
+<h3 id="qq平台概述">QQ平台概述</h3>
+
+<p>QQ Bot 通过 QQ 开放平台（即 Q.QQ.COM 开放平台，以下简称 QQ 开放平台）进行管理。与企业微信和钉钉以企业为主体不同，QQ 开放平台同时支持个人开发者和企业开发者注册，审核流程相对灵活。接入后，Bot 可以作为 QQ 好友与用户进行私聊，也可以被邀请进入 QQ 群提供群内服务。</p>
+
+<p>在 OpenClaw 的适用场景中，QQ 频道适合：面向学生群体的学习辅助 Bot、游戏社区的玩法问答 Bot、以及个人开发者在朋友圈子中测试和分发自己的 AI 应用。</p>
+
+<h3 id="创建qq机器人">创建QQ机器人</h3>
+
+<h4 id="步骤1注册qq开放平台账号">步骤1：注册QQ开放平台账号</h4>
+
+<p>访问 QQ 开放平台（在搜索引擎中搜索”QQ 机器人开放平台”即可找到入口），使用 QQ 账号扫码登录。首次登录需要完成开发者认证，填写开发者信息后提交审核，通常在1个工作日内完成。</p>
+
+<h4 id="步骤2创建机器人">步骤2：创建机器人</h4>
+
+<p>开发者认证通过后，进入”机器人管理”页面，点击”创建机器人”。填写以下信息：</p>
+
+<ul>
+  <li><strong>机器人名称</strong>：填写 OpenClaw Bot 或自定义名称</li>
+  <li><strong>机器人简介</strong>：简要说明用途</li>
+  <li><strong>机器人头像</strong>：可上传图标，也可跳过</li>
+</ul>
+
+<p>点击”创建”后，系统进行信息审核，审核通过后机器人即可使用。</p>
+
+<h4 id="步骤3获取凭证信息-2">步骤3：获取凭证信息</h4>
+
+<p>机器人审核通过后，进入机器人详情页，记录以下两项凭证：</p>
+
+<ul>
+  <li><strong>App ID</strong>：机器人的唯一标识符</li>
+  <li><strong>Token</strong>：接口鉴权令牌</li>
+</ul>
+
+<p>Token 在首次创建后需要及时复制保存，重置后旧 Token 立即失效。建议将凭证保存在密码管理工具或安全的配置文件中，不要以明文形式保存在代码仓库里。</p>
+
+<h4 id="步骤4配置机器人权限">步骤4：配置机器人权限</h4>
+
+<p>进入机器人详情页的”权限管理”模块，开启以下权限：</p>
+
+<ul>
+  <li>接收私聊消息（允许用户以好友身份向 Bot 发送消息）</li>
+  <li>发送消息（允许 Bot 回复用户）</li>
+  <li>群消息相关权限（若需要群内服务，可选择开启）</li>
+</ul>
+
+<p>部分权限需要额外的业务说明才能通过审核，建议在申请时如实填写使用场景。</p>
+
+<h3 id="配置openclaw接入qq">配置OpenClaw接入QQ</h3>
+
+<p>QQ 频道的凭证字段为 App ID 和 Token，配置方式与前两个平台一致，三种途径均可选用。</p>
+
+<h4 id="方式一使用配置向导-2">方式一：使用配置向导</h4>
+
+<p>运行以下命令启动交互式配置向导：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw onboard
+</code></pre></div></div>
+
+<p>在向导中依次选择 Configure Channels、QQ，然后按提示输入 App ID 和 Token，向导完成后配置自动写入。</p>
+
+<h4 id="方式二手动编辑配置文件-2">方式二：手动编辑配置文件</h4>
+
+<p>直接编辑配置文件 <code class="language-plaintext highlighter-rouge">~/.openclaw/openclaw.json</code>，在 <code class="language-plaintext highlighter-rouge">channels</code> 字段下添加 QQ 配置节：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="err">//</span><span class="w"> </span><span class="err">~/.openclaw/openclaw.json（QQ</span><span class="w"> </span><span class="err">配置节示例）</span><span class="w">
+</span><span class="p">{</span><span class="w">
+  </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"qq"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"appId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your_app_id"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your_token_here"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="方式三使用命令行逐项写入-2">方式三：使用命令行逐项写入</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 第13章/openclaw-config-qq.sh</span>
+<span class="c"># 配置 App ID</span>
+openclaw config <span class="nb">set </span>channels.qq.appId your_app_id
+
+<span class="c"># 配置 Token</span>
+openclaw config <span class="nb">set </span>channels.qq.token your_token_here
+
+<span class="c"># 启用 QQ 频道</span>
+openclaw config <span class="nb">set </span>channels.qq.enabled <span class="nb">true</span>
+</code></pre></div></div>
+
+<p>三条命令依次执行完毕后，最后一条命令将频道置为启用状态。</p>
+
+<h3 id="测试与验证-2">测试与验证</h3>
+
+<p><strong>重启 Gateway 并检查状态</strong></p>
+
+<p>执行以下命令重启 Gateway 并确认 QQ 频道的运行状态：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 重启 Gateway</span>
+openclaw gateway restart
+
+<span class="c"># 检查运行状态</span>
+openclaw gateway status
+</code></pre></div></div>
+
+<p>状态输出中 QQ 频道显示 <code class="language-plaintext highlighter-rouge">running</code> 即表示配置已加载。</p>
+
+<p><strong>在QQ中发送测试消息</strong></p>
+
+<p>打开 QQ 客户端，在搜索框中搜索机器人的 QQ 号或名称，添加为好友后进入对话界面，发送以下测试消息：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你好，能听到我说话吗？
+</code></pre></div></div>
+
+<p>Bot 正常响应即表示配置成功。若需要测试群内服务，可将机器人邀请进入测试群后发送带有 <code class="language-plaintext highlighter-rouge">@机器人</code> 前缀的消息。</p>
+
+<h3 id="常见问题qq">常见问题（QQ）</h3>
+
+<p><strong>Q1：发送消息后 Bot 无响应</strong></p>
+
+<p>依次检查以下几项：确认 Gateway 正在运行，确认 App ID 和 Token 与开发者后台完全一致，确认私聊消息接收权限已开启，以及确认机器人账号的好友申请已通过（QQ Bot 默认需要通过好友验证才能接收私聊消息，可在开发者后台的消息设置中调整验证方式）。</p>
+
+<p><strong>Q2：如何限制只有特定用户可以使用 Bot</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置用户白名单（用户 ID 为对方的 QQ 号）</span>
+openclaw config <span class="nb">set </span>channels.qq.allowlist <span class="s1">'["user1","user2"]'</span>
+</code></pre></div></div>
+
+<p><strong>Q3：如何查看运行日志进行故障排查</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 实时查看 QQ 频道日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/qq.log
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="134-三平台对比与选择建议">13.4 三平台对比与选择建议</h2>
+
+<p>完成三个平台的配置介绍后，有必要对它们的差异做一次系统性梳理，帮助读者在实际项目中做出合理的平台选择。三个平台在技术上都能与 OpenClaw 稳定集成，差异主要体现在用户覆盖范围、办公功能深度和开发者体验等维度。</p>
+
+<p>表13-1 三平台主要特性对比</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>特性</th>
+      <th>企业微信</th>
+      <th>钉钉</th>
+      <th>QQ</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>与微信生态互通</td>
+      <td>支持</td>
+      <td>不支持</td>
+      <td>不支持</td>
+    </tr>
+    <tr>
+      <td>办公自动化能力</td>
+      <td>良好</td>
+      <td>优秀</td>
+      <td>不适用</td>
+    </tr>
+    <tr>
+      <td>审批流程集成</td>
+      <td>良好</td>
+      <td>优秀</td>
+      <td>不支持</td>
+    </tr>
+    <tr>
+      <td>国内用户基数</td>
+      <td>非常大</td>
+      <td>较大</td>
+      <td>非常大</td>
+    </tr>
+    <tr>
+      <td>开发者文档完善度</td>
+      <td>良好</td>
+      <td>良好</td>
+      <td>一般</td>
+    </tr>
+    <tr>
+      <td>企业认证要求</td>
+      <td>需要企业认证</td>
+      <td>需要企业认证</td>
+      <td>个人开发者可用</td>
+    </tr>
+    <tr>
+      <td>基础功能费用</td>
+      <td>免费</td>
+      <td>免费</td>
+      <td>免费</td>
+    </tr>
+    <tr>
+      <td>主要适用场景</td>
+      <td>企业办公、客户服务</td>
+      <td>企业办公、审批考勤</td>
+      <td>个人社交、兴趣社区</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="选择建议">选择建议</h3>
+
+<p>面向对外客户服务或希望覆盖微信用户的企业，优先选择企业微信。企业微信与个人微信的互通能力是其他平台无法复制的差异化优势，尤其适合需要向非员工用户推送通知或提供客服的场景。同时，企业微信的通讯录管理功能可以与现有人事系统对接，简化用户身份管理。</p>
+
+<p>内部流程已深度依赖钉钉的企业，应选择钉钉接入。钉钉的审批流程和 DING 强提醒消息是其核心优势，若 AI Bot 需要参与审批辅助、自动填写日报或集成考勤数据等场景，钉钉能够提供最低摩擦的集成路径。此外，与阿里云服务的天然集成也使得钉钉在已使用阿里云基础设施的企业中具有额外优势。</p>
+
+<p>个人开发者或面向年轻用户群体的项目，选择 QQ 门槛最低。QQ 不要求企业资质认证，个人开发者即可完成注册和接入，开发和测试周期短。对于学习型项目、兴趣社区 Bot 或者希望快速验证产品想法的场景，QQ 是最灵活的起点。</p>
+
+<p>三个平台也可以同时接入。OpenClaw 的多频道架构（详见第11章）支持 Gateway 同时监听多个平台，Bot 的核心逻辑和 AI 模型配置统一管理，无需为每个平台分别部署服务。这意味着已经接入企业微信的团队，可以在几分钟内完成钉钉或 QQ 的追加配置。</p>
+
+<hr />
+
+<h2 id="本章小结">本章小结</h2>
+
+<p>本章系统介绍了企业微信、钉钉和 QQ 三个平台的接入方法。三个平台的配置流程遵循相同的模式：在各平台开发者后台创建应用并获取凭证，然后通过 OpenClaw 的三种配置方式（配置向导、手动编辑、命令行写入）将凭证写入 Gateway 配置，最后重启 Gateway 并通过实际消息验证接入效果。</p>
+
+<p>企业微信适合需要微信生态互通的企业，钉钉适合深度依赖办公自动化的企业，QQ 适合个人开发者和面向年轻用户的项目。三者并非互斥选择，OpenClaw 的多平台架构支持同时接入，统一管理。</p>
+
+<p>关于多平台统一管理的进阶配置，请参阅第11章。下一章（第14章）将介绍通过 API 方式将 OpenClaw 集成至自定义应用程序的方法，适合需要将 AI 能力嵌入现有业务系统的场景。</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

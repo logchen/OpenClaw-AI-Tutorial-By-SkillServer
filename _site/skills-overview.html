@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw 预置技能完全指南 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>OpenClaw 预置技能完全指南 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="OpenClaw 预置技能完全指南" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/skills-overview.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/skills-overview.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="OpenClaw 预置技能完全指南" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"OpenClaw 预置技能完全指南","url":"https://openclaw.indev.cn/skills-overview.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>💡 <strong>核心价值</strong>：OpenClaw 内置了 93 个精选技能，覆盖办公自动化、开发工具、智能家居、内容创作等场景，让你的 AI 助手从”能说”到”能做”。</p>
+</blockquote>
+
+<blockquote>
+  <p>⚠️ <strong>重要提示</strong>：本文基于 OpenClaw 2026.2.9 版本编写，包含 49 个内置技能（预装）、40 个工作区技能（可选）和 4 个额外技能，共计 93 个可用技能。</p>
+</blockquote>
+
+<hr />
+
+<h2 id="-目录">📋 目录</h2>
+
+<ul>
+  <li><a href="#技能概览">技能概览</a></li>
+  <li><a href="#技能分类">技能分类</a></li>
+  <li><a href="#核心技能详解">核心技能详解</a></li>
+  <li><a href="#技能安装与管理">技能安装与管理</a></li>
+  <li><a href="#实战应用场景">实战应用场景</a></li>
+  <li><a href="#常见问题">常见问题</a></li>
+</ul>
+
+<hr />
+
+<h2 id="技能概览">技能概览</h2>
+
+<h3 id="什么是-openclaw-技能">什么是 OpenClaw 技能？</h3>
+
+<p>OpenClaw 技能（Skills）是扩展 AI 助手能力的插件系统。通过安装不同的技能，你可以让 OpenClaw：</p>
+
+<ul>
+  <li>🔐 管理密码和敏感信息（1Password）</li>
+  <li>📝 操作 Apple Notes 和 Reminders</li>
+  <li>🔍 实时搜索互联网（Brave Search）</li>
+  <li>🎨 生成和编辑图片（Nano Banana Pro）</li>
+  <li>📧 收发邮件（Himalaya）</li>
+  <li>🏠 控制智能家居（OpenHue、Eight Sleep）</li>
+  <li>💬 发送消息（iMessage、WhatsApp、Slack）</li>
+  <li>🎵 控制音乐播放（Spotify、Sonos）</li>
+  <li>📊 管理项目（GitHub、Notion、Trello）</li>
+  <li>🌐 自动化浏览器操作（Playwright）</li>
+</ul>
+
+<h3 id="技能统计">技能统计</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>类别</th>
+      <th>数量</th>
+      <th>状态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>内置技能</td>
+      <td>49</td>
+      <td>✅ 预装可用</td>
+    </tr>
+    <tr>
+      <td>工作区技能</td>
+      <td>40</td>
+      <td>📦 可选安装</td>
+    </tr>
+    <tr>
+      <td>额外技能</td>
+      <td>4</td>
+      <td>📦 可选安装</td>
+    </tr>
+    <tr>
+      <td><strong>总计</strong></td>
+      <td><strong>93</strong></td>
+      <td>-</td>
+    </tr>
+  </tbody>
+</table>
+
+<blockquote>
+  <p>💡 <strong>说明</strong>：</p>
+  <ul>
+    <li><strong>内置技能</strong>：OpenClaw 预装的 49 个核心技能，开箱即用</li>
+    <li><strong>工作区技能</strong>：可选安装的 40 个扩展技能，按需添加</li>
+    <li><strong>额外技能</strong>：社区贡献的 4 个特殊技能</li>
+  </ul>
+</blockquote>
+
+<hr />
+
+<h2 id="技能分类">技能分类</h2>
+
+<h3 id="-安全与认证2个">🔐 安全与认证（2个）</h3>
+
+<h4 id="1-1password">1. 1Password</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：管理密码、API密钥、敏感信息</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>安全存储 API 密钥</li>
+      <li>快速填充登录信息</li>
+      <li>团队密码共享</li>
+    </ul>
+  </li>
+  <li><strong>命令示例</strong>：
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你：从1Password获取GitHub的API密钥
+OpenClaw：已获取，密钥为：ghp_xxxx...
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h3 id="-笔记与提醒2个">📝 笔记与提醒（2个）</h3>
+
+<h4 id="2-apple-notes">2. Apple Notes</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：通过 <code class="language-plaintext highlighter-rouge">memo</code> CLI 管理 macOS 备忘录</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>创建、查看、编辑笔记</li>
+      <li>搜索笔记内容</li>
+      <li>导出笔记为 Markdown</li>
+    </ul>
+  </li>
+  <li><strong>命令示例</strong>：
+```
+你：在备忘录里创建一个购物清单
+OpenClaw：已创建！内容：
+    <ul>
+      <li>牛奶</li>
+      <li>面包</li>
+      <li>鸡蛋
+```</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="3-apple-reminders">3. Apple Reminders</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：通过 <code class="language-plaintext highlighter-rouge">remindctl</code> CLI 管理 macOS 提醒事项</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>添加、编辑、完成提醒</li>
+      <li>按日期筛选</li>
+      <li>管理提醒列表</li>
+    </ul>
+  </li>
+  <li><strong>命令示例</strong>：
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你：明天下午3点提醒我开会
+OpenClaw：已添加提醒：明天 15:00 - 开会
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h3 id="-搜索与信息获取3个">🔍 搜索与信息获取（3个）</h3>
+
+<h4 id="4-brave-search">4. Brave Search</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：实时互联网搜索</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>查找最新资讯</li>
+      <li>技术问题排查</li>
+      <li>竞品调研</li>
+    </ul>
+  </li>
+  <li><strong>命令示例</strong>：
+```
+你：搜索2026年AI发展趋势
+OpenClaw：[搜索中…] 找到以下内容：
+    <ol>
+      <li>AI Agent成为主流…</li>
+      <li>多模态模型普及…
+```</li>
+    </ol>
+  </li>
+</ul>
+
+<h4 id="5-google-places">5. Google Places</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要API密钥</li>
+  <li><strong>功能</strong>：查询地点信息、评价、营业时间</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>查找附近餐厅</li>
+      <li>获取地点详情</li>
+      <li>查看用户评价</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="6-session-logs">6. Session Logs</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：搜索和分析历史对话记录</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>查找之前的对话</li>
+      <li>分析使用习惯</li>
+      <li>导出对话记录</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-开发工具8个">💻 开发工具（8个）</h3>
+
+<h4 id="7-github">7. GitHub</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：通过 <code class="language-plaintext highlighter-rouge">gh</code> CLI 管理 GitHub</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>创建、查看 Issue 和 PR</li>
+      <li>管理 CI/CD 运行</li>
+      <li>查询仓库信息</li>
+    </ul>
+  </li>
+  <li><strong>命令示例</strong>：
+```
+你：列出我的GitHub仓库中未关闭的Issue
+OpenClaw：找到3个Issue：
+    <ol>
+      <li>#42 - 修复登录bug</li>
+      <li>#38 - 添加暗黑模式</li>
+      <li>#35 - 优化性能
+```</li>
+    </ol>
+  </li>
+</ul>
+
+<h4 id="8-coding-agent">8. Coding Agent</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：运行 Codex CLI、Claude Code、OpenCode 等编程助手</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>代码生成和重构</li>
+      <li>Bug 修复</li>
+      <li>代码审查</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="9-obsidian">9. Obsidian</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：管理 Obsidian 笔记库</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>创建和编辑 Markdown 笔记</li>
+      <li>管理知识图谱</li>
+      <li>自动化笔记工作流</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="10-oracle">10. Oracle</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：AI 编程助手最佳实践</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>代码提示和补全</li>
+      <li>文件打包</li>
+      <li>会话管理</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="11-skill-creator">11. Skill Creator</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：创建和更新 AgentSkills</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>设计技能结构</li>
+      <li>打包技能资源</li>
+      <li>发布技能到 ClawHub</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="12-mcporter">12. McPorter</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：MCP 服务器管理和调用</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>配置 MCP 服务器</li>
+      <li>调用 MCP 工具</li>
+      <li>管理认证信息</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-通讯与协作5个">📧 通讯与协作（5个）</h3>
+
+<h4 id="13-himalaya">13. Himalaya</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：命令行邮件客户端（IMAP/SMTP）</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>收发邮件</li>
+      <li>搜索邮件</li>
+      <li>管理邮件文件夹</li>
+    </ul>
+  </li>
+  <li><strong>命令示例</strong>：
+```
+你：查看今天收到的邮件
+OpenClaw：今天收到5封邮件：
+    <ol>
+      <li>[工作] 项目进度更新</li>
+      <li>[通知] 账单提醒
+…
+```</li>
+    </ol>
+  </li>
+</ul>
+
+<h4 id="14-imessage-imsg">14. iMessage (imsg)</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：命令行发送 iMessage/SMS</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>发送消息</li>
+      <li>查看聊天记录</li>
+      <li>监控新消息</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="15-slack">15. Slack</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要配置</li>
+  <li><strong>功能</strong>：Slack 消息管理</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>发送消息</li>
+      <li>添加表情反应</li>
+      <li>固定/取消固定消息</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="16-whatsapp-wacli">16. WhatsApp (wacli)</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：WhatsApp 消息管理</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>发送消息</li>
+      <li>搜索聊天记录</li>
+      <li>同步消息历史</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="17-bluebubbles">17. BlueBubbles</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要配置</li>
+  <li><strong>功能</strong>：iMessage 集成（推荐方案）</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>发送和接收 iMessage</li>
+      <li>管理群聊</li>
+      <li>消息自动化</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-创意与多媒体10个">🎨 创意与多媒体（10个）</h3>
+
+<h4 id="18-nano-banana-pro">18. Nano Banana Pro</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要 API 密钥</li>
+  <li><strong>功能</strong>：通过 Gemini 3 Pro Image 生成和编辑图片</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>AI 绘画</li>
+      <li>图片编辑</li>
+      <li>创意设计</li>
+    </ul>
+  </li>
+  <li><strong>命令示例</strong>：
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你：画一只可爱的橙色猫咪
+OpenClaw：[生成中...] 已生成！[发送图片]
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h4 id="19-openai-image-gen">19. OpenAI Image Gen</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要 API 密钥</li>
+  <li><strong>功能</strong>：批量生成图片（OpenAI DALL-E）</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>批量生成图片</li>
+      <li>随机提示词采样</li>
+      <li>生成图片画廊</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="20-openai-whisper-本地">20. OpenAI Whisper (本地)</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：本地语音转文字</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>音频转录</li>
+      <li>会议记录</li>
+      <li>字幕生成</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="21-openai-whisper-api">21. OpenAI Whisper API</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要 API 密钥</li>
+  <li><strong>功能</strong>：云端语音转文字</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>高质量转录</li>
+      <li>多语言支持</li>
+      <li>快速处理</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="22-sag-elevenlabs-tts">22. Sag (ElevenLabs TTS)</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装和 API 密钥</li>
+  <li><strong>功能</strong>：文字转语音（类似 macOS say 命令）</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>生成语音</li>
+      <li>有声读物</li>
+      <li>语音提醒</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="23-sherpa-onnx-tts">23. Sherpa-ONNX TTS</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要配置</li>
+  <li><strong>功能</strong>：本地文字转语音（离线）</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>离线语音生成</li>
+      <li>隐私保护</li>
+      <li>低延迟</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="24-video-frames">24. Video Frames</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装 ffmpeg</li>
+  <li><strong>功能</strong>：提取视频帧和片段</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>视频截图</li>
+      <li>提取关键帧</li>
+      <li>生成 GIF</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="25-gifgrep">25. Gifgrep</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：搜索和下载 GIF</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>搜索 GIF</li>
+      <li>下载动图</li>
+      <li>提取静态帧</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="26-songsee">26. Songsee</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：生成音频频谱图和可视化</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>音频分析</li>
+      <li>频谱可视化</li>
+      <li>音乐制作</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="27-camsnap">27. Camsnap</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：从 RTSP/ONVIF 摄像头捕获画面</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>监控截图</li>
+      <li>视频录制</li>
+      <li>安防集成</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-智能家居5个">🏠 智能家居（5个）</h3>
+
+<h4 id="28-openhue">28. OpenHue</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：控制 Philips Hue 智能灯</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>开关灯光</li>
+      <li>调节亮度和颜色</li>
+      <li>场景切换</li>
+    </ul>
+  </li>
+  <li><strong>命令示例</strong>：
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你：把客厅的灯调成暖黄色
+OpenClaw：已调整！客厅灯光已设置为暖黄色
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h4 id="29-eight-sleep-eightctl">29. Eight Sleep (eightctl)</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：控制 Eight Sleep 智能床垫</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>调节床温</li>
+      <li>设置闹钟</li>
+      <li>查看睡眠数据</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="30-sonos-cli">30. Sonos CLI</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：控制 Sonos 音响</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>播放音乐</li>
+      <li>调节音量</li>
+      <li>分组管理</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="31-blucli">31. Blucli</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：BluOS CLI（Bluesound 音响）</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>设备发现</li>
+      <li>播放控制</li>
+      <li>音量调节</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="32-peekaboo">32. Peekaboo</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：捕获和自动化 macOS UI</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>屏幕截图</li>
+      <li>UI 自动化</li>
+      <li>应用控制</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-音乐与娱乐2个">🎵 音乐与娱乐（2个）</h3>
+
+<h4 id="33-spotify-player">33. Spotify Player</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要配置</li>
+  <li><strong>功能</strong>：终端 Spotify 播放器</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>搜索音乐</li>
+      <li>播放控制</li>
+      <li>歌单管理</li>
+    </ul>
+  </li>
+  <li><strong>命令示例</strong>：
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你：播放周杰伦的歌
+OpenClaw：正在播放：周杰伦 - 晴天
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h4 id="34-weather">34. Weather</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：天气查询（无需 API 密钥）</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>查询当前天气</li>
+      <li>获取天气预报</li>
+      <li>多城市对比</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-办公与生产力12个">📊 办公与生产力（12个）</h3>
+
+<h4 id="35-notion">35. Notion</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：Notion API 集成</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>创建和管理页面</li>
+      <li>数据库操作</li>
+      <li>内容同步</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="36-trello">36. Trello</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要 API 密钥</li>
+  <li><strong>功能</strong>：Trello 看板管理</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>创建卡片</li>
+      <li>管理列表</li>
+      <li>团队协作</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="37-things-macos">37. Things (macOS)</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：Things 3 任务管理</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>添加任务</li>
+      <li>管理项目</li>
+      <li>查询待办事项</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="38-google-workspace-gog">38. Google Workspace (gog)</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：Google 全家桶 CLI</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>Gmail 邮件管理</li>
+      <li>Google Calendar 日程</li>
+      <li>Google Drive 文件</li>
+      <li>Google Sheets 表格</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="39-summarize">39. Summarize</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：总结和提取文本/转录</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>URL 内容总结</li>
+      <li>播客转录</li>
+      <li>本地文件提取</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="40-nano-pdf">40. Nano PDF</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：自然语言编辑 PDF</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>PDF 文本编辑</li>
+      <li>表单填写</li>
+      <li>文档处理</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="41-model-usage">41. Model Usage</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装 CodexBar</li>
+  <li><strong>功能</strong>：查看模型使用统计</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>成本分析</li>
+      <li>使用量统计</li>
+      <li>模型对比</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="42-blogwatcher">42. Blogwatcher</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：监控博客和 RSS/Atom 订阅</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>博客更新提醒</li>
+      <li>RSS 订阅管理</li>
+      <li>内容聚合</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="43-ordercli">43. Ordercli</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：外卖订单查询（Foodora）</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>查看历史订单</li>
+      <li>追踪配送状态</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="44-tmux">44. Tmux</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要安装</li>
+  <li><strong>功能</strong>：远程控制 tmux 会话</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>发送命令</li>
+      <li>读取输出</li>
+      <li>会话管理</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="45-healthcheck">45. Healthcheck</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：主机安全加固和风险配置</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>安全审计</li>
+      <li>防火墙配置</li>
+      <li>SSH 加固</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="46-voice-call">46. Voice Call</h4>
+<ul>
+  <li><strong>状态</strong>：⚠️ 需要配置插件</li>
+  <li><strong>功能</strong>：启动语音通话</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>语音对话</li>
+      <li>实时交互</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-ai-与-llm3个">🤖 AI 与 LLM（3个）</h3>
+
+<h4 id="47-gemini">47. Gemini</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：Gemini CLI 编程辅助和搜索</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>代码生成</li>
+      <li>问题解答</li>
+      <li>Google 搜索</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="48-clawhub">48. ClawHub</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：ClawHub CLI 技能管理</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>搜索技能</li>
+      <li>安装技能</li>
+      <li>发布技能</li>
+    </ul>
+  </li>
+  <li><strong>命令示例</strong>：
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你：从ClawHub安装brave-search技能
+OpenClaw：[安装中...] 已安装！brave-search v1.0.0
+</code></pre></div>    </div>
+  </li>
+</ul>
+
+<h4 id="49-transcript-api">49. Transcript API</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：抓取 YouTube 视频字幕</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>提取视频字幕</li>
+      <li>生成时间戳</li>
+      <li>内容分析</li>
+    </ul>
+  </li>
+</ul>
+
+<h3 id="-网络与自动化3个">🌐 网络与自动化（3个）</h3>
+
+<h4 id="50-bear-notes">50. Bear Notes</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装</li>
+  <li><strong>功能</strong>：通过 grizzly CLI 管理 Bear 笔记</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>创建笔记</li>
+      <li>搜索内容</li>
+      <li>标签管理</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="51-design-doc-mermaid">51. Design Doc Mermaid</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装（推测）</li>
+  <li><strong>功能</strong>：生成 Mermaid 图表</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>架构图</li>
+      <li>流程图</li>
+      <li>时序图</li>
+    </ul>
+  </li>
+</ul>
+
+<h4 id="52-file-system-manager">52. File System Manager</h4>
+<ul>
+  <li><strong>状态</strong>：✅ 已安装（推测）</li>
+  <li><strong>功能</strong>：本地文件系统管理</li>
+  <li><strong>使用场景</strong>：
+    <ul>
+      <li>文件读写</li>
+      <li>批量操作</li>
+      <li>目录管理</li>
+    </ul>
+  </li>
+</ul>
+
+<hr />
+
+<h2 id="核心技能详解">核心技能详解</h2>
+
+<h3 id="-必装技能-top-10">🌟 必装技能 Top 10</h3>
+
+<p>根据使用频率和实用性，以下是最推荐安装的 10 个技能：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>排名</th>
+      <th>技能</th>
+      <th>分类</th>
+      <th>推荐理由</th>
+      <th>安装难度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td><strong>Brave Search</strong></td>
+      <td>搜索</td>
+      <td>实时互联网搜索，解决信息过时问题</td>
+      <td>⭐ 简单</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td><strong>GitHub</strong></td>
+      <td>开发</td>
+      <td>开发者必备，管理代码仓库</td>
+      <td>⭐ 简单</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td><strong>Nano Banana Pro</strong></td>
+      <td>创意</td>
+      <td>AI 绘画，创意工作必备</td>
+      <td>⭐⭐ 中等</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td><strong>Apple Notes</strong></td>
+      <td>笔记</td>
+      <td>Mac 用户必备，无缝集成</td>
+      <td>⭐ 简单</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td><strong>Apple Reminders</strong></td>
+      <td>提醒</td>
+      <td>日程管理，跨设备同步</td>
+      <td>⭐ 简单</td>
+    </tr>
+    <tr>
+      <td>6</td>
+      <td><strong>Notion</strong></td>
+      <td>办公</td>
+      <td>知识管理，团队协作</td>
+      <td>⭐⭐ 中等</td>
+    </tr>
+    <tr>
+      <td>7</td>
+      <td><strong>Weather</strong></td>
+      <td>工具</td>
+      <td>天气查询，无需 API</td>
+      <td>⭐ 简单</td>
+    </tr>
+    <tr>
+      <td>8</td>
+      <td><strong>Peekaboo</strong></td>
+      <td>工具</td>
+      <td>截图和 UI 自动化</td>
+      <td>⭐ 简单</td>
+    </tr>
+    <tr>
+      <td>9</td>
+      <td><strong>ClawHub</strong></td>
+      <td>管理</td>
+      <td>技能市场，扩展能力</td>
+      <td>⭐ 简单</td>
+    </tr>
+    <tr>
+      <td>10</td>
+      <td><strong>1Password</strong></td>
+      <td>安全</td>
+      <td>密码管理，保护隐私</td>
+      <td>⭐⭐ 中等</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="-场景化技能推荐">🎯 场景化技能推荐</h3>
+
+<h4 id="场景1内容创作者">场景1：内容创作者</h4>
+
+<p><strong>推荐技能组合</strong>：</p>
+<ul>
+  <li>Brave Search（资料搜索）</li>
+  <li>Nano Banana Pro（配图生成）</li>
+  <li>Summarize（内容总结）</li>
+  <li>Notion（内容管理）</li>
+  <li>Transcript API（视频字幕）</li>
+</ul>
+
+<p><strong>工作流示例</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 用 Brave Search 搜索热点话题
+2. 用 Summarize 总结相关文章
+3. 用 Nano Banana Pro 生成配图
+4. 用 Notion 整理内容
+5. 发布到各平台
+</code></pre></div></div>
+
+<h4 id="场景2程序员">场景2：程序员</h4>
+
+<p><strong>推荐技能组合</strong>：</p>
+<ul>
+  <li>GitHub（代码管理）</li>
+  <li>Coding Agent（代码生成）</li>
+  <li>Obsidian（技术笔记）</li>
+  <li>Gemini（编程辅助）</li>
+  <li>Tmux（终端管理）</li>
+</ul>
+
+<p><strong>工作流示例</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 用 GitHub 查看 Issue
+2. 用 Coding Agent 生成代码
+3. 用 Obsidian 记录技术笔记
+4. 用 Gemini 解决技术问题
+5. 用 Tmux 管理开发环境
+</code></pre></div></div>
+
+<h4 id="场景3知识工作者">场景3：知识工作者</h4>
+
+<p><strong>推荐技能组合</strong>：</p>
+<ul>
+  <li>Apple Notes（快速记录）</li>
+  <li>Apple Reminders（任务管理）</li>
+  <li>Notion（知识库）</li>
+  <li>Google Workspace（办公套件）</li>
+  <li>Things（GTD 管理）</li>
+</ul>
+
+<p><strong>工作流示例</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 用 Apple Notes 快速记录想法
+2. 用 Apple Reminders 设置提醒
+3. 用 Notion 整理知识库
+4. 用 Google Workspace 处理邮件和日程
+5. 用 Things 管理项目任务
+</code></pre></div></div>
+
+<h4 id="场景4智能家居爱好者">场景4：智能家居爱好者</h4>
+
+<p><strong>推荐技能组合</strong>：</p>
+<ul>
+  <li>OpenHue（智能灯光）</li>
+  <li>Eight Sleep（智能床垫）</li>
+  <li>Sonos CLI（智能音响）</li>
+  <li>Weather（天气查询）</li>
+  <li>Peekaboo（自动化控制）</li>
+</ul>
+
+<p><strong>工作流示例</strong>：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 早上：根据天气自动调节灯光
+2. 白天：根据日程自动播放音乐
+3. 晚上：自动调节床温
+4. 全天：语音控制所有设备
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="技能安装与管理">技能安装与管理</h2>
+
+<h3 id="安装方式">安装方式</h3>
+
+<h4 id="方式1通过-clawhub-cli推荐">方式1：通过 ClawHub CLI（推荐）</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装单个技能</span>
+npx clawhub@latest <span class="nb">install </span>brave-search
+
+<span class="c"># 安装多个技能</span>
+npx clawhub@latest <span class="nb">install </span>brave-search nano-banana-pro github
+
+<span class="c"># 查看已安装技能</span>
+npx clawhub@latest list
+
+<span class="c"># 更新技能</span>
+npx clawhub@latest update brave-search
+
+<span class="c"># 卸载技能</span>
+npx clawhub@latest uninstall brave-search
+</code></pre></div></div>
+
+<h4 id="方式2对话式安装">方式2：对话式安装</h4>
+
+<p>直接在 OpenClaw 中对话：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你：安装 brave-search 技能
+
+OpenClaw：好的，正在安装 brave-search...
+[安装中...]
+✅ 安装成功！brave-search v1.0.0
+现在你可以使用实时搜索功能了！
+</code></pre></div></div>
+
+<h4 id="方式3手动安装">方式3：手动安装</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 1. 克隆技能仓库</span>
+git clone https://github.com/openclaw/skills
+
+<span class="c"># 2. 复制到技能目录</span>
+<span class="nb">cp</span> <span class="nt">-r</span> skills/skills/&lt;作者&gt;/&lt;技能名&gt; ~/.openclaw/skills/
+
+<span class="c"># 3. 重启 OpenClaw Gateway</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<h3 id="技能状态说明">技能状态说明</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>状态</th>
+      <th>图标</th>
+      <th>说明</th>
+      <th>操作</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>已安装</td>
+      <td>✅</td>
+      <td>技能已安装并可用</td>
+      <td>直接使用</td>
+    </tr>
+    <tr>
+      <td>可用</td>
+      <td>🟢</td>
+      <td>技能可用但未安装</td>
+      <td>点击安装</td>
+    </tr>
+    <tr>
+      <td>需要配置</td>
+      <td>⚠️</td>
+      <td>需要配置 API 密钥或环境</td>
+      <td>查看配置指南</td>
+    </tr>
+    <tr>
+      <td>需要安装依赖</td>
+      <td>🔧</td>
+      <td>需要安装外部工具</td>
+      <td>按提示安装</td>
+    </tr>
+    <tr>
+      <td>已禁用</td>
+      <td>⛔</td>
+      <td>技能已禁用</td>
+      <td>点击启用</td>
+    </tr>
+    <tr>
+      <td>缺少依赖</td>
+      <td>❌</td>
+      <td>缺少必需的工具或配置</td>
+      <td>安装依赖</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="技能配置">技能配置</h3>
+
+<h4 id="配置-api-密钥">配置 API 密钥</h4>
+
+<p>某些技能需要 API 密钥才能使用：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 方式1：通过环境变量</span>
+<span class="nb">export </span><span class="nv">GEMINI_API_KEY</span><span class="o">=</span><span class="s2">"your-api-key"</span>
+<span class="nb">export </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"your-api-key"</span>
+<span class="nb">export </span><span class="nv">ELEVENLABS_API_KEY</span><span class="o">=</span><span class="s2">"your-api-key"</span>
+
+<span class="c"># 方式2：通过配置文件</span>
+<span class="c"># 编辑 ~/.openclaw/openclaw.json</span>
+<span class="o">{</span>
+  <span class="s2">"env"</span>: <span class="o">{</span>
+    <span class="s2">"GEMINI_API_KEY"</span>: <span class="s2">"your-api-key"</span>,
+    <span class="s2">"OPENAI_API_KEY"</span>: <span class="s2">"your-api-key"</span>
+  <span class="o">}</span>
+<span class="o">}</span>
+
+<span class="c"># 方式3：通过 OpenClaw Dashboard</span>
+<span class="c"># 访问 http://127.0.0.1:18789/</span>
+<span class="c"># 进入 Settings -&gt; Skills -&gt; 选择技能 -&gt; API Key -&gt; Save key</span>
+</code></pre></div></div>
+
+<h4 id="安装外部依赖">安装外部依赖</h4>
+
+<p>某些技能需要安装外部工具：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Homebrew（macOS/Linux）</span>
+brew <span class="nb">install </span>ffmpeg        <span class="c"># Video Frames</span>
+brew <span class="nb">install </span>himalaya      <span class="c"># Himalaya Email</span>
+brew <span class="nb">install </span>whisper       <span class="c"># OpenAI Whisper</span>
+brew <span class="nb">install </span>openhue       <span class="c"># OpenHue</span>
+brew <span class="nb">install </span>camsnap       <span class="c"># Camsnap</span>
+
+<span class="c"># npm（Node.js）</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> @steipete/oracle  <span class="c"># Oracle</span>
+
+<span class="c"># uv（Python）</span>
+uv tool <span class="nb">install </span>nano-pdf   <span class="c"># Nano PDF</span>
+
+<span class="c"># Go</span>
+go <span class="nb">install </span>github.com/user/tool@latest
+</code></pre></div></div>
+
+<h3 id="技能管理最佳实践">技能管理最佳实践</h3>
+
+<h4 id="1-按需安装">1. 按需安装</h4>
+
+<p>不要一次性安装所有技能，根据实际需求逐步安装：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>✅ 推荐：先安装核心技能（Brave Search、GitHub、Apple Notes）
+❌ 不推荐：一次性安装所有技能
+</code></pre></div></div>
+
+<h4 id="2-定期更新">2. 定期更新</h4>
+
+<p>定期更新技能以获取新功能和 bug 修复：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查更新</span>
+npx clawhub@latest update <span class="nt">--check</span>
+
+<span class="c"># 更新所有技能</span>
+npx clawhub@latest update <span class="nt">--all</span>
+</code></pre></div></div>
+
+<h4 id="3-备份配置">3. 备份配置</h4>
+
+<p>定期备份技能配置：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 备份技能目录</span>
+<span class="nb">cp</span> <span class="nt">-r</span> ~/.openclaw/skills ~/openclaw-skills-backup
+
+<span class="c"># 备份配置文件</span>
+<span class="nb">cp</span> ~/.openclaw/openclaw.json ~/openclaw-config-backup.json
+</code></pre></div></div>
+
+<h4 id="4-测试新技能">4. 测试新技能</h4>
+
+<p>在测试环境中先测试新技能：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建测试工作区</span>
+<span class="nb">mkdir</span> ~/openclaw-test
+<span class="nb">cd</span> ~/openclaw-test
+
+<span class="c"># 安装技能到测试工作区</span>
+npx clawhub@latest <span class="nb">install</span> &lt;skill-name&gt; <span class="nt">--dir</span> ./skills
+
+<span class="c"># 测试完成后再安装到全局</span>
+npx clawhub@latest <span class="nb">install</span> &lt;skill-name&gt;
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="实战应用场景">实战应用场景</h2>
+
+<h3 id="场景1自动化内容创作">场景1：自动化内容创作</h3>
+
+<p><strong>目标</strong>：每天自动生成一篇 AI 资讯文章</p>
+
+<p><strong>使用技能</strong>：</p>
+<ul>
+  <li>Brave Search（搜索资讯）</li>
+  <li>Summarize（总结内容）</li>
+  <li>Nano Banana Pro（生成配图）</li>
+  <li>Notion（保存文章）</li>
+</ul>
+
+<p><strong>工作流</strong>：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 早上8点自动触发
+2. 用 Brave Search 搜索"AI 最新资讯"
+3. 用 Summarize 总结前5篇文章
+4. 用 Nano Banana Pro 生成配图
+5. 用 Notion 保存文章
+6. 发送通知到飞书
+</code></pre></div></div>
+
+<p><strong>实现代码</strong>（伪代码）：</p>
+
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 定时任务：每天早上8点执行</span>
+<span class="nx">schedule</span><span class="p">(</span><span class="dl">'</span><span class="s1">0 8 * * *</span><span class="dl">'</span><span class="p">,</span> <span class="k">async</span> <span class="p">()</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="c1">// 1. 搜索资讯</span>
+  <span class="kd">const</span> <span class="nx">articles</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">braveSearch</span><span class="p">(</span><span class="dl">'</span><span class="s1">AI 最新资讯</span><span class="dl">'</span><span class="p">);</span>
+  
+  <span class="c1">// 2. 总结内容</span>
+  <span class="kd">const</span> <span class="nx">summary</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">summarize</span><span class="p">(</span><span class="nx">articles</span><span class="p">.</span><span class="nx">slice</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">5</span><span class="p">));</span>
+  
+  <span class="c1">// 3. 生成配图</span>
+  <span class="kd">const</span> <span class="nx">image</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">nanoBananaPro</span><span class="p">(</span><span class="dl">'</span><span class="s1">AI technology illustration</span><span class="dl">'</span><span class="p">);</span>
+  
+  <span class="c1">// 4. 保存到 Notion</span>
+  <span class="k">await</span> <span class="nx">notion</span><span class="p">.</span><span class="nx">createPage</span><span class="p">({</span>
+    <span class="na">title</span><span class="p">:</span> <span class="s2">`AI 资讯 </span><span class="p">${</span><span class="k">new</span> <span class="nb">Date</span><span class="p">().</span><span class="nx">toLocaleDateString</span><span class="p">()}</span><span class="s2">`</span><span class="p">,</span>
+    <span class="na">content</span><span class="p">:</span> <span class="nx">summary</span><span class="p">,</span>
+    <span class="na">cover</span><span class="p">:</span> <span class="nx">image</span>
+  <span class="p">});</span>
+  
+  <span class="c1">// 5. 发送通知</span>
+  <span class="k">await</span> <span class="nx">feishu</span><span class="p">.</span><span class="nx">sendMessage</span><span class="p">(</span><span class="dl">'</span><span class="s1">今日 AI 资讯已生成！</span><span class="dl">'</span><span class="p">);</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<h3 id="场景2智能家居自动化">场景2：智能家居自动化</h3>
+
+<p><strong>目标</strong>：根据天气和时间自动控制家居设备</p>
+
+<p><strong>使用技能</strong>：</p>
+<ul>
+  <li>Weather（天气查询）</li>
+  <li>OpenHue（智能灯光）</li>
+  <li>Eight Sleep（智能床垫）</li>
+  <li>Sonos CLI（智能音响）</li>
+</ul>
+
+<p><strong>工作流</strong>：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>早上7点：
+- 查询天气
+- 如果晴天：灯光调为明亮白色
+- 如果阴天：灯光调为暖黄色
+- 床温调至舒适温度
+- 播放轻音乐
+
+晚上10点：
+- 灯光逐渐调暗
+- 床温调至睡眠温度
+- 停止音乐播放
+</code></pre></div></div>
+
+<h3 id="场景3开发工作流自动化">场景3：开发工作流自动化</h3>
+
+<p><strong>目标</strong>：自动化代码审查和部署流程</p>
+
+<p><strong>使用技能</strong>：</p>
+<ul>
+  <li>GitHub（代码管理）</li>
+  <li>Coding Agent（代码审查）</li>
+  <li>Slack（团队通知）</li>
+  <li>Tmux（终端管理）</li>
+</ul>
+
+<p><strong>工作流</strong>：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 监听 GitHub PR 事件
+2. 用 Coding Agent 自动审查代码
+3. 如果发现问题：
+   - 在 PR 中添加评论
+   - 发送 Slack 通知
+4. 如果通过审查：
+   - 自动合并 PR
+   - 触发部署流程
+   - 发送成功通知
+</code></pre></div></div>
+
+<h3 id="场景4知识管理自动化">场景4：知识管理自动化</h3>
+
+<p><strong>目标</strong>：自动整理和归档网页文章</p>
+
+<p><strong>使用技能</strong>：</p>
+<ul>
+  <li>Brave Search（搜索文章）</li>
+  <li>Summarize（提取内容）</li>
+  <li>Notion（知识库）</li>
+  <li>Obsidian（笔记管理）</li>
+</ul>
+
+<p><strong>工作流</strong>：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 收藏网页文章
+2. 用 Summarize 提取核心内容
+3. 自动生成摘要和标签
+4. 保存到 Notion 知识库
+5. 同步到 Obsidian 笔记
+6. 建立知识图谱链接
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="常见问题">常见问题</h2>
+
+<h3 id="q1技能安装失败怎么办">Q1：技能安装失败怎么办？</h3>
+
+<p><strong>A</strong>：按以下步骤排查：</p>
+
+<ol>
+  <li><strong>检查网络连接</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ping github.com
+</code></pre></div>    </div>
+  </li>
+  <li><strong>检查依赖</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查是否安装了必需的工具</span>
+which npm
+which git
+</code></pre></div>    </div>
+  </li>
+  <li><strong>查看错误日志</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw logs <span class="nt">--skill</span> &lt;skill-name&gt;
+</code></pre></div>    </div>
+  </li>
+  <li><strong>手动安装</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>git clone https://github.com/openclaw/skills
+<span class="nb">cp</span> <span class="nt">-r</span> skills/skills/&lt;skill-name&gt; ~/.openclaw/skills/
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="q2技能需要-api-密钥如何获取">Q2：技能需要 API 密钥，如何获取？</h3>
+
+<p><strong>A</strong>：不同服务的 API 密钥获取方式：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>服务</th>
+      <th>获取地址</th>
+      <th>价格</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Gemini</td>
+      <td>https://makersuite.google.com/app/apikey</td>
+      <td>免费额度</td>
+    </tr>
+    <tr>
+      <td>OpenAI</td>
+      <td>https://platform.openai.com/api-keys</td>
+      <td>按量付费</td>
+    </tr>
+    <tr>
+      <td>ElevenLabs</td>
+      <td>https://elevenlabs.io/api</td>
+      <td>免费额度</td>
+    </tr>
+    <tr>
+      <td>Google Places</td>
+      <td>https://console.cloud.google.com/</td>
+      <td>免费额度</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="q3技能占用太多资源怎么办">Q3：技能占用太多资源怎么办？</h3>
+
+<p><strong>A</strong>：优化建议：</p>
+
+<ol>
+  <li><strong>禁用不常用的技能</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw skill disable &lt;skill-name&gt;
+</code></pre></div>    </div>
+  </li>
+  <li><strong>限制并发数</strong>：
+    <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"skills"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"maxConcurrent"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>    </div>
+  </li>
+  <li><strong>清理缓存</strong>：
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw cache clear
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="q4如何开发自定义技能">Q4：如何开发自定义技能？</h3>
+
+<p><strong>A</strong>：参考 <a href="08-skills-extension.md">第8章：Skills扩展</a> 中的开发指南。</p>
+
+<h3 id="q5技能更新后出现问题怎么办">Q5：技能更新后出现问题怎么办？</h3>
+
+<p><strong>A</strong>：回滚到之前的版本：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看技能版本历史</span>
+npx clawhub@latest versions &lt;skill-name&gt;
+
+<span class="c"># 回滚到指定版本</span>
+npx clawhub@latest <span class="nb">install</span> &lt;skill-name&gt;@1.0.0
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="总结">总结</h2>
+
+<p>OpenClaw 的 93 个可用技能覆盖了工作和生活的方方面面：</p>
+
+<ul>
+  <li>🔐 <strong>安全认证</strong>：1Password 保护隐私</li>
+  <li>📝 <strong>笔记管理</strong>：Apple Notes、Notion、Obsidian</li>
+  <li>🔍 <strong>信息搜索</strong>：Brave Search 实时搜索</li>
+  <li>💻 <strong>开发工具</strong>：GitHub、Coding Agent</li>
+  <li>📧 <strong>通讯协作</strong>：Slack、WhatsApp、iMessage</li>
+  <li>🎨 <strong>创意多媒体</strong>：Nano Banana Pro、Whisper</li>
+  <li>🏠 <strong>智能家居</strong>：OpenHue、Eight Sleep、Sonos</li>
+  <li>📊 <strong>办公生产</strong>：Notion、Trello、Google Workspace</li>
+</ul>
+
+<p><strong>推荐安装顺序</strong>：</p>
+
+<ol>
+  <li><strong>基础套装</strong>（必装）：
+    <ul>
+      <li>Brave Search</li>
+      <li>Apple Notes</li>
+      <li>Apple Reminders</li>
+      <li>Weather</li>
+    </ul>
+  </li>
+  <li><strong>进阶套装</strong>（推荐）：
+    <ul>
+      <li>GitHub</li>
+      <li>Notion</li>
+      <li>Nano Banana Pro</li>
+      <li>Peekaboo</li>
+    </ul>
+  </li>
+  <li><strong>专业套装</strong>（按需）：
+    <ul>
+      <li>开发者：Coding Agent、Obsidian、Gemini</li>
+      <li>创作者：Summarize、Transcript API、Video Frames</li>
+      <li>智能家居：OpenHue、Eight Sleep、Sonos</li>
+    </ul>
+  </li>
+</ol>
+
+<p><strong>下一步</strong>：</p>
+
+<ul>
+  <li>📖 阅读 <a href="08-skills-extension.md">第8章：Skills扩展</a> 了解更多</li>
+  <li>🚀 访问 <a href="https://clawhub.com">ClawHub</a> 探索更多技能</li>
+  <li>💬 加入社区交流使用经验</li>
+</ul>
+
+<hr />
+
+<p><strong>相关链接</strong>：</p>
+
+<ul>
+  <li><a href="https://docs.openclaw.ai">OpenClaw 官方文档</a></li>
+  <li><a href="https://clawhub.com">ClawHub 技能市场</a></li>
+  <li><a href="https://github.com/openclaw/skills">GitHub 技能仓库</a></li>
+  <li><a href="https://github.com/openclaw/openclaw/discussions">社区讨论区</a></li>
+</ul>
+
+<p><strong>最后更新</strong>：2026年2月13日<br />
+<strong>适用版本</strong>：OpenClaw 2026.2.9<br />
+<strong>技能总数</strong>：93个（49个内置 + 40个工作区 + 4个额外）</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

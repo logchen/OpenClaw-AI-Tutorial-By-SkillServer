@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw Node 节点完全指南 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>OpenClaw Node 节点完全指南 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="OpenClaw Node 节点完全指南" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/backups/format-simple-20260220-160949/17-node-management.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/backups/format-simple-20260220-160949/17-node-management.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="OpenClaw Node 节点完全指南" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"OpenClaw Node 节点完全指南","url":"https://openclaw.indev.cn/backups/format-simple-20260220-160949/17-node-management.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h2 id="目录">目录</h2>
+
+<ol>
+  <li><a href="#什么是-node-节点">什么是 Node 节点</a></li>
+  <li><a href="#node-节点架构">Node 节点架构</a></li>
+  <li><a href="#node-节点类型">Node 节点类型</a></li>
+  <li><a href="#节点配对流程">节点配对流程</a></li>
+  <li><a href="#节点管理">节点管理</a></li>
+  <li><a href="#节点命令系统">节点命令系统</a></li>
+  <li><a href="#远程执行">远程执行</a></li>
+  <li><a href="#浏览器代理">浏览器代理</a></li>
+  <li><a href="#节点权限管理">节点权限管理</a></li>
+  <li><a href="#实战场景">实战场景</a></li>
+  <li><a href="#故障排查">故障排查</a></li>
+  <li><a href="#最佳实践">最佳实践</a></li>
+</ol>
+
+<hr />
+
+<h2 id="什么是-node-节点">什么是 Node 节点</h2>
+
+<h3 id="概述">概述</h3>
+
+<p>OpenClaw Node（节点）是一个<strong>分布式计算单元</strong>，允许你将 AI Agent 的工具执行能力扩展到多台设备上。通过 Node 系统，你可以：</p>
+
+<ul>
+  <li>🖥️ <strong>远程执行命令</strong>：在其他设备上运行命令和脚本</li>
+  <li>🌐 <strong>浏览器代理</strong>：通过远程设备访问网页（绕过地域限制）</li>
+  <li>📱 <strong>移动设备集成</strong>：将手机、平板作为执行节点</li>
+  <li>🔧 <strong>资源分配</strong>：将计算密集型任务分配到专用机器</li>
+  <li>🏢 <strong>企业部署</strong>：构建多节点 AI 基础设施</li>
+</ul>
+
+<h3 id="核心概念">核心概念</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌─────────────┐
+│   Gateway   │ ← 中央控制节点
+└──────┬──────┘
+       │
+       ├─────────┐
+       │         │
+   ┌───▼───┐ ┌──▼────┐
+   │ Node1 │ │ Node2 │ ← 执行节点
+   └───────┘ └───────┘
+   (Mac)     (Linux)
+</code></pre></div></div>
+
+<ul>
+  <li><strong>Gateway</strong>：中央控制节点，负责协调和分发任务</li>
+  <li><strong>Node</strong>：执行节点，接收并执行来自 Gateway 的命令</li>
+  <li><strong>WebSocket 连接</strong>：Gateway 和 Node 之间通过 WebSocket 保持长连接</li>
+  <li><strong>命令调用</strong>：Gateway 通过 RPC 机制调用 Node 上的命令</li>
+</ul>
+
+<hr />
+
+<h2 id="node-节点架构">Node 节点架构</h2>
+
+<h3 id="连接流程">连接流程</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌──────────┐                    ┌──────────┐
+│   Node   │                    │ Gateway  │
+└────┬─────┘                    └────┬─────┘
+     │                               │
+     │  1. WebSocket Connect         │
+     ├──────────────────────────────&gt;│
+     │                               │
+     │  2. Device Identity           │
+     ├──────────────────────────────&gt;│
+     │                               │
+     │  3. Pairing Request (if new)  │
+     │&lt;──────────────────────────────┤
+     │                               │
+     │  4. Pairing Approval          │
+     ├──────────────────────────────&gt;│
+     │                               │
+     │  5. Node Registration         │
+     │&lt;──────────────────────────────┤
+     │                               │
+     │  6. Ready for Commands        │
+     │&lt;─────────────────────────────&gt;│
+     └───────────────────────────────┘
+</code></pre></div></div>
+
+<h3 id="node-session-数据结构">Node Session 数据结构</h3>
+
+<p>每个连接的 Node 都会创建一个 Session，包含以下信息：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="nl">nodeId</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>              <span class="c1">// 节点唯一标识</span>
+  <span class="nx">connId</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>              <span class="c1">// 连接 ID</span>
+  <span class="nx">displayName</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>         <span class="c1">// 显示名称</span>
+  <span class="nx">platform</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>            <span class="c1">// 平台（darwin、linux、win32、ios、android）</span>
+  <span class="nx">version</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>             <span class="c1">// OpenClaw 版本</span>
+  <span class="nx">coreVersion</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>         <span class="c1">// 核心版本</span>
+  <span class="nx">uiVersion</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>           <span class="c1">// UI 版本</span>
+  <span class="nx">deviceFamily</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>        <span class="c1">// 设备系列（iPhone、iPad、Mac）</span>
+  <span class="nx">modelIdentifier</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>     <span class="c1">// 设备型号</span>
+  <span class="nx">remoteIp</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>            <span class="c1">// 远程 IP 地址</span>
+  <span class="nx">caps</span><span class="p">:</span> <span class="kr">string</span><span class="p">[],</span>              <span class="c1">// 能力列表</span>
+  <span class="nx">commands</span><span class="p">:</span> <span class="kr">string</span><span class="p">[],</span>          <span class="c1">// 支持的命令列表</span>
+  <span class="nx">permissions</span><span class="p">:</span> <span class="nx">object</span><span class="p">,</span>         <span class="c1">// 权限配置</span>
+  <span class="nx">pathEnv</span><span class="p">:</span> <span class="kr">string</span><span class="p">,</span>             <span class="c1">// PATH 环境变量</span>
+  <span class="nx">connectedAtMs</span><span class="p">:</span> <span class="kr">number</span>        <span class="c1">// 连接时间戳</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="node-节点类型">Node 节点类型</h2>
+
+<h3 id="1-桌面节点desktop-node">1. 桌面节点（Desktop Node）</h3>
+
+<p><strong>平台</strong>：macOS、Linux、Windows</p>
+
+<p><strong>用途</strong>：</p>
+
+<ul>
+  <li>执行系统命令</li>
+  <li>文件操作</li>
+  <li>开发工具集成</li>
+  <li>浏览器自动化</li>
+</ul>
+
+<p><strong>配置示例</strong>：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"nodes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"desktop-mac"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"displayName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MacBook Pro"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"platform"</span><span class="p">:</span><span class="w"> </span><span class="s2">"darwin"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"caps"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"exec"</span><span class="p">,</span><span class="w"> </span><span class="s2">"browser"</span><span class="p">,</span><span class="w"> </span><span class="s2">"file"</span><span class="p">],</span><span class="w">
+      </span><span class="nl">"commands"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"system.execApprovals.get"</span><span class="p">,</span><span class="w"> </span><span class="s2">"system.execApprovals.set"</span><span class="p">,</span><span class="w"> </span><span class="s2">"browser.proxy"</span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="2-移动节点mobile-node">2. 移动节点（Mobile Node）</h3>
+
+<p><strong>平台</strong>：iOS、Android</p>
+
+<p><strong>用途</strong>：</p>
+
+<ul>
+  <li>移动端浏览器访问</li>
+  <li>移动网络代理</li>
+  <li>设备特定功能（相机、传感器）</li>
+  <li>移动应用自动化</li>
+</ul>
+
+<p><strong>特点</strong>：</p>
+
+<ul>
+  <li>自动识别为移动平台</li>
+  <li>支持移动网络环境</li>
+  <li>可用于绕过桌面端限制</li>
+</ul>
+
+<p><strong>检测代码</strong>：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">isMobilePlatform</span> <span class="o">=</span> <span class="p">(</span><span class="nx">platform</span><span class="p">:</span> <span class="kr">string</span><span class="p">):</span> <span class="nx">boolean</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="k">return</span> <span class="nx">platform</span> <span class="o">===</span> <span class="dl">"</span><span class="s2">ios</span><span class="dl">"</span> <span class="o">||</span> <span class="nx">platform</span> <span class="o">===</span> <span class="dl">"</span><span class="s2">android</span><span class="dl">"</span><span class="p">;</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<h3 id="3-服务器节点server-node">3. 服务器节点（Server Node）</h3>
+
+<p><strong>平台</strong>：Linux Server、Docker</p>
+
+<p><strong>用途</strong>：</p>
+
+<ul>
+  <li>后台任务执行</li>
+  <li>定时任务</li>
+  <li>数据处理</li>
+  <li>API 服务</li>
+</ul>
+
+<p><strong>配置示例</strong>：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"nodes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"server-prod"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"displayName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"
+com
+</span></code></pre></div></div>
+
+<h4 id="2-gateway-收到请求">2. Gateway 收到请求</h4>
+
+<p>Gateway 广播配对请求事件：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"event"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node.pair.requested"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"requestId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_abc123"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"nodeId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node_xyz789"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"displayName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MacBook Pro"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"platform"</span><span class="p">:</span><span class="w"> </span><span class="s2">"darwin"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"publicKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h4 id="3-用户批准">3. 用户批准</h4>
+
+<p>通过 Control UI 或命令行批准：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 命令行批准</span>
+openclaw node pair approve req_abc123
+
+<span class="c"># 或拒绝</span>
+openclaw node pair reject req_abc123
+</code></pre></div></div>
+
+<h4 id="4-配对完成">4. 配对完成</h4>
+
+<p>Gateway 返回配对结果：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"event"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node.pair.resolved"</span><span class="p">,</span><span class="w">
+  </span><span class="nl">"payload"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"requestId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"req_abc123"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"approved"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"device"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"deviceId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node_xyz789"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"displayName"</span><span class="p">:</span><span class="w"> </span><span class="s2">"MacBook Pro"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"token"</span><span class="p">:</span><span class="w"> </span><span class="s2">"..."</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="配对数据存储">配对数据存储</h3>
+
+<p>配对信息存储在 <code class="language-plaintext highlighter-rouge">~/.openclaw-{gateway-id}/pairing/</code> 目录：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>~/.openclaw-{gateway-id}/
+├── pairing/
+│   ├── nodes.json          # 已配对的节点列表
+│   ├── pending.json        # 待批准的配对请求
+│   └── tokens/             # 节点认证 Token
+│       └── node_xyz789.json
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="节点管理">节点管理</h2>
+
+<h3 id="查看节点列表">查看节点列表</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看所有节点（已配对 + 在线）</span>
+openclaw nodes list
+
+<span class="c"># 只查看在线节点</span>
+openclaw nodes list <span class="nt">--online</span>
+
+<span class="c"># 查看节点详情</span>
+openclaw nodes get node_xyz789
+</code></pre></div></div>
+
+<p><strong>输出示例</strong>：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌─────────────┬──────────────┬──────────┬─────────┬────────────┐
+│ Node ID     │ Display Name │ Platform │ Status  │ Connected  │
+├─────────────┼──────────────┼──────────┼─────────┼────────────┤
+│ node_xyz789 │ MacBook Pro  │ darwin   │ online  │ 2h ago     │
+│ node_abc123 │ Linux Server │ linux    │ offline │ 1d ago     │
+│ node_def456 │ iPhone 15    │ ios      │ online  │ 5m ago     │
+└─────────────┴──────────────┴──────────┴─────────┴────────────┘
+</code></pre></div></div>
+
+<h3 id="重命名节点">重命名节点</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw nodes rename node_xyz789 <span class="s2">"Development Mac"</span>
+</code></pre></div></div>
+
+<h3 id="删除节点">删除节点</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 删除配对</span>
+openclaw nodes unpair node_xyz789
+
+<span class="c"># 强制删除（即使在线）</span>
+openclaw nodes unpair node_xyz789 <span class="nt">--force</span>
+</code></pre></div></div>
+
+<h3 id="节点元数据更新">节点元数据更新</h3>
+
+<p>系统自动更新节点元数据：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="k">await</span> <span class="nx">updatePairedNodeMetadata</span><span class="p">(</span><span class="nx">nodeId</span><span class="p">,</span> <span class="p">{</span>
+  <span class="na">lastConnectedAtMs</span><span class="p">:</span> <span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">(),</span>
+  <span class="na">displayName</span><span class="p">:</span> <span class="dl">"</span><span class="s2">Updated Name</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">platform</span><span class="p">:</span> <span class="dl">"</span><span class="s2">darwin</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">version</span><span class="p">:</span> <span class="dl">"</span><span class="s2">1.2.3</span><span class="dl">"</span><span class="p">,</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="节点命令系统">节点命令系统</h2>
+
+<h3 id="命令注册">命令注册</h3>
+
+<p>Node 启动时注册支持的命令：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">commands</span> <span class="o">=</span> <span class="p">[</span>
+  <span class="dl">"</span><span class="s2">system.execApprovals.get</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">system.execApprovals.set</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">browser.proxy</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">file.read</span><span class="dl">"</span><span class="p">,</span>
+  <span class="dl">"</span><span class="s2">file.write</span><span class="dl">"</span><span class="p">,</span>
+<span class="p">];</span>
+</code></pre></div></div>
+
+<h3 id="命令调用">命令调用</h3>
+
+<p>Gateway 通过 RPC 调用 Node 命令：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">result</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">nodeRegistry</span><span class="p">.</span><span class="nx">invoke</span><span class="p">({</span>
+  <span class="na">nodeId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">node_xyz789</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">command</span><span class="p">:</span> <span class="dl">"</span><span class="s2">browser.proxy</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">params</span><span class="p">:</span> <span class="p">{</span>
+    <span class="na">url</span><span class="p">:</span> <span class="dl">"</span><span class="s2">https://example.com</span><span class="dl">"</span><span class="p">,</span>
+    <span class="na">method</span><span class="p">:</span> <span class="dl">"</span><span class="s2">GET</span><span class="dl">"</span><span class="p">,</span>
+  <span class="p">},</span>
+  <span class="na">timeoutMs</span><span class="p">:</span> <span class="mi">30000</span><span class="p">,</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<h3 id="命令响应">命令响应</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span>
+  <span class="nl">ok</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span>
+  <span class="nx">payload</span><span class="p">:</span> <span class="p">{</span>
+    <span class="nl">statusCode</span><span class="p">:</span> <span class="mi">200</span><span class="p">,</span>
+    <span class="nx">body</span><span class="p">:</span> <span class="dl">"</span><span class="s2">...</span><span class="dl">"</span><span class="p">,</span>
+    <span class="nx">headers</span><span class="p">:</span> <span class="p">{...}</span>
+  <span class="p">}</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<h3 id="命令超时处理">命令超时处理</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 默认超时 30 秒</span>
+<span class="kd">const</span> <span class="nx">result</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">nodeRegistry</span><span class="p">.</span><span class="nx">invoke</span><span class="p">({</span>
+  <span class="na">nodeId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">node_xyz789</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">command</span><span class="p">:</span> <span class="dl">"</span><span class="s2">long-running-task</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">timeoutMs</span><span class="p">:</span> <span class="mi">60000</span><span class="p">,</span> <span class="c1">// 自定义超时</span>
+<span class="p">});</span>
+
+<span class="k">if</span> <span class="p">(</span><span class="nx">result</span><span class="p">.</span><span class="nx">error</span><span class="p">?.</span><span class="nx">code</span> <span class="o">===</span> <span class="dl">"</span><span class="s2">TIMEOUT</span><span class="dl">"</span><span class="p">)</span> <span class="p">{</span>
+  <span class="nx">console</span><span class="p">.</span><span class="nx">log</span><span class="p">(</span><span class="dl">"</span><span class="s2">命令执行超时</span><span class="dl">"</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="远程执行">远程执行</h2>
+
+<h3 id="配置远程执行">配置远程执行</h3>
+
+<p>在 <code class="language-plaintext highlighter-rouge">openclaw.json</code> 中配置：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"exec"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"node"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node_xyz789"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"security"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allowlist"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"ask"</span><span class="p">:</span><span class="w"> </span><span class="s2">"on-miss"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="执行流程">执行流程</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌─────────┐                ┌─────────┐                ┌──────┐
+│  Agent  │                │ Gateway │                │ Node │
+└────┬────┘                └────┬────┘                └───┬──┘
+     │                          │                         │
+     │  1. exec("ls -la")       │                         │
+     ├─────────────────────────&gt;│                         │
+     │                          │                         │
+     │                          │  2. node.invoke         │
+     │                          ├────────────────────────&gt;│
+     │                          │                         │
+     │                          │  3. execute command     │
+     │                          │                         │
+     │                          │  4. return result       │
+     │                          │&lt;────────────────────────┤
+     │                          │                         │
+     │  5. return to agent      │                         │
+     │&lt;─────────────────────────┤                         │
+     └──────────────────────────┴─────────────────────────┘
+</code></pre></div></div>
+
+<h3 id="执行审批">执行审批</h3>
+
+<p>远程执行支持审批机制：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 获取节点的执行审批配置</span>
+<span class="kd">const</span> <span class="nx">approvals</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">nodeRegistry</span><span class="p">.</span><span class="nx">invoke</span><span class="p">({</span>
+  <span class="na">nodeId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">node_xyz789</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">command</span><span class="p">:</span> <span class="dl">"</span><span class="s2">system.execApprovals.get</span><span class="dl">"</span><span class="p">,</span>
+<span class="p">});</span>
+
+<span class="c1">// 设置执行审批</span>
+<span class="k">await</span> <span class="nx">nodeRegistry</span><span class="p">.</span><span class="nx">invoke</span><span class="p">({</span>
+  <span class="na">nodeId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">node_xyz789</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">command</span><span class="p">:</span> <span class="dl">"</span><span class="s2">system.execApprovals.set</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">params</span><span class="p">:</span> <span class="p">{</span>
+    <span class="na">approvals</span><span class="p">:</span> <span class="p">{</span>
+      <span class="dl">"</span><span class="s2">npm install</span><span class="dl">"</span><span class="p">:</span> <span class="p">{</span> <span class="na">approved</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span> <span class="na">expiresAt</span><span class="p">:</span> <span class="nb">Date</span><span class="p">.</span><span class="nx">now</span><span class="p">()</span> <span class="o">+</span> <span class="mi">3600000</span> <span class="p">},</span>
+    <span class="p">},</span>
+  <span class="p">},</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<h3 id="执行事件">执行事件</h3>
+
+<p>系统会发送执行事件通知：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 执行开始</span>
+<span class="p">{</span>
+  <span class="nl">event</span><span class="p">:</span> <span class="dl">"</span><span class="s2">exec.started</span><span class="dl">"</span><span class="p">,</span>
+  <span class="nx">nodeId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">node_xyz789</span><span class="dl">"</span><span class="p">,</span>
+  <span class="nx">runId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">run_123</span><span class="dl">"</span><span class="p">,</span>
+  <span class="nx">command</span><span class="p">:</span> <span class="dl">"</span><span class="s2">npm install</span><span class="dl">"</span>
+<span class="p">}</span>
+
+<span class="c1">// 执行完成</span>
+<span class="p">{</span>
+  <span class="na">event</span><span class="p">:</span> <span class="dl">"</span><span class="s2">exec.finished</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">nodeId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">node_xyz789</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">runId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">run_123</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">exitCode</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
+  <span class="na">output</span><span class="p">:</span> <span class="dl">"</span><span class="s2">...</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">timedOut</span><span class="p">:</span> <span class="kc">false</span>
+<span class="p">}</span>
+
+<span class="c1">// 执行被拒绝</span>
+<span class="p">{</span>
+  <span class="na">event</span><span class="p">:</span> <span class="dl">"</span><span class="s2">exec.denied</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">nodeId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">node_xyz789</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">runId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">run_123</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">reason</span><span class="p">:</span> <span class="dl">"</span><span class="s2">not in allowlist</span><span class="dl">"</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="浏览器代理">浏览器代理</h2>
+
+<h3 id="配置浏览器代理">配置浏览器代理</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"web"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fetch"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"browser"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"node"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node_xyz789"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"fallback"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gateway"</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="使用场景">使用场景</h3>
+
+<ol>
+  <li>
+    <p><strong>绕过地域限制</strong></p>
+
+    <div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 使用美国节点访问美国专属内容</span>
+<span class="kd">const</span> <span class="nx">result</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">fetch</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://us-only-site.com</span><span class="dl">"</span><span class="p">,</span> <span class="p">{</span>
+  <span class="na">browser</span><span class="p">:</span> <span class="p">{</span> <span class="na">node</span><span class="p">:</span> <span class="dl">"</span><span class="s2">us-node</span><span class="dl">"</span> <span class="p">},</span>
+<span class="p">});</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>移动端浏览器</strong></p>
+
+    <div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 使用 iPhone 节点获取移动版网页</span>
+<span class="kd">const</span> <span class="nx">result</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">fetch</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://mobile-site.com</span><span class="dl">"</span><span class="p">,</span> <span class="p">{</span>
+  <span class="na">browser</span><span class="p">:</span> <span class="p">{</span> <span class="na">node</span><span class="p">:</span> <span class="dl">"</span><span class="s2">iphone-node</span><span class="dl">"</span> <span class="p">},</span>
+<span class="p">});</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p><strong>分布式爬虫</strong></p>
+    <div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 使用多个节点并发爬取</span>
+<span class="kd">const</span> <span class="nx">nodes</span> <span class="o">=</span> <span class="p">[</span><span class="dl">"</span><span class="s2">node1</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">node2</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">node3</span><span class="dl">"</span><span class="p">];</span>
+<span class="kd">const</span> <span class="nx">results</span> <span class="o">=</span> <span class="k">await</span> <span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span>
+  <span class="nx">urls</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">url</span><span class="p">,</span> <span class="nx">i</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="nx">fetch</span><span class="p">(</span><span class="nx">url</span><span class="p">,</span> <span class="p">{</span> <span class="na">browser</span><span class="p">:</span> <span class="p">{</span> <span class="na">node</span><span class="p">:</span> <span class="nx">nodes</span><span class="p">[</span><span class="nx">i</span> <span class="o">%</span> <span class="nx">nodes</span><span class="p">.</span><span class="nx">length</span><span class="p">]</span> <span class="p">}</span> <span class="p">})),</span>
+<span class="p">);</span>
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="浏览器代理流程">浏览器代理流程</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>┌────────┐              ┌─────────┐              ┌──────┐
+│ Agent  │              │ Gateway │              │ Node │
+└───┬────┘              └────┬────┘              └───┬──┘
+    │                        │                       │
+    │  web_fetch(url)        │                       │
+    ├───────────────────────&gt;│                       │
+    │                        │                       │
+    │                        │  browser.proxy        │
+    │                        ├──────────────────────&gt;│
+    │                        │                       │
+    │                        │  launch browser       │
+    │                        │  navigate to url      │
+    │                        │  extract content      │
+    │                        │                       │
+    │                        │  return html/text     │
+    │                        │&lt;──────────────────────┤
+    │                        │                       │
+    │  return content        │                       │
+    │&lt;───────────────────────┤                       │
+    └────────────────────────┴───────────────────────┘
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="节点权限管理">节点权限管理</h2>
+
+<h3 id="命令白名单">命令白名单</h3>
+
+<p>限制节点可以执行的命令：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"nodes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"node_xyz789"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"commands"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"allow"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"system.execApprovals.*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"browser.proxy"</span><span class="p">,</span><span class="w"> </span><span class="s2">"file.read"</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"deny"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"system.shutdown"</span><span class="p">,</span><span class="w"> </span><span class="s2">"file.delete"</span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="权限检查">权限检查</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">isAllowed</span> <span class="o">=</span> <span class="nx">isNodeCommandAllowed</span><span class="p">({</span>
+  <span class="na">nodeId</span><span class="p">:</span> <span class="dl">"</span><span class="s2">node_xyz789</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">command</span><span class="p">:</span> <span class="dl">"</span><span class="s2">browser.proxy</span><span class="dl">"</span><span class="p">,</span>
+  <span class="na">allowlist</span><span class="p">:</span> <span class="p">[</span><span class="dl">"</span><span class="s2">browser.*</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">system.execApprovals.*</span><span class="dl">"</span><span class="p">],</span>
+<span class="p">});</span>
+</code></pre></div></div>
+
+<h3 id="能力声明">能力声明</h3>
+
+<p>Node 声明自己的能力：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">caps</span> <span class="o">=</span> <span class="p">[</span>
+  <span class="dl">"</span><span class="s2">exec</span><span class="dl">"</span><span class="p">,</span> <span class="c1">// 支持命令执行</span>
+  <span class="dl">"</span><span class="s2">browser</span><span class="dl">"</span><span class="p">,</span> <span class="c1">// 支持浏览器代理</span>
+  <span class="dl">"</span><span class="s2">file</span><span class="dl">"</span><span class="p">,</span> <span class="c1">// 支持文件操作</span>
+  <span class="dl">"</span><span class="s2">mobile</span><span class="dl">"</span><span class="p">,</span> <span class="c1">// 移动设备特有能力</span>
+<span class="p">];</span>
+</code></pre></div></div>
+
+<h3 id="权限配置">权限配置</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">permissions</span> <span class="o">=</span> <span class="p">{</span>
+  <span class="dl">"</span><span class="s2">exec.elevated</span><span class="dl">"</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="c1">// 禁止提权执行</span>
+  <span class="dl">"</span><span class="s2">file.write</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span> <span class="c1">// 允许写文件</span>
+  <span class="dl">"</span><span class="s2">network.external</span><span class="dl">"</span><span class="p">:</span> <span class="kc">true</span><span class="p">,</span> <span class="c1">// 允许外网访问</span>
+  <span class="dl">"</span><span class="s2">system.shutdown</span><span class="dl">"</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span> <span class="c1">// 禁止关机</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="实战场景">实战场景</h2>
+
+<h3 id="场景-1-多地域网页爬取">场景 1: 多地域网页爬取</h3>
+
+<p><strong>需求</strong>：从不同地区爬取网页内容</p>
+
+<p><strong>架构</strong>：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Gateway (中国)
+├── Node-US (美国)
+├── Node-EU (欧洲)
+└── Node-JP (日本)
+</code></pre></div></div>
+
+<p><strong>配置</strong>：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"web"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fetch"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"browser"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"nodes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"us"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node-us"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"eu"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node-eu"</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"jp"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node-jp"</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>使用</strong>：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// Agent 自动选择最近的节点</span>
+<span class="kd">const</span> <span class="nx">usContent</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">fetch</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://us-site.com</span><span class="dl">"</span><span class="p">);</span>
+<span class="kd">const</span> <span class="nx">euContent</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">fetch</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://eu-site.com</span><span class="dl">"</span><span class="p">);</span>
+<span class="kd">const</span> <span class="nx">jpContent</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">fetch</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://jp-site.com</span><span class="dl">"</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="场景-2-开发环境隔离">场景 2: 开发环境隔离</h3>
+
+<p><strong>需求</strong>：在专用开发机上执行构建任务</p>
+
+<p><strong>架构</strong>：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Gateway (MacBook)
+└── Node-DevServer (Linux 开发服务器)
+</code></pre></div></div>
+
+<p><strong>配置</strong>：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"agents"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+    </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"build-agent"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"exec"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"node"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"node"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dev-server"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"security"</span><span class="p">:</span><span class="w"> </span><span class="s2">"allowlist"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"safeBins"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"npm"</span><span class="p">,</span><span class="w"> </span><span class="s2">"node"</span><span class="p">,</span><span class="w"> </span><span class="s2">"git"</span><span class="p">,</span><span class="w"> </span><span class="s2">"docker"</span><span class="p">]</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">]</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>使用</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Agent 在开发服务器上执行构建</span>
+Agent: <span class="s2">"请在开发服务器上构建项目"</span>
+<span class="o">&gt;</span> <span class="nb">exec</span>: <span class="nb">cd</span> /project <span class="o">&amp;&amp;</span> npm run build
+</code></pre></div></div>
+
+<h3 id="场景-3-移动端测试">场景 3: 移动端测试</h3>
+
+<p><strong>需求</strong>：使用真实移动设备测试网页</p>
+
+<p><strong>架构</strong>：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Gateway (Mac)
+├── Node-iPhone (iOS)
+└── Node-Android (Android)
+</code></pre></div></div>
+
+<p><strong>配置</strong>：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"web"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"fetch"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"browser"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"preferMobile"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"mobileNodes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"iphone-node"</span><span class="p">,</span><span class="w"> </span><span class="s2">"android-node"</span><span class="p">]</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>使用</strong>：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 自动使用移动节点</span>
+<span class="kd">const</span> <span class="nx">mobileView</span> <span class="o">=</span> <span class="k">await</span> <span class="nx">fetch</span><span class="p">(</span><span class="dl">"</span><span class="s2">https://mobile-site.com</span><span class="dl">"</span><span class="p">);</span>
+</code></pre></div></div>
+
+<h3 id="场景-4-分布式任务处理">场景 4: 分布式任务处理</h3>
+
+<p><strong>需求</strong>：将大任务分配到多个节点并行处理</p>
+
+<p><strong>架构</strong>：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Gateway
+├── Node-Worker-1
+├── Node-Worker-2
+├── Node-Worker-3
+└── Node-Worker-4
+</code></pre></div></div>
+
+<p><strong>实现</strong>：</p>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="kd">const</span> <span class="nx">workers</span> <span class="o">=</span> <span class="p">[</span><span class="dl">"</span><span class="s2">worker-1</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">worker-2</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">worker-3</span><span class="dl">"</span><span class="p">,</span> <span class="dl">"</span><span class="s2">worker-4</span><span class="dl">"</span><span class="p">];</span>
+<span class="kd">const</span> <span class="nx">tasks</span> <span class="o">=</span> <span class="p">[...];</span> <span class="c1">// 大量任务</span>
+
+<span class="kd">const</span> <span class="nx">results</span> <span class="o">=</span> <span class="k">await</span> <span class="nb">Promise</span><span class="p">.</span><span class="nx">all</span><span class="p">(</span>
+  <span class="nx">tasks</span><span class="p">.</span><span class="nx">map</span><span class="p">((</span><span class="nx">task</span><span class="p">,</span> <span class="nx">i</span><span class="p">)</span> <span class="o">=&gt;</span>
+    <span class="nx">nodeRegistry</span><span class="p">.</span><span class="nx">invoke</span><span class="p">({</span>
+      <span class="na">nodeId</span><span class="p">:</span> <span class="nx">workers</span><span class="p">[</span><span class="nx">i</span> <span class="o">%</span> <span class="nx">workers</span><span class="p">.</span><span class="nx">length</span><span class="p">],</span>
+      <span class="na">command</span><span class="p">:</span> <span class="dl">"</span><span class="s2">process.task</span><span class="dl">"</span><span class="p">,</span>
+      <span class="na">params</span><span class="p">:</span> <span class="p">{</span> <span class="nx">task</span> <span class="p">}</span>
+    <span class="p">})</span>
+  <span class="p">)</span>
+<span class="p">);</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="故障排查">故障排查</h2>
+
+<h3 id="问题-1-节点无法连接">问题 1: 节点无法连接</h3>
+
+<p><strong>症状</strong>：Node 无法连接到 Gateway</p>
+
+<p><strong>排查步骤</strong>：</p>
+
+<ol>
+  <li>
+    <p>检查网络连接</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>ping gateway-host
+telnet gateway-host 18789
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>检查 Gateway 状态</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw gateway status
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>查看 Gateway 日志</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw logs <span class="nt">--filter</span> node
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>检查防火墙</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># macOS</span>
+<span class="nb">sudo</span> /usr/libexec/ApplicationFirewall/socketfilterfw <span class="nt">--getglobalstate</span>
+
+<span class="c"># Linux</span>
+<span class="nb">sudo </span>ufw status
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="问题-2-配对请求未收到">问题 2: 配对请求未收到</h3>
+
+<p><strong>症状</strong>：发送配对请求后没有响应</p>
+
+<p><strong>排查步骤</strong>：</p>
+
+<ol>
+  <li>
+    <p>检查配对请求列表</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw nodes pair list
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>查看待批准的请求</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw nodes pair pending
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>手动批准</p>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw nodes pair approve &lt;requestId&gt;
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="问题-3-命令执行超时">问题 3: 命令执行超时</h3>
+
+<p><strong>症状</strong>：Node 命令执行超时</p>
+
+<p><strong>排查步骤</strong>：</p>
+
+<ol>
+  <li>
+    <p>增加超时时间</p>
+
+    <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"exec"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"timeoutSec"</span><span class="p">:</span><span class="w"> </span><span class="mi">60</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>    </div>
+  </li>
+  <li>
+    <p>检查 Node 负载</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 在 Node 上执行</span>
+top
+htop
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>查看 Node 日志</p>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 在 Node 上执行</span>
+openclaw node logs
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h3 id="问题-4-权限被拒绝">问题 4: 权限被拒绝</h3>
+
+<p><strong>症状</strong>：命令执行被拒绝</p>
+
+<p><strong>排查步骤</strong>：</p>
+
+<ol>
+  <li>
+    <p>检查命令白名单</p>
+
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw nodes get &lt;nodeId&gt; <span class="nt">--show-commands</span>
+</code></pre></div>    </div>
+  </li>
+  <li>
+    <p>更新白名单</p>
+
+    <div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"nodes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"node_xyz789"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"commands"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"allow"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"*"</span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div>    </div>
+  </li>
+  <li>
+    <p>检查执行审批</p>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw <span class="nb">exec </span>approvals get <span class="nt">--node</span> &lt;nodeId&gt;
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<hr />
+
+<h2 id="最佳实践">最佳实践</h2>
+
+<h3 id="1-节点命名规范">1. 节点命名规范</h3>
+
+<p>使用有意义的名称：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>✅ 好的命名
+- macbook-pro-work
+- linux-server-prod
+- iphone-15-test
+
+❌ 不好的命名
+- node1
+- device
+- test
+</code></pre></div></div>
+
+<h3 id="2-安全配置">2. 安全配置</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"nodes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"production-node"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"security"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"commands"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"allow"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"browser.*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"file.read"</span><span class="p">],</span><span class="w">
+          </span><span class="nl">"deny"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"system.*"</span><span class="p">,</span><span class="w"> </span><span class="s2">"exec.elevated"</span><span class="p">]</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="nl">"requireApproval"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"maxConcurrent"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="3-监控和日志">3. 监控和日志</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 定期检查节点状态</span>
+openclaw nodes health
+
+<span class="c"># 监控节点连接</span>
+openclaw logs <span class="nt">--filter</span> <span class="s2">"node.connected|node.disconnected"</span>
+
+<span class="c"># 查看节点执行统计</span>
+openclaw stats nodes
+</code></pre></div></div>
+
+<h3 id="4-负载均衡">4. 负载均衡</h3>
+
+<div class="language-typescript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 自动选择负载最低的节点</span>
+<span class="kd">const</span> <span class="nx">selectNode</span> <span class="o">=</span> <span class="p">(</span><span class="nx">nodes</span><span class="p">:</span> <span class="nx">NodeSession</span><span class="p">[])</span> <span class="o">=&gt;</span> <span class="p">{</span>
+  <span class="k">return</span> <span class="nx">nodes</span><span class="p">.</span><span class="nx">reduce</span><span class="p">((</span><span class="nx">best</span><span class="p">,</span> <span class="nx">node</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="p">(</span><span class="nx">node</span><span class="p">.</span><span class="nx">load</span> <span class="o">&lt;</span> <span class="nx">best</span><span class="p">.</span><span class="nx">load</span> <span class="p">?</span> <span class="nx">node</span> <span class="p">:</span> <span class="nx">best</span><span class="p">));</span>
+<span class="p">};</span>
+</code></pre></div></div>
+
+<h3 id="5-故障转移">5. 故障转移</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"tools"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"exec"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"node"</span><span class="p">:</span><span class="w"> </span><span class="s2">"primary-node"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"fallback"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"backup-node-1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"backup-node-2"</span><span class="p">],</span><span class="w">
+      </span><span class="nl">"retryOnFailure"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="6-定期清理">6. 定期清理</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 清理离线超过 30 天的节点</span>
+openclaw nodes cleanup <span class="nt">--offline-days</span> 30
+
+<span class="c"># 清理未使用的配对</span>
+openclaw nodes pair cleanup
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="总结">总结</h2>
+
+<p>OpenClaw Node 节点系统提供了强大的分布式计算能力：</p>
+
+<ul>
+  <li>✅ <strong>灵活部署</strong>：支持桌面、移动、服务器多种平台</li>
+  <li>✅ <strong>安全可控</strong>：完善的配对、权限和审批机制</li>
+  <li>✅ <strong>高可用性</strong>：支持故障转移和负载均衡</li>
+  <li>✅ <strong>易于管理</strong>：丰富的管理命令和监控工具</li>
+  <li>✅ <strong>实用场景</strong>：远程执行、浏览器代理、分布式任务</li>
+</ul>
+
+<p>通过合理配置和使用 Node 节点，你可以构建一个强大、灵活、安全的分布式 AI 系统。</p>
+
+<hr />
+
+<h2 id="相关资源">相关资源</h2>
+
+<ul>
+  <li><a href="https://docs.openclaw.ai">OpenClaw 官方文档</a></li>
+  <li><a href="https://docs.openclaw.ai/api/nodes">Node API 参考</a></li>
+  <li><a href="https://docs.openclaw.ai/tools/exec">远程执行指南</a></li>
+  <li><a href="https://docs.openclaw.ai/tools/browser">浏览器代理配置</a></li>
+</ul>
+
+<hr />
+
+<p><strong>最后更新</strong>: 2024-02-16
+<strong>版本</strong>: 1.0.0</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

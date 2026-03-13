@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第4章：本地文件管理 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第4章：本地文件管理 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第4章：本地文件管理" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/docs/02-core-features/04-file-management.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/docs/02-core-features/04-file-management.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第4章：本地文件管理" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第4章：本地文件管理","url":"https://openclaw.indev.cn/docs/02-core-features/04-file-management.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>OpenClaw最强大的功能之一，就是可以访问和管理你电脑上的文件。这是在线AI无法做到的。</p>
+</blockquote>
+
+<h2 id="快速导航">快速导航</h2>
+
+<ul>
+  <li>🔍 <a href="#智能文件搜索">智能文件搜索</a></li>
+  <li>📦 <a href="#批量文件处理">批量文件处理</a></li>
+  <li>📁 <a href="#文件自动整理">文件自动整理</a></li>
+  <li>🧹 <a href="#硬盘清理优化">硬盘清理优化</a></li>
+</ul>
+
+<h2 id="41-智能文件搜索">4.1 智能文件搜索</h2>
+
+<h3 id="为什么需要智能搜索">为什么需要智能搜索？</h3>
+
+<p>传统的文件搜索只能按文件名查找，但经常遇到：</p>
+<ul>
+  <li>❌ 忘记文件名，只记得内容</li>
+  <li>❌ 文件太多，不知道在哪个文件夹</li>
+  <li>❌ 需要同时搜索多种类型的文件</li>
+  <li>❌ 需要根据内容筛选文件</li>
+</ul>
+
+<p><strong>OpenClaw的智能搜索可以</strong>：</p>
+<ul>
+  <li>✅ 根据文件内容搜索</li>
+  <li>✅ 理解自然语言描述</li>
+  <li>✅ 跨文件夹搜索</li>
+  <li>✅ 智能过滤和排序</li>
+</ul>
+
+<h3 id="场景1找文件">场景1：找文件</h3>
+
+<p><strong>真实案例</strong>：找发票</p>
+
+<blockquote>
+  <p>我电脑里有一堆发票，特别乱，我忘了哪一张是买跑步机的了。
+按过去，我得一张一张点开来搜索。真的，这事太呆逼了。</p>
+</blockquote>
+
+<p><img src="https://upload.maynor1024.live/file/1770176215000_image_4.jpg" alt="混乱的发票文件夹 - 传统文件管理的痛点" /></p>
+
+<p><strong>传统方法</strong>：</p>
+<ol>
+  <li>打开文件夹</li>
+  <li>一张一张点开图片</li>
+  <li>查看内容</li>
+  <li>找到目标文件</li>
+  <li>耗时：10-30分钟</li>
+</ol>
+
+<p><strong>OpenClaw方法</strong>：</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>我：帮我找一下我电脑上的一张发票，里面详情是买了一个跑步机，
+然后把那个发票用文件发给我。
+```text
+![OpenClaw智能搜索 - 通过语义理解找到目标文件](https://upload.maynor1024.live/file/1770176217951_image_5.jpg)
+
+**OpenClaw执行过程**：
+1. 🔍 搜索所有图片文件
+2. 📄 使用OCR识别文字
+3. 🎯 匹配"跑步机"关键词
+4. 📤 发送找到的文件
+
+![找到的发票详情 - 精准匹配用户需求](https://upload.maynor1024.live/file/1770176224257_image_6.jpg)
+
+**结果**：
+- ⏱️ 耗时：30-60秒
+- ✅ 准确率：100%
+- 😊 体验：太爽了！
+
+### 搜索命令示例
+
+#### 按内容搜索
+
+```text
+找一下包含"合同"的PDF文件
+搜索所有提到"项目计划"的文档
+找一下我写的关于AI的笔记
+```text
+#### 按类型搜索
+
+```text
+找出所有的PNG图片
+搜索最近下载的PDF文件
+找一下所有的Excel表格
+```text
+#### 按时间搜索
+
+```text
+找一下最近7天修改的文件
+搜索上个月创建的文档
+找一下今天下载的文件
+```text
+#### 按大小搜索
+
+```text
+找出大于100MB的文件
+搜索所有小于1MB的图片
+找一下占用空间最大的10个文件
+```text
+#### 组合搜索
+
+```text
+找一下最近一周内，包含"发票"的图片文件
+搜索下载文件夹里，大于10MB的PDF
+找一下桌面上，今天修改过的Word文档
+```text
+### 搜索技巧
+
+#### 技巧1：描述内容而非文件名
+
+**❌ 不好的搜索**：
+```text
+找一下IMG_1234.jpg
+```text
+**✅ 好的搜索**：
+```text
+找一下我去年在海边拍的照片
+```text
+#### 技巧2：提供上下文
+
+**❌ 不好的搜索**：
+```text
+找发票
+```text
+**✅ 好的搜索**：
+```text
+找一下我上个月买跑步机的发票，应该是在下载文件夹里
+```text
+#### 技巧3：指定搜索范围
+
+**❌ 不好的搜索**：
+```text
+找所有文件
+```text
+**✅ 好的搜索**：
+```text
+在文档文件夹里找所有的PDF文件
+```text
+#### 技巧4：使用排序
+
+**❌ 不好的搜索**：
+```text
+找图片
+```text
+**✅ 好的搜索**：
+```text
+找最近修改的10张图片，按时间排序
+```text
+### 实战练习
+
+**练习1：找照片**
+```text
+帮我找一下我电脑上所有的自拍照片
+```text
+**练习2：找文档**
+```text
+找一下包含"年度总结"的Word文档
+```text
+**练习3：找下载文件**
+```text
+找一下我最近下载的所有PDF文件
+```text
+## 4.2 批量文件处理
+
+### 场景2：整理发票报销
+
+**真实案例**：自动填写报销单
+
+&gt; 公司财务有个非常严格的规定，就是发票需要填写在1个excel模板上，
+&gt; 然后把发票和这个excel文件一起提交给财务。
+&gt; 
+&gt; 以前，虽然都不会笨到用手填，但还是要把所有发票都传到ChatGPT
+&gt; 或者别的AI产品上，然后让他们来帮忙填写。
+
+**传统方法**：
+1. 打开ChatGPT
+2. 上传发票图片（一张一张）
+3. 让AI提取信息
+4. 复制到Excel
+5. 重复N次
+6. 耗时：30-60分钟
+
+**OpenClaw方法**：
+
+```text
+我：我希望你帮我把我本地那个1月发票文件夹里的所有发票都整理一下，
+按照那个下载文件里报销单.xlsx的模板格式填进去，
+再把填好的表格用文件发送给我。
+```text
+![批量整理发票 - 自动分类和重命名](https://upload.maynor1024.live/file/1770176222217_image_7.jpg)
+
+**OpenClaw执行过程**：
+1. 📁 读取发票文件夹
+2. 🔍 识别所有发票图片
+3. 📄 OCR提取信息（日期、金额、商家等）
+4. 📊 读取Excel模板
+5. ✍️ 按模板格式填写
+6. 💾 保存新文件
+7. 📤 发送给你
+
+**结果**：
+- ⏱️ 耗时：2-5分钟
+- ✅ 准确率：95%+
+- 😊 体验：直接搞定！
+
+### 批量处理命令示例
+
+#### 批量读取
+
+```text
+读取文档文件夹里所有的PDF文件
+提取所有图片中的文字
+读取所有Excel表格的第一行
+```text
+#### 批量提取信息
+
+```text
+从所有发票中提取日期、金额、商家信息
+从所有简历中提取姓名、电话、邮箱
+从所有合同中提取甲方、乙方、金额
+```text
+#### 批量格式转换
+
+```text
+把所有Word文档转换成PDF
+把所有PNG图片转换成JPG
+把所有Excel表格导出为CSV
+```text
+#### 批量数据整理
+
+```text
+把所有发票信息整理到一个Excel表格
+把所有联系人信息整理成通讯录
+把所有会议记录整理成一份总结
+```text
+### 实战案例
+
+#### 案例1：整理客户信息
+
+**场景**：
+- 有100份客户资料（Word文档）
+- 需要提取：公司名、联系人、电话、邮箱
+- 整理到Excel表格
+
+**命令**：
+```text
+帮我从"客户资料"文件夹里的所有Word文档中，
+提取公司名、联系人、电话、邮箱，
+整理到一个Excel表格里，
+按公司名排序。
+```text
+**结果**：
+- 自动提取100份资料
+- 生成规范的Excel表格
+- 耗时：5-10分钟
+
+#### 案例2：批量提取PDF内容
+
+**场景**：
+- 有50份PDF报告
+- 需要提取每份报告的摘要
+- 整理成一份汇总文档
+
+**命令**：
+```text
+读取"报告"文件夹里所有的PDF文件，
+提取每份报告的摘要部分（通常在第一页），
+整理成一份Word文档，
+每个摘要标注来源文件名。
+```text
+**结果**：
+- 自动读取50份PDF
+- 提取摘要内容
+- 生成汇总文档
+
+#### 案例3：批量图片识别
+
+**场景**：
+- 有200张名片照片
+- 需要提取联系信息
+- 整理成通讯录
+
+**命令**：
+```text
+识别"名片"文件夹里所有图片，
+提取姓名、公司、职位、电话、邮箱，
+整理成Excel通讯录，
+按公司分类。
+```text
+**结果**：
+- OCR识别200张名片
+- 自动分类整理
+- 生成标准通讯录
+
+### 错误处理和容错
+
+#### 处理识别错误
+
+</code></pre></div></div>
+<p>我：帮我检查一下刚才生成的Excel表格，
+看看有没有识别错误的地方，
+比如电话号码格式不对、金额异常等。</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#### 处理缺失信息
+
+</code></pre></div></div>
+<p>我：有些发票可能信息不全，
+如果缺少必填项，请单独列出来，
+我手动补充。</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#### 处理格式问题
+
+</code></pre></div></div>
+<p>我：如果遇到无法识别的文件格式，
+请跳过并告诉我，
+我会手动处理。</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>## 4.3 文件自动整理
+
+### 场景3：批量重命名文件
+
+**真实案例**：邀请函重命名
+
+&gt; 设计同学给我做了一些邀请函，是微信发我的，然后我存下来的。
+&gt; 存完了以后，发现一个BUG。
+&gt; 名字全特么是微信文件XXX。
+&gt; 太BUG了，我根本不知道谁是谁的。
+
+![混乱的邀请函文件 - 文件名不规范](https://upload.maynor1024.live/file/1770176232438_image_8.jpg)
+
+**传统方法**：
+1. 打开每张图片
+2. 看内容
+3. 手动重命名
+4. 重复N次
+5. 耗时：20-30分钟
+
+**OpenClaw方法**：
+
+</code></pre></div></div>
+<p>我：让OpenClaw根据我邀请函里面对应的人名，
+把外面的名字改成”人名-邀请函.jpg”的格式。</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>![批量重命名后 - 文件名清晰规范](https://upload.maynor1024.live/file/1770176231952_image_9.jpg)
+
+**OpenClaw执行过程**：
+1. 📁 读取所有图片
+2. 🔍 OCR识别人名
+3. ✍️ 生成新文件名
+4. 📝 批量重命名
+5. ✅ 完成
+
+**结果**：
+- ⏱️ 耗时：1-2分钟
+- ✅ 准确率：100%
+- 😊 体验：一句话搞定！
+
+### 文件整理命令示例
+
+#### 批量重命名
+
+</code></pre></div></div>
+<p>把所有图片按拍摄日期重命名，格式：YYYY-MM-DD_序号.jpg
+把所有文档按内容主题重命名
+把所有下载文件按类型重命名</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#### 文件分类
+
+</code></pre></div></div>
+<p>把桌面上的文件按类型分类到不同文件夹
+把下载文件夹里的文件按日期分类
+把照片按拍摄地点分类</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#### 文件夹结构优化
+
+</code></pre></div></div>
+<p>帮我整理一下项目文件夹，按功能模块分类
+优化我的文档文件夹结构，让它更清晰
+把所有散乱的文件整理到合适的文件夹</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 实战案例
+
+#### 案例1：整理下载文件夹
+
+**场景**：
+- 下载文件夹有500+文件
+- 各种类型混在一起
+- 需要分类整理
+
+**命令**：
+</code></pre></div></div>
+<p>帮我整理下载文件夹：</p>
+<ol>
+  <li>按文件类型分类（文档、图片、视频、压缩包等）</li>
+  <li>每个类型创建一个子文件夹</li>
+  <li>把文件移动到对应文件夹</li>
+  <li>删除重复文件</li>
+  <li>告诉我整理结果
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**结果**：
+</code></pre></div>    </div>
+    <p>✅ 整理完成！</p>
+  </li>
+</ol>
+
+<p>📊 统计：</p>
+<ul>
+  <li>文档：120个 → Documents/</li>
+  <li>图片：200个 → Images/</li>
+  <li>视频：50个 → Videos/</li>
+  <li>压缩包：30个 → Archives/</li>
+  <li>其他：100个 → Others/</li>
+</ul>
+
+<p>🗑️ 删除重复文件：15个
+💾 释放空间：2.3GB</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#### 案例2：照片自动分类
+
+**场景**：
+- 有1000+张照片
+- 需要按日期和地点分类
+- 方便查找
+
+**命令**：
+</code></pre></div></div>
+<p>帮我整理照片文件夹：</p>
+<ol>
+  <li>按拍摄日期创建文件夹（YYYY-MM格式）</li>
+  <li>如果照片有地理位置信息，在文件名中标注</li>
+  <li>删除模糊和重复的照片</li>
+  <li>生成一个索引文件
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**结果**：
+</code></pre></div>    </div>
+    <p>✅ 整理完成！</p>
+  </li>
+</ol>
+
+<p>📁 文件夹结构：
+Photos/
+├── 2025-12/
+│   ├── 2025-12-01_北京_001.jpg
+│   ├── 2025-12-01_北京_002.jpg
+│   └── …
+├── 2026-01/
+│   ├── 2026-01-15_上海_001.jpg
+│   └── …
+└── index.txt (索引文件)</p>
+
+<p>🗑️ 删除模糊照片：50张
+🗑️ 删除重复照片：30张</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#### 案例3：文档归档
+
+**场景**：
+- 项目结束，需要归档
+- 文档散落在各处
+- 需要统一整理
+
+**命令**：
+</code></pre></div></div>
+<p>帮我归档”XX项目”的所有文档：</p>
+<ol>
+  <li>搜索所有相关文档（包含项目名称）</li>
+  <li>按文档类型分类（需求、设计、代码、测试等）</li>
+  <li>创建归档文件夹结构</li>
+  <li>移动文件到对应位置</li>
+  <li>生成项目文档清单
+    <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**结果**：
+</code></pre></div>    </div>
+    <p>✅ 归档完成！</p>
+  </li>
+</ol>
+
+<p>📁 文件夹结构：
+XX项目_归档_2026-02-10/
+├── 01_需求文档/
+├── 02_设计文档/
+├── 03_开发文档/
+├── 04_测试文档/
+├── 05_部署文档/
+└── 文档清单.xlsx</p>
+
+<p>📊 统计：</p>
+<ul>
+  <li>总文件数：156个</li>
+  <li>总大小：1.2GB
+```text
+    <h3 id="自动化脚本编写">自动化脚本编写</h3>
+  </li>
+</ul>
+
+<p>如果你经常需要整理某类文件，可以让OpenClaw生成自动化脚本：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>我：帮我写1个脚本，每周自动整理下载文件夹，
+按照刚才的规则分类。
+```text
+OpenClaw会生成一个可以定时运行的脚本，实现自动化整理。
+
+## 4.4 硬盘清理优化
+
+### 场景4：清理硬盘垃圾
+
+**真实案例**：释放硬盘空间
+
+&gt; 如果你硬盘快满了，你也别下那些扫描清垃圾的软件了。
+&gt; 直接让OpenClaw给你过一遍。
+
+![硬盘空间清理 - 智能识别大文件和重复文件](https://upload.maynor1024.live/file/1770176234805_image_10.jpg)
+
+**传统方法**：
+1. 下载清理软件
+2. 扫描硬盘
+3. 手动选择删除
+4. 担心误删重要文件
+5. 耗时：30-60分钟
+
+**OpenClaw方法**：
+
+</code></pre></div></div>
+<p>我：帮我分析一下硬盘空间使用情况，
+找出占用空间最大的文件和文件夹，
+建议哪些可以清理。</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**OpenClaw执行过程**：
+1. 📊 扫描硬盘
+2. 📈 分析空间占用
+3. 🔍 找出大文件
+4. 🗑️ 识别垃圾文件
+5. 💡 提供清理建议
+
+### 清理命令示例
+
+#### 查找大文件
+
+</code></pre></div></div>
+<p>找出占用空间最大的10个文件
+查找大于1GB的文件
+分析哪个文件夹占用空间最多</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#### 查找重复文件
+
+</code></pre></div></div>
+<p>找出所有重复的文件
+查找重复的照片
+找出重复的文档</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#### 查找临时文件
+
+</code></pre></div></div>
+<p>找出所有临时文件
+查找缓存文件
+找出可以安全删除的文件</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>#### 清理建议
+
+</code></pre></div></div>
+<p>分析我的硬盘，给出清理建议
+哪些文件可以移动到外部硬盘
+哪些文件可以压缩存储</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 实战案例：释放100GB空间
+
+**第一步：分析空间占用**
+
+</code></pre></div></div>
+<p>我：帮我分析一下硬盘空间使用情况</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**OpenClaw回复**：
+</code></pre></div></div>
+<p>📊 硬盘空间分析：</p>
+
+<p>总容量：500GB
+已使用：450GB (90%)
+剩余：50GB (10%)</p>
+
+<p>⚠️ 空间不足警告！</p>
+
+<p>占用空间最多的文件夹：</p>
+<ol>
+  <li>~/Library/Caches - 80GB</li>
+  <li>~/Downloads - 50GB</li>
+  <li>~/Movies - 120GB</li>
+  <li>~/Documents - 100GB</li>
+  <li>~/Desktop - 30GB
+```text
+<strong>第二步：查找大文件</strong></li>
+</ol>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>我：找出大于1GB的文件
+```text
+**OpenClaw回复**：
+</code></pre></div></div>
+<p>🔍 找到35个大于1GB的文件：</p>
+
+<p>视频文件（25个）：</p>
+<ol>
+  <li>项目演示.mov - 15GB</li>
+  <li>会议录像_2025-12.mp4 - 8GB</li>
+  <li>…</li>
+</ol>
+
+<p>虚拟机镜像（5个）：</p>
+<ol>
+  <li>Windows.vmdk - 50GB</li>
+  <li>Ubuntu.vmdk - 30GB</li>
+  <li>…</li>
+</ol>
+
+<p>备份文件（5个）：</p>
+<ol>
+  <li>iPhone备份_2025-12.backup - 20GB</li>
+  <li>…</li>
+</ol>
+
+<p>💡 建议：</p>
+<ul>
+  <li>视频文件可以压缩或移动到外部硬盘</li>
+  <li>旧的虚拟机镜像可以删除</li>
+  <li>旧的备份文件可以删除
+```text
+<strong>第三步：查找重复文件</strong></li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>我：找出所有重复的文件
+```text
+**OpenClaw回复**：
+</code></pre></div></div>
+<p>🔍 找到120组重复文件：</p>
+
+<p>重复照片（80组）：</p>
+<ul>
+  <li>IMG_1234.jpg (3份) - 15MB</li>
+  <li>IMG_5678.jpg (2份) - 10MB</li>
+  <li>…</li>
+</ul>
+
+<p>重复文档（30组）：</p>
+<ul>
+  <li>报告_v1.docx (4份) - 5MB</li>
+  <li>方案_final.pptx (3份) - 20MB</li>
+  <li>…</li>
+</ul>
+
+<p>重复下载（10组）：</p>
+<ul>
+  <li>setup.exe (2份) - 100MB</li>
+  <li>…</li>
+</ul>
+
+<p>💡 可释放空间：约8GB</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**第四步：清理临时文件**
+
+</code></pre></div></div>
+<p>我：找出所有可以安全删除的临时文件和缓存</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**OpenClaw回复**：
+</code></pre></div></div>
+<p>🗑️ 可安全删除的文件：</p>
+
+<p>系统缓存：</p>
+<ul>
+  <li>~/Library/Caches - 80GB
+    <ul>
+      <li>Safari缓存 - 20GB</li>
+      <li>Chrome缓存 - 30GB</li>
+      <li>其他应用缓存 - 30GB</li>
+    </ul>
+  </li>
+</ul>
+
+<p>临时文件：</p>
+<ul>
+  <li>/tmp - 5GB</li>
+  <li>~/Downloads/临时文件 - 10GB</li>
+</ul>
+
+<p>日志文件：</p>
+<ul>
+  <li>~/Library/Logs - 3GB</li>
+</ul>
+
+<p>💡 可释放空间：约98GB</p>
+
+<p>⚠️ 建议：</p>
+<ul>
+  <li>系统缓存可以全部清理</li>
+  <li>临时文件可以全部删除</li>
+  <li>日志文件保留最近1个月的
+```text
+<strong>第五步：执行清理</strong></li>
+</ul>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>我：好的，帮我清理这些文件，
+但是要先备份重要的，
+然后再删除。
+```text
+**OpenClaw回复**：
+</code></pre></div></div>
+<p>✅ 清理完成！</p>
+
+<p>📊 清理结果：</p>
+<ul>
+  <li>删除缓存文件：80GB</li>
+  <li>删除临时文件：15GB</li>
+  <li>删除重复文件：8GB</li>
+  <li>删除旧备份：20GB</li>
+</ul>
+
+<p>💾 总共释放空间：123GB</p>
+
+<p>📁 备份位置：</p>
+<ul>
+  <li>重要文件已备份到：~/Backup/清理前备份_2026-02-10/</li>
+</ul>
+
+<p>⚠️ 建议：</p>
+<ul>
+  <li>定期清理缓存（每月一次）</li>
+  <li>及时删除不需要的下载文件</li>
+  <li>使用外部硬盘存储大文件
+```text
+    <h3 id="安全删除策略">安全删除策略</h3>
+  </li>
+</ul>
+
+<h4 id="三步确认法">三步确认法</h4>
+
+<ol>
+  <li><strong>第一步：分析</strong>
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>分析哪些文件可以删除
+</code></pre></div>    </div>
+  </li>
+  <li><strong>第二步：备份</strong>
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>把重要文件备份到安全位置
+</code></pre></div>    </div>
+  </li>
+  <li><strong>第三步：删除</strong>
+    <div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>确认无误后，删除文件
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h4 id="保护重要文件">保护重要文件</h4>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>我：在清理之前，请确保以下文件夹不被删除：
+- ~/Documents/重要文档
+- ~/Projects
+- ~/Photos
+```text
+#### 可恢复删除
+
+</code></pre></div></div>
+<p>我：先把文件移动到回收站，
+而不是直接删除，
+这样如果误删了还能恢复。</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>### 定期清理计划
+
+让OpenClaw帮你制定定期清理计划：
+
+</code></pre></div></div>
+<p>我：帮我制定一个定期清理计划，
+每周自动清理缓存和临时文件，
+每月检查大文件和重复文件。</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**OpenClaw回复**：
+</code></pre></div></div>
+<p>✅ 已创建定期清理计划：</p>
+
+<p>📅 每周任务（每周日晚上10点）：</p>
+<ul>
+  <li>清理系统缓存</li>
+  <li>清理浏览器缓存</li>
+  <li>清理临时文件</li>
+  <li>清理下载文件夹（超过30天的文件）</li>
+</ul>
+
+<p>📅 每月任务（每月1号）：</p>
+<ul>
+  <li>查找大文件（&gt;1GB）</li>
+  <li>查找重复文件</li>
+  <li>分析空间占用</li>
+  <li>生成清理报告</li>
+</ul>
+
+<p>💡 预计每月可释放：20-30GB</p>
+
+<p>⚠️ 重要提醒：</p>
+<ul>
+  <li>清理前会自动备份</li>
+  <li>清理后会发送通知</li>
+  <li>可以随时取消任务
+```text
+    <h2 id="本章小结">本章小结</h2>
+  </li>
+</ul>
+
+<p>通过本章，你应该已经掌握了：</p>
+
+<p>✅ <strong>智能文件搜索</strong>：根据内容找文件，不再依赖文件名<br />
+✅ <strong>批量文件处理</strong>：一次处理100+文件，自动提取信息<br />
+✅ <strong>文件自动整理</strong>：智能分类、重命名、归档<br />
+✅ <strong>硬盘清理优化</strong>：找出垃圾文件，释放大量空间</p>
+
+<p><strong>关键要点</strong>：</p>
+<ul>
+  <li>OpenClaw可以访问本地文件，这是在线AI做不到的</li>
+  <li>描述内容而非文件名，让AI理解你的需求</li>
+  <li>批量处理节省大量时间</li>
+  <li>定期清理保持硬盘健康</li>
+</ul>
+
+<h2 id="实战项目打造你的文件管理助手">实战项目：打造你的文件管理助手</h2>
+
+<h3 id="项目目标">项目目标</h3>
+
+<p>创建一个完整的文件管理工作流，包括：</p>
+<ol>
+  <li>每天自动整理下载文件夹</li>
+  <li>每周清理缓存和临时文件</li>
+  <li>每月检查大文件和重复文件</li>
+  <li>重要文件自动备份</li>
+</ol>
+
+<h3 id="实施步骤">实施步骤</h3>
+
+<p><strong>第一步：设置自动整理</strong></p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>帮我设置每天晚上10点自动整理下载文件夹，
+按文件类型分类。
+```text
+**第二步：设置定期清理**
+</code></pre></div></div>
+<p>设置每周日晚上11点清理缓存和临时文件。</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**第三步：设置月度检查**
+</code></pre></div></div>
+<p>设置每月1号检查大文件和重复文件，
+生成清理报告。</p>
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>**第四步：设置自动备份**
+</code></pre></div></div>
+<p>设置每天自动备份重要文件夹到外部硬盘。
+```</p>
+
+<h3 id="预期效果">预期效果</h3>
+
+<ul>
+  <li>📁 下载文件夹始终保持整洁</li>
+  <li>💾 硬盘空间充足（至少保持20%空闲）</li>
+  <li>🔒 重要文件有备份</li>
+  <li>⏱️ 每月节省5-10小时整理时间</li>
+</ul>
+
+<hr />
+
+<p><strong>下一章</strong>：<a href="05-knowledge-base.md">第5章：知识库管理</a> - 打造个人知识库系统</p>
+
+<p><strong>返回目录</strong>：<a href="/README.html">README</a></p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

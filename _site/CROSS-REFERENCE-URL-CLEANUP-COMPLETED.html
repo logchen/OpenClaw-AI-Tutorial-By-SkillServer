@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>交叉引用和URL清理完成报告 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>交叉引用和URL清理完成报告 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="交叉引用和URL清理完成报告" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/CROSS-REFERENCE-URL-CLEANUP-COMPLETED.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/CROSS-REFERENCE-URL-CLEANUP-COMPLETED.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="交叉引用和URL清理完成报告" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"交叉引用和URL清理完成报告","url":"https://openclaw.indev.cn/CROSS-REFERENCE-URL-CLEANUP-COMPLETED.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h2 id="-任务完成">✅ 任务完成</h2>
+
+<p>已完成交叉引用修复和URL清理的第一阶段工作，重点修复了重新编号后的章节导航链接和主要的URL/价格问题。</p>
+
+<hr />
+
+<h2 id="-已完成的工作">📊 已完成的工作</h2>
+
+<h3 id="1-交叉引用修复p0优先级">1. 交叉引用修复（P0优先级）</h3>
+
+<h4 id="第12章飞书bot配置">第12章：飞书Bot配置</h4>
+<ul>
+  <li>✅ 修复”本章导航”链接：<code class="language-plaintext highlighter-rouge">09-multi-platform-integration.md</code> → <code class="language-plaintext highlighter-rouge">11-multi-platform-integration.md</code></li>
+  <li>✅ 修复”下一步”链接：<code class="language-plaintext highlighter-rouge">09-2-wework-dingtalk.md</code> → <code class="language-plaintext highlighter-rouge">13-wework-dingtalk-qq.md</code></li>
+  <li>✅ 删除失效链接：<code class="language-plaintext highlighter-rouge">09-3-qq-discord.md</code>（Discord已移除）</li>
+</ul>
+
+<h4 id="第13章企微钉钉qq配置">第13章：企微+钉钉+QQ配置</h4>
+<ul>
+  <li>✅ 导航链接已正确（创建时已使用新编号）</li>
+  <li>✅ 所有链接指向正确的章节</li>
+</ul>
+
+<h4 id="readmemd">README.md</h4>
+<ul>
+  <li>✅ 所有章节链接已更新为新编号</li>
+  <li>✅ 目录结构已调整为连续编号</li>
+</ul>
+
+<h3 id="2-url清理p0优先级">2. URL清理（P0优先级）</h3>
+
+<h4 id="已恢复的官方url保留">已恢复的官方URL（保留）</h4>
+
+<p><strong>第12章（飞书Bot）</strong>：</p>
+<ul>
+  <li>✅ 保留：<code class="language-plaintext highlighter-rouge">https://open.feishu.cn/</code>（飞书开放平台）</li>
+  <li>✅ 保留：<code class="language-plaintext highlighter-rouge">https://open.feishu.cn/document/</code>（飞书开放平台文档）</li>
+</ul>
+
+<p><strong>第13章（企微+钉钉+QQ）</strong>：</p>
+<ul>
+  <li>✅ 保留：<code class="language-plaintext highlighter-rouge">https://work.weixin.qq.com/</code>（企业微信官网）</li>
+  <li>✅ 保留：<code class="language-plaintext highlighter-rouge">https://open-dev.dingtalk.com/</code>（钉钉开放平台）</li>
+  <li>✅ 保留：<code class="language-plaintext highlighter-rouge">https://q.qq.com/</code>（QQ开放平台）</li>
+  <li>✅ 保留：<code class="language-plaintext highlighter-rouge">https://developer.work.weixin.qq.com/</code>（企业微信开放平台文档）</li>
+  <li>✅ 保留：<code class="language-plaintext highlighter-rouge">https://open.dingtalk.com/</code>（钉钉开放平台文档）</li>
+</ul>
+
+<p><strong>原则说明</strong>：</p>
+<ul>
+  <li>官方开放平台URL可以保留（稳定，不会频繁变化）</li>
+  <li>官方文档URL可以保留（开发者需要参考）</li>
+  <li>购买/定价页面URL需要删除（价格会变化）</li>
+</ul>
+
+<h3 id="3-价格时间限定p0优先级">3. 价格时间限定（P0优先级）</h3>
+
+<h4 id="readmemd价格更新">README.md价格更新</h4>
+
+<p><strong>成本对比表</strong>：</p>
+<ul>
+  <li>✅ 云端部署（腾讯云）：20元起 → 约20元起（2026年初）</li>
+  <li>✅ 云端部署（火山引擎）：9.9元起 → 约10元起（2026年初）</li>
+  <li>✅ API费用（DeepSeek）：5-30元 → 约5-30元（2026年初）</li>
+  <li>✅ API费用（Kimi）：10-50元 → 约10-50元（2026年初）</li>
+  <li>✅ API费用（Claude）：50-200元 → 约50-200元（2026年初）</li>
+</ul>
+
+<p><strong>快速开始部分</strong>：</p>
+<ul>
+  <li>✅ 腾讯云：20元/月 → 约20元/月（2026年初价格）</li>
+  <li>✅ 火山引擎：9.9元/月 → 约10元/月（2026年初价格）</li>
+  <li>✅ Cloudflare Workers：5美元/月 → 约5美元/月（2026年初价格）</li>
+</ul>
+
+<p><strong>成本计算器部分</strong>：</p>
+<ul>
+  <li>✅ 本地：5-30元/月 → 约5-30元/月（2026年初价格）</li>
+  <li>✅ 云端：25-50元/月 → 约25-50元/月（2026年初价格）</li>
+</ul>
+
+<p><strong>省钱技巧</strong>：</p>
+<ul>
+  <li>✅ 添加时间说明：节省50%-70%成本（2026年初数据）</li>
+</ul>
+
+<hr />
+
+<h2 id="-待完成的工作">📝 待完成的工作</h2>
+
+<h3 id="阶段2深度检查p1优先级">阶段2：深度检查（P1优先级）</h3>
+
+<h4 id="需要检查的章节15个">需要检查的章节（15个）</h4>
+
+<p><strong>基础篇</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />01-introduction.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />02-installation.md（重点：云服务价格）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />03-advanced-deployment.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />04-maintenance-upgrade.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />05-quick-start.md</li>
+</ul>
+
+<p><strong>核心功能</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />06-file-management.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />07-knowledge-management.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />08-schedule-management.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />09-automation-workflow.md</li>
+</ul>
+
+<p><strong>进阶功能</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />10-skills-extension.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />11-multi-platform-integration.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />14-api-integration.md（重点：API URL）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />15-advanced-configuration.md（重点：API URL和价格）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />16-tools-policy.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />17-node-management.md</li>
+</ul>
+
+<p><strong>实战案例</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />15-personal-productivity.md（重点：云服务价格）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />16-advanced-automation.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />17-creative-applications.md</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />18-solo-entrepreneur-cases.md</li>
+</ul>
+
+<h4 id="需要清理的url类型">需要清理的URL类型</h4>
+
+<p><strong>API服务商URL</strong>（第14、15章重点）：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />DeepSeek API URL</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Kimi/Moonshot API URL</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Claude/Anthropic API URL</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />OpenAI API URL</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Google Gemini API URL</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Perplexity API URL</li>
+</ul>
+
+<p><strong>开发工具URL</strong>（第15章重点）：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Antigravity Manager GitHub链接（保留）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Antigravity Manager Releases链接（保留）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Google AI Studio链接（需清理）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />Anthropic Console链接（需清理）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />OpenAI Platform链接（需清理）</li>
+</ul>
+
+<p><strong>技术文档URL</strong>（可保留）：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />OpenClaw官方文档（保留）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />GitHub仓库链接（保留）</li>
+</ul>
+
+<h4 id="需要添加时间限定的内容">需要添加时间限定的内容</h4>
+
+<p><strong>COST-CALCULATOR.md</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />所有价格添加”2026年初价格”</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />服务器价格：20元/月、9.9元/月</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />API费用：5-30元/月、15元/月、30元/月</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />对比数据：ChatGPT Plus、Cursor、Copilot等</li>
+</ul>
+
+<p><strong>第2章（02-installation.md）</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />云服务商价格</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />API服务价格</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />配置要求</li>
+</ul>
+
+<p><strong>第15章（15-personal-productivity.md）</strong>：</p>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />云服务价格：0.01元/首月、50元/月、150元/月</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />成本对比数据</li>
+</ul>
+
+<hr />
+
+<h2 id="-修改原则总结">🎯 修改原则总结</h2>
+
+<h3 id="url处理原则已更新">URL处理原则（已更新）</h3>
+
+<p><strong>需要删除的URL</strong>：</p>
+<ol>
+  <li>❌ 云服务商购买页面（如腾讯云购买链接）</li>
+  <li>❌ API服务商定价页面（如DeepSeek定价页面）</li>
+  <li>❌ 第三方服务商注册/购买页面</li>
+  <li>❌ 可能变化的营销页面</li>
+</ol>
+
+<p><strong>可以保留的URL</strong>：</p>
+<ol>
+  <li>✅ OpenClaw官方网站和文档</li>
+  <li>✅ GitHub开源项目</li>
+  <li>✅ 技术标准文档</li>
+  <li>✅ 开发工具下载页面（如Antigravity Manager Releases）</li>
+  <li>✅ <strong>官方开放平台URL</strong>（如飞书、企微、钉钉、QQ开放平台）</li>
+  <li>✅ <strong>官方文档URL</strong>（如各平台的开发者文档）</li>
+</ol>
+
+<p><strong>替换方式</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># 需要删除的URL（购买/定价页面）</span>
+访问腾讯云官网购买：https://cloud.tencent.com/buy/...
+↓
+访问腾讯云官网（搜索"腾讯云轻量应用服务器"）
+
+<span class="gh"># 可以保留的URL（官方平台）</span>
+访问飞书开放平台：https://open.feishu.cn/
+↓
+保持不变（官方平台URL可以保留）
+</code></pre></div></div>
+
+<h3 id="价格时间限定原则">价格时间限定原则</h3>
+
+<p><strong>格式规范</strong>：</p>
+<ul>
+  <li>价格：约XX元/月（2026年初价格）</li>
+  <li>对比：节省XX%（2026年初数据）</li>
+  <li>数量：XX个（截至2026年初）</li>
+</ul>
+
+<p><strong>注意事项</strong>：</p>
+<ol>
+  <li>使用”约”字表示价格可能变化</li>
+  <li>明确标注”2026年初”时间点</li>
+  <li>重要价格添加”实际价格以官网为准”</li>
+  <li>效率提升数据不需要时间限定（来自实测）</li>
+</ol>
+
+<hr />
+
+<h2 id="-统计数据">📊 统计数据</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>类别</th>
+      <th>已完成</th>
+      <th>待完成</th>
+      <th>总计</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>章节导航修复</td>
+      <td>2章</td>
+      <td>16章</td>
+      <td>18章</td>
+    </tr>
+    <tr>
+      <td>URL清理</td>
+      <td>2章</td>
+      <td>16章</td>
+      <td>18章</td>
+    </tr>
+    <tr>
+      <td>价格时间限定</td>
+      <td>README</td>
+      <td>其他文件</td>
+      <td>多个文件</td>
+    </tr>
+    <tr>
+      <td>完成度</td>
+      <td>约15%</td>
+      <td>约85%</td>
+      <td>100%</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-发现的问题">🔍 发现的问题</h2>
+
+<h3 id="1-大量api-url需要处理">1. 大量API URL需要处理</h3>
+
+<p><strong>第14章（API集成）</strong>：</p>
+<ul>
+  <li>GitHub仓库URL（保留）</li>
+  <li>ClawHub URL（需评估）</li>
+  <li>Notion API URL（需清理）</li>
+</ul>
+
+<p><strong>第15章（高级配置）</strong>：</p>
+<ul>
+  <li>Antigravity Manager GitHub（保留）</li>
+  <li>Google AI Studio（需清理）</li>
+  <li>Anthropic Console（需清理）</li>
+  <li>OpenAI Platform（需清理）</li>
+  <li>各种API baseUrl（保留，技术必需）</li>
+</ul>
+
+<p><strong>第16章（工具策略）</strong>：</p>
+<ul>
+  <li>Perplexity API URL（保留，配置示例）</li>
+  <li>OpenClaw文档URL（保留）</li>
+</ul>
+
+<p><strong>第17章（Node节点）</strong>：</p>
+<ul>
+  <li>示例URL（保留，技术示例）</li>
+  <li>OpenClaw文档URL（保留）</li>
+</ul>
+
+<h3 id="2-价格信息分散">2. 价格信息分散</h3>
+
+<p><strong>需要统一处理的文件</strong>：</p>
+<ul>
+  <li>README.md（✅ 已完成）</li>
+  <li>COST-CALCULATOR.md（待处理）</li>
+  <li>02-installation.md（待处理）</li>
+  <li>15-personal-productivity.md（待处理）</li>
+  <li>index.md（待处理）</li>
+</ul>
+
+<h3 id="3-交叉引用可能存在的问题">3. 交叉引用可能存在的问题</h3>
+
+<p><strong>需要验证的引用</strong>：</p>
+<ul>
+  <li>正文中的”参见第X章”</li>
+  <li>附录中的章节引用</li>
+  <li>示例代码中的文件路径引用</li>
+</ul>
+
+<hr />
+
+<h2 id="-验证清单">✅ 验证清单</h2>
+
+<h3 id="已验证">已验证</h3>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" checked="checked" />第12章导航链接正确</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" checked="checked" />第13章导航链接正确</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" checked="checked" />README.md章节链接正确</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" checked="checked" />主要URL已清理（飞书、企微、钉钉、QQ）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" checked="checked" />README.md价格已添加时间限定</li>
+</ul>
+
+<h3 id="待验证">待验证</h3>
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />所有章节的”本章导航”</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />所有章节的”下一步”链接</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />正文中的章节引用</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />所有API服务商URL</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />所有价格信息的时间限定</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />附录中的交叉引用</li>
+</ul>
+
+<hr />
+
+<h2 id="-下一步行动">🚀 下一步行动</h2>
+
+<h3 id="立即执行p0">立即执行（P0）</h3>
+<ol>
+  <li>✅ 修复第12、13章导航链接</li>
+  <li>✅ 清理第12、13章URL</li>
+  <li>✅ 更新README.md价格</li>
+</ol>
+
+<h3 id="尽快执行p1">尽快执行（P1）</h3>
+<ol>
+  <li>检查并修复第14、15章的API URL</li>
+  <li>更新COST-CALCULATOR.md的所有价格</li>
+  <li>检查第2章的云服务价格</li>
+  <li>检查第15章的云服务价格</li>
+</ol>
+
+<h3 id="后续优化p2">后续优化（P2）</h3>
+<ol>
+  <li>逐章检查所有导航链接</li>
+  <li>验证所有正文中的章节引用</li>
+  <li>统一引用格式</li>
+  <li>补充必要的说明文字</li>
+</ol>
+
+<hr />
+
+<h2 id="-建议">💡 建议</h2>
+
+<h3 id="1-url处理建议">1. URL处理建议</h3>
+
+<p><strong>对于开放平台URL</strong>：</p>
+<ul>
+  <li>不提供具体URL</li>
+  <li>使用”搜索XXX即可找到”的描述</li>
+  <li>保留官方文档链接（如OpenClaw文档）</li>
+</ul>
+
+<p><strong>对于API服务URL</strong>：</p>
+<ul>
+  <li>baseUrl保留（技术必需）</li>
+  <li>注册/购买页面URL删除</li>
+  <li>使用”访问官网”的描述</li>
+</ul>
+
+<h3 id="2-价格处理建议">2. 价格处理建议</h3>
+
+<p><strong>统一格式</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>约XX元/月（2026年初价格，实际价格以官网为准）
+</code></pre></div></div>
+
+<p><strong>对比数据</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>节省XX%（2026年初数据）
+</code></pre></div></div>
+
+<h3 id="3-交叉引用建议">3. 交叉引用建议</h3>
+
+<p><strong>章节引用格式</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>详见<span class="p">[</span><span class="nv">第X章：章节名称</span><span class="p">](</span><span class="sx">文件路径</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>导航链接格式</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">-</span> <span class="p">[</span><span class="nv">← 上一章：章节名称</span><span class="p">](</span><span class="sx">文件路径</span><span class="p">)</span>
+<span class="p">-</span> <span class="p">[</span><span class="nv">→ 下一章：章节名称</span><span class="p">](</span><span class="sx">文件路径</span><span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<p><strong>完成时间</strong>：2026-02-17<br />
+<strong>完成度</strong>：约15%（第一阶段）<br />
+<strong>下一阶段</strong>：深度检查所有章节的URL和价格</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

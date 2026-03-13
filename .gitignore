@@ -24,6 +24,8 @@ openclaw-manager/node_modules/
 .claude/.skills/*/test_output/
 .claude/.skills/*/.DS_Store
 
+_config.yml
+
 # docx临时文件
 docx/.~*.docx
 docx/样章模板*.docx

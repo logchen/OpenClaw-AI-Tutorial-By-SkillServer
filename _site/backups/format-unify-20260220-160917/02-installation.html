@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第2章：快速安装 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第2章：快速安装 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第2章：快速安装" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/backups/format-unify-20260220-160917/02-installation.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/backups/format-unify-20260220-160917/02-installation.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第2章：快速安装" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第2章：快速安装","url":"https://openclaw.indev.cn/backups/format-unify-20260220-160917/02-installation.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>本章将手把手教你安装 OpenClaw。</p>
+</blockquote>
+
+<p><img src="https://upload.maynor1024.live/file/1771085321300_installation-interface.png" alt="OpenClaw 安装界面" /></p>
+
+<hr />
+
+<h2 id="-前提条件与推荐配置">📋 前提条件与推荐配置</h2>
+
+<h3 id="推荐配置">推荐配置</h3>
+
+<p>为了获得最佳体验，我们推荐：</p>
+
+<p><strong>操作系统</strong>：</p>
+
+<ul>
+  <li>🍎 <strong>Mac（强烈推荐）</strong>：原生支持最完善，可操作日历、备忘录、截图等系统功能</li>
+  <li>🪟 Windows：完全可用，但部分系统集成功能受限</li>
+  <li>🐧 Linux：适合开发者，配置灵活</li>
+</ul>
+
+<p><strong>IM工具选择</strong>：</p>
+
+<ul>
+  <li>🌍 <strong>国外用户</strong>：推荐 <strong>Telegram</strong>（适配度最好，功能最完整）</li>
+  <li>🇨🇳 <strong>国内用户</strong>：推荐 <strong>飞书</strong>（现代化、开发友好、功能丰富）</li>
+  <li>备选：企业微信、钉钉、QQ</li>
+</ul>
+
+<p><strong>部署方式</strong>：</p>
+
+<ul>
+  <li>💻 <strong>有Mac电脑</strong>：推荐本地部署（体验最好，功能最全）</li>
+  <li>☁️ <strong>无Mac或想24小时运行</strong>：推荐云端部署（成本低，稳定可靠）</li>
+</ul>
+
+<h3 id="为什么推荐mac">为什么推荐Mac？</h3>
+
+<p>OpenClaw在Mac上体验最好，因为：</p>
+
+<ul>
+  <li>✅ 原生支持最完善，系统集成度高</li>
+  <li>✅ 可以操作Mac日历、备忘录、提醒事项</li>
+  <li>✅ 截图功能完美支持</li>
+  <li>✅ 与iPhone、iPad无缝同步</li>
+  <li>✅ 文件管理更智能</li>
+  <li>✅ 开发环境配置简单</li>
+</ul>
+
+<h3 id="为什么推荐飞书国内">为什么推荐飞书（国内）？</h3>
+
+<ul>
+  <li>✅ 现代化设计，用户体验好</li>
+  <li>✅ 开发者友好，API完善</li>
+  <li>✅ 支持富文本、文档、表格</li>
+  <li>✅ 消息推送稳定</li>
+  <li>✅ 免费版功能丰富</li>
+</ul>
+
+<h3 id="为什么推荐telegram国外">为什么推荐Telegram（国外）？</h3>
+
+<ul>
+  <li>✅ 全球用户基础大</li>
+  <li>✅ API最完善，功能最强</li>
+  <li>✅ 支持Bot功能丰富</li>
+  <li>✅ 消息推送实时</li>
+  <li>✅ 隐私保护好</li>
+</ul>
+
+<hr />
+
+<h2 id="快速导航">快速导航</h2>
+
+<h3 id="推荐路径">推荐路径</h3>
+
+<ul>
+  <li>🍎 <strong>有Mac</strong> → <a href="#mac本地部署推荐">Mac本地部署</a> + <a href="../03-advanced/09-multi-platform-integration.md#91-飞书bot配置">飞书配置</a></li>
+  <li>☁️ <strong>无Mac/想24小时运行</strong> → <a href="#云端一键部署">云端一键部署</a> + <a href="../03-advanced/09-multi-platform-integration.md#91-飞书bot配置">飞书配置</a></li>
+</ul>
+
+<h3 id="所有部署方式">所有部署方式</h3>
+
+<p><strong>核心方式</strong>（本章）：</p>
+<ul>
+  <li>🍎 <a href="#mac本地部署推荐">Mac本地部署（推荐）</a></li>
+  <li>☁️ <a href="#云端一键部署">云端一键部署</a></li>
+  <li>🇨🇳 <a href="#国内一键安装快速版">国内一键安装</a></li>
+</ul>
+
+<p><strong>进阶方式</strong>（附录O）：</p>
+<ul>
+  <li>🪟 <a href="../../appendix/O-advanced-installation.md#windows本地部署">Windows本地部署</a></li>
+  <li>🐧 <a href="../../appendix/O-advanced-installation.md#linux本地部署">Linux本地部署</a></li>
+  <li>☁️ <a href="../../appendix/O-advanced-installation.md#cloudflare-workers部署">Cloudflare Workers部署</a></li>
+  <li>🐳 <a href="../../appendix/O-advanced-installation.md#docker部署">Docker部署</a></li>
+</ul>
+
+<p><strong>配置指南</strong>：</p>
+<ul>
+  <li>🔑 <a href="#api配置指南">API配置指南</a></li>
+  <li>❓ <a href="#常见问题解决">常见问题解决</a></li>
+</ul>
+
+<hr />
+
+<h2 id="mac本地部署推荐">Mac本地部署（推荐）</h2>
+
+<blockquote>
+  <p>🍎 <strong>最佳体验</strong>：如果你有Mac电脑，强烈推荐本地部署，体验最好、功能最全！</p>
+</blockquote>
+
+<h3 id="为什么选择mac本地部署">为什么选择Mac本地部署？</h3>
+
+<p><strong>优势</strong>：</p>
+
+<ul>
+  <li>✅ <strong>系统集成</strong>：可操作日历、备忘录、文件系统</li>
+  <li>✅ <strong>隐私安全</strong>：数据完全本地，不上传云端</li>
+  <li>✅ <strong>响应速度快</strong>：本地运行，无网络延迟</li>
+  <li>✅ <strong>功能最全</strong>：支持所有高级功能</li>
+  <li>✅ <strong>成本低</strong>：无需购买云服务器</li>
+  <li>✅ <strong>开发友好</strong>：方便调试和自定义</li>
+</ul>
+
+<p><strong>适合人群</strong>：</p>
+
+<ul>
+  <li>有Mac电脑的用户</li>
+  <li>注重隐私的用户</li>
+  <li>需要系统集成功能的用户</li>
+  <li>开发者和技术爱好者</li>
+</ul>
+
+<h3 id="系统要求">系统要求</h3>
+
+<p><strong>硬件要求</strong>：</p>
+
+<ul>
+  <li>CPU：M系列芯片或Intel i5以上</li>
+  <li>内存：8GB以上（推荐16GB）</li>
+  <li>硬盘：10GB以上空闲空间</li>
+</ul>
+
+<p><strong>系统版本</strong>：</p>
+
+<ul>
+  <li>macOS 12 Monterey 或更高版本</li>
+  <li>推荐 macOS 14 Sonoma 或 macOS 15 Sequoia</li>
+</ul>
+
+<p><strong>前置软件</strong>：</p>
+
+<ul>
+  <li>Node.js 22.0.0+（会自动安装）</li>
+  <li>Homebrew（可选，用于安装依赖）</li>
+</ul>
+
+<h3 id="安装步骤">安装步骤</h3>
+
+<h4 id="第一步打开终端">第一步：打开终端</h4>
+
+<ol>
+  <li>按 <code class="language-plaintext highlighter-rouge">Command + 空格</code> 打开 Spotlight</li>
+  <li>输入 <code class="language-plaintext highlighter-rouge">Terminal</code> 或<code class="language-plaintext highlighter-rouge">终端</code></li>
+  <li>按回车打开终端</li>
+</ol>
+
+<p><img src="https://upload.maynor1024.live/file/1770742238798_07-select-quickstart.png" alt="Mac终端打开方式 - 通过Spotlight搜索Terminal" /></p>
+
+<h4 id="第二步安装-openclaw">第二步：安装 OpenClaw</h4>
+
+<p>在终端中执行以下命令：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | bash
+</code></pre></div></div>
+
+<p>安装过程会自动：</p>
+<ul>
+  <li>检测系统环境</li>
+  <li>安装Node.js（如果未安装）</li>
+  <li>下载OpenClaw</li>
+  <li>配置环境变量</li>
+</ul>
+
+<p><strong>预计时间</strong>：2-5分钟</p>
+
+<h4 id="第三步验证安装">第三步：验证安装</h4>
+
+<p>安装完成后，执行以下命令验证：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw <span class="nt">--version</span>
+</code></pre></div></div>
+
+<p>如果显示版本号（如 <code class="language-plaintext highlighter-rouge">2026.2.9</code>），说明安装成功！</p>
+
+<h4 id="第四步初始化配置">第四步：初始化配置</h4>
+
+<p>运行配置向导：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw onboard
+</code></pre></div></div>
+
+<p><strong>配置流程</strong>：</p>
+
+<p><strong>1. 接受风险提示</strong>：</p>
+
+<p>选择 <code class="language-plaintext highlighter-rouge">Yes</code> 继续</p>
+
+<p><img src="https://upload.maynor1024.live/file/1770742238798_07-select-quickstart.png" alt="安装向导 - 接受风险提示" /></p>
+
+<p><strong>2. 选择启动模式</strong>：</p>
+
+<p>推荐选择 <code class="language-plaintext highlighter-rouge">QuickStart</code> 快速启动：</p>
+
+<p><img src="https://upload.maynor1024.live/file/1770742238798_07-select-quickstart.png" alt="安装向导 - 选择QuickStart快速启动模式" /></p>
+
+<p><strong>3. 选择AI模型</strong>：</p>
+
+<p>选择你的AI供应商（支持国内外主流模型）：</p>
+
+<p><img src="https://upload.maynor1024.live/file/1770742221938_03-select-ai-provider.png" alt="安装向导 - 选择AI模型供应商" /></p>
+
+<p>国内推荐：</p>
+<ul>
+  <li><strong>Kimi（Moonshot AI）</strong>：长文本专家，200万字上下文</li>
+  <li><strong>DeepSeek</strong>：性价比之王，推理能力强</li>
+  <li><strong>智谱GLM</strong>：中文理解好，多模态支持</li>
+</ul>
+
+<p><strong>4. 输入API Key</strong>：</p>
+
+<p>根据选择的模型，输入对应的API Key（参见<a href="#api配置指南">API配置指南</a>）</p>
+
+<p><strong>5. 选择聊天工具</strong>：</p>
+
+<ul>
+  <li>如果要接入飞书/Telegram，选择对应选项</li>
+  <li>如果暂时不接入，选择 <code class="language-plaintext highlighter-rouge">None</code>（后续可配置）</li>
+</ul>
+
+<p><img src="https://upload.maynor1024.live/file/1770742247561_08-select-chat-tool.png" alt="安装向导 - 选择聊天平台（飞书/企微/QQ等）" /></p>
+
+<p><strong>6. Gateway端口设置</strong>：</p>
+
+<p>默认 <code class="language-plaintext highlighter-rouge">18789</code> 即可：</p>
+
+<p><img src="https://upload.maynor1024.live/file/1770742247410_09-port-setting.png" alt="安装向导 - Gateway端口配置（默认18789）" /></p>
+
+<p><strong>7. 选择Skills</strong>：</p>
+
+<p>使用空格键选择你需要的技能，也可以直接跳过：</p>
+
+<p><img src="https://upload.maynor1024.live/file/1770742255849_10-select-skills.png" alt="安装向导 - 选择需要安装的技能包" /></p>
+
+<p><strong>8. API Key配置</strong>：</p>
+
+<p>没有的可以选择 <code class="language-plaintext highlighter-rouge">no</code> 跳过：</p>
+
+<p><img src="https://upload.maynor1024.live/file/1770742264976_11-api-key-config.png" alt="安装向导 - 配置AI模型API 密钥" /></p>
+
+<p><strong>9. 启用Hooks</strong>：</p>
+
+<p>推荐启用这三个钩子（用于内容引导、日志和会话记录）：</p>
+
+<p><img src="https://upload.maynor1024.live/file/1770742261487_12-enable-hooks.png" alt="安装向导 - 启用自动化钩子功能" /></p>
+
+<p><strong>10. 完成配置</strong>：</p>
+
+<p>配置完成后，会自动启动Gateway服务并打开Web UI（<code class="language-plaintext highlighter-rouge">http://127.0.0.1:18789/chat</code>）</p>
+
+<h4 id="第五步验证安装">第五步：验证安装</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查Gateway状态</span>
+openclaw channels status
+
+<span class="c"># 应该显示：</span>
+<span class="c"># Gateway reachable.</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="日常使用">日常使用</h3>
+
+<p><strong>启动OpenClaw</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 启动Gateway服务</span>
+openclaw gateway start
+
+<span class="c"># 或使用systemd（推荐，开机自启）</span>
+openclaw gateway <span class="nb">enable</span>
+</code></pre></div></div>
+
+<p><strong>访问Web UI</strong>：</p>
+
+<p>打开浏览器访问：<code class="language-plaintext highlighter-rouge">http://127.0.0.1:18789/chat</code></p>
+
+<p><strong>停止服务</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw gateway stop
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="接入飞书推荐">接入飞书（推荐）</h3>
+
+<p>Mac本地部署后，强烈推荐接入飞书，获得最佳体验：</p>
+
+<ol>
+  <li>参考 <a href="../03-advanced/12-feishu-bot.md">第12章：飞书Bot配置</a></li>
+  <li>配置完成后，可以在飞书中随时与OpenClaw对话</li>
+  <li>支持文本、图片、文件等多种消息类型</li>
+</ol>
+
+<h3 id="常见问题">常见问题</h3>
+
+<p><strong>Q1：安装时提示权限不足？</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用sudo安装</span>
+curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | <span class="nb">sudo </span>bash
+</code></pre></div></div>
+
+<p><strong>Q2：如何更新OpenClaw？</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw update
+</code></pre></div></div>
+
+<p><strong>Q3：如何卸载？</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw uninstall
+</code></pre></div></div>
+
+<hr />
+
+<p><strong>劣势</strong>：</p>
+
+<ul>
+  <li>⚠️ 需要一定技术基础</li>
+  <li>⚠️ 需要保持电脑开机</li>
+  <li>⚠️ 网络环境要求高</li>
+</ul>
+
+<h3 id="安装步骤-1">安装步骤</h3>
+
+<h4 id="第一步安装-homebrew如果未安装">第一步：安装 Homebrew（如果未安装）</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装 Homebrew</span>
+/bin/bash <span class="nt">-c</span> <span class="s2">"</span><span class="si">$(</span>curl <span class="nt">-fsSL</span> https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh<span class="si">)</span><span class="s2">"</span>
+</code></pre></div></div>
+
+<h4 id="第二步安装-nodejs">第二步：安装 Node.js</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装 Node.js 22+</span>
+brew <span class="nb">install </span>node@22
+
+<span class="c"># 验证安装</span>
+node <span class="nt">--version</span>  <span class="c"># 应该显示 v22.x.x</span>
+</code></pre></div></div>
+
+<h4 id="第三步安装-openclaw">第三步：安装 OpenClaw</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用 npm 全局安装</span>
+npm <span class="nb">install</span> <span class="nt">-g</span> openclaw@latest
+
+<span class="c"># 验证安装</span>
+openclaw <span class="nt">--version</span>
+</code></pre></div></div>
+
+<h4 id="第四步运行配置向导">第四步：运行配置向导</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行入门向导</span>
+openclaw onboard <span class="nt">--install-daemon</span>
+</code></pre></div></div>
+
+<p>配置向导会引导你完成：</p>
+<ul>
+  <li>✅ 选择网关模式（本地/远程）</li>
+  <li>✅ 配置 AI 模型（见下文”快速API配置”）</li>
+  <li>✅ 配置聊天平台（可选）</li>
+  <li>✅ 安装后台服务</li>
+</ul>
+
+<h4 id="第五步启动-gateway">第五步：启动 Gateway</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查 Gateway 状态</span>
+openclaw gateway status
+
+<span class="c"># 如果未运行，手动启动</span>
+openclaw gateway <span class="nt">--port</span> 18789
+</code></pre></div></div>
+
+<h4 id="第六步访问-dashboard">第六步：访问 Dashboard</h4>
+
+<p>打开浏览器访问：<code class="language-plaintext highlighter-rouge">http://127.0.0.1:18789/</code></p>
+
+<p><img src="https://upload.maynor1024.live/file/1770742223389_04-test-chat.png" alt="OpenClaw Dashboard" /></p>
+
+<h4 id="第七步测试对话">第七步：测试对话</h4>
+
+<p>在 Dashboard 中发送测试消息：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你好，能听到我说话吗？
+</code></pre></div></div>
+
+<p>如果收到回复，说明配置成功！</p>
+
+<h3 id="常见问题-1">常见问题</h3>
+
+<p><strong>Q1: Node.js 版本不对？</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查版本</span>
+node <span class="nt">--version</span>
+
+<span class="c"># 如果低于 22，升级</span>
+brew upgrade node@22
+</code></pre></div></div>
+
+<p><strong>Q2: 权限错误？</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 修复权限</span>
+<span class="nb">sudo chown</span> <span class="nt">-R</span> <span class="nv">$USER</span> ~/.openclaw
+</code></pre></div></div>
+
+<p><strong>Q3: Gateway 无法启动？</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+
+<span class="c"># 重启 Gateway</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="云端一键部署">云端一键部署</h2>
+
+<blockquote>
+  <p>☁️ <strong>适合场景</strong>：无Mac电脑、需要24小时运行、多设备访问。</p>
+</blockquote>
+
+<h3 id="为什么选择云端部署">为什么选择云端部署？</h3>
+
+<p><strong>优势</strong>：</p>
+
+<ul>
+  <li>⚡ <strong>秒级部署</strong>：点几下鼠标就完成，无需配置环境</li>
+  <li>💰 <strong>成本低</strong>：20元/月起，比买Mac便宜太多</li>
+  <li>📱 <strong>手机可用</strong>：通过QQ、企微、飞书随时随地访问</li>
+  <li>🔒 <strong>稳定可靠</strong>：24小时运行，不用担心电脑关机</li>
+  <li>🎥 <strong>视频教程</strong>：官方视频手把手教学</li>
+</ul>
+
+<h3 id="方案对比">方案对比</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>方案</th>
+      <th>价格</th>
+      <th>带宽</th>
+      <th>推荐场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>腾讯云Lighthouse</td>
+      <td>20元/月，99元/年</td>
+      <td>20M</td>
+      <td>QQ、企微用户</td>
+    </tr>
+    <tr>
+      <td>火山引擎</td>
+      <td>9.9元/月，58元/年</td>
+      <td>5M</td>
+      <td>飞书用户</td>
+    </tr>
+    <tr>
+      <td>百度智能云</td>
+      <td>0.01元/月（首月）</td>
+      <td>-</td>
+      <td>试用体验</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="腾讯云lighthouse部署推荐">腾讯云Lighthouse部署（推荐）</h3>
+
+<h4 id="第一步购买服务器">第一步：购买服务器</h4>
+
+<ol>
+  <li><strong>访问腾讯云官网</strong>：搜索”腾讯云轻量应用服务器”
+    <blockquote>
+      <p>💡 提示：腾讯云经常有新用户优惠活动，建议先查看最新活动</p>
+    </blockquote>
+  </li>
+  <li><strong>选择配置</strong>：
+    <ul>
+      <li>配置：2核2G</li>
+      <li>带宽：20M</li>
+      <li>地域：建议选择<strong>硅谷</strong>（访问AI模型更稳定）</li>
+      <li>价格：20元/月 或 99元/年</li>
+    </ul>
+  </li>
+  <li><strong>完成购买</strong>：
+    <ul>
+      <li>点击”立即购买”</li>
+      <li>支付费用</li>
+      <li>等待服务器创建完成</li>
+    </ul>
+  </li>
+  <li><strong>获取服务器信息</strong>：
+    <ul>
+      <li>点击头像 → “站内信”</li>
+      <li>记录：公网IP、用户名、密码</li>
+    </ul>
+  </li>
+</ol>
+
+<p><img src="https://upload.maynor1024.live/file/1770742212222_01-tencent-cloud-server.png" alt="腾讯云Lighthouse控制台" /></p>
+
+<h4 id="第二步连接服务器">第二步：连接服务器</h4>
+
+<p><strong>方式一：使用SSH客户端（推荐）</strong></p>
+
+<ul>
+  <li>下载SSH客户端（如 Termius、FinalShell）</li>
+  <li>新建连接：
+    <ul>
+      <li>地址：公网IP</li>
+      <li>端口：22</li>
+      <li>用户名：lighthouse</li>
+      <li>密码：购买时设置的密码</li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong>方式二：使用网页终端</strong></p>
+
+<ul>
+  <li>在腾讯云控制台点击”登录”</li>
+  <li>直接在浏览器中打开终端</li>
+</ul>
+
+<h4 id="第三步配置大模型">第三步：配置大模型</h4>
+
+<ol>
+  <li>进入”应用管理”标签</li>
+  <li>选择模型（推荐 <strong>Kimi k2.5</strong>）</li>
+  <li>获取API Key（见下文”快速API配置”）</li>
+  <li>填入配置并保存</li>
+</ol>
+
+<p><img src="https://upload.maynor1024.live/file/1770742221938_03-select-ai-provider.png" alt="选择AI供应商" /></p>
+
+<h4 id="第四步测试连接">第四步：测试连接</h4>
+
+<ol>
+  <li>访问WebUI：<code class="language-plaintext highlighter-rouge">http://你的服务器IP:18789/?token=xxx</code></li>
+  <li>发送测试消息：<code class="language-plaintext highlighter-rouge">你好，能听到我说话吗？</code></li>
+  <li>验证成功：收到AI回复</li>
+</ol>
+
+<p><img src="https://upload.maynor1024.live/file/1770742223389_04-test-chat.png" alt="测试对话" /></p>
+
+<h3 id="火山引擎部署更便宜">火山引擎部署（更便宜）</h3>
+
+<p>如果你是飞书用户，推荐使用火山引擎：</p>
+
+<ol>
+  <li><strong>访问火山引擎官网</strong>：搜索”火山引擎云服务器”
+    <blockquote>
+      <p>💡 提示：火山引擎经常有新用户优惠活动，价格约10元/月（2026年初）</p>
+    </blockquote>
+  </li>
+  <li><strong>配置</strong>：2核2G，5M带宽</li>
+  <li><strong>部署流程</strong>：与腾讯云类似</li>
+</ol>
+
+<h3 id="官方视频教程">官方视频教程</h3>
+
+<p>腾讯云提供了详细的视频教程：</p>
+
+<ol>
+  <li><strong>云上OpenClaw一键部署并接入企微和QQ</strong>
+    <ul>
+      <li>搜索”腾讯云开发者 OpenClaw”可找到视频教程</li>
+      <li>时长：约10分钟</li>
+    </ul>
+  </li>
+  <li><strong>云上OpenClaw一键部署并接入飞书和钉钉</strong>
+    <ul>
+      <li>搜索”腾讯云开发者 OpenClaw 飞书”可找到视频教程</li>
+      <li>时长：约10分钟</li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<h2 id="国内一键安装快速版">国内一键安装（快速版）</h2>
+
+<blockquote>
+  <p>🇨🇳 <strong>国内用户推荐</strong>：使用官方中文版一键安装脚本，速度快、配置简单。</p>
+</blockquote>
+
+<h3 id="为什么选择国内版">为什么选择国内版？</h3>
+
+<p><strong>优势</strong>：</p>
+
+<ul>
+  <li>⚡ <strong>速度快</strong>：使用国内镜像源，下载速度快</li>
+  <li>🇨🇳 <strong>中文友好</strong>：完整中文界面和提示</li>
+  <li>📦 <strong>一键安装</strong>：自动配置所有依赖</li>
+  <li>🎯 <strong>开箱即用</strong>：预配置国内常用服务</li>
+  <li>💰 <strong>成本优化</strong>：默认配置国产模型</li>
+</ul>
+
+<p><img src="https://upload.maynor1024.live/file/1770956917086_image-20260213122830687.png" alt="国内版安装界面" /></p>
+
+<h3 id="前置要求">前置要求</h3>
+
+<ul>
+  <li>Node.js 22.0.0+（必需）</li>
+  <li>macOS / Linux / Windows（WSL2）</li>
+</ul>
+
+<h3 id="快速安装">快速安装</h3>
+
+<p><strong>macOS/Linux</strong>：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用国内官方安装脚本</span>
+curl <span class="nt">-fsSL</span> https://clawd.org.cn/install.sh | bash
+</code></pre></div></div>
+
+<p><strong>Windows（WSL2推荐）</strong>：</p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 1. 安装 WSL2</span><span class="w">
+</span><span class="n">wsl</span><span class="w"> </span><span class="nt">--install</span><span class="w">
+
+</span><span class="c"># 2. 重启电脑</span><span class="w">
+
+</span><span class="c"># 3. 在 WSL2 中运行</span><span class="w">
+</span><span class="n">curl</span><span class="w"> </span><span class="nt">-fsSL</span><span class="w"> </span><span class="nx">https://clawd.org.cn/install.sh</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">bash</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="运行配置向导">运行配置向导</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行入门向导</span>
+openclaw-cn onboard <span class="nt">--install-daemon</span>
+</code></pre></div></div>
+
+<p>配置向导会引导你完成：</p>
+<ul>
+  <li>✅ 选择网关模式</li>
+  <li>✅ 配置 AI 模型</li>
+  <li>✅ 配置聊天平台（可选）</li>
+  <li>✅ 安装后台服务</li>
+</ul>
+
+<h3 id="启动-gateway">启动 Gateway</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查状态</span>
+openclaw-cn gateway status
+
+<span class="c"># 访问 Dashboard</span>
+<span class="c"># 打开浏览器：http://127.0.0.1:18789/</span>
+</code></pre></div></div>
+
+<h3 id="快速验证">快速验证</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查状态</span>
+openclaw-cn status
+
+<span class="c"># 健康检查</span>
+openclaw-cn health
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="快速api配置">快速API配置</h2>
+
+<blockquote>
+  <p>只介绍最推荐的2个模型，详细配置见<a href="02-2-maintenance-upgrade.md">第2.2章：维护升级</a></p>
+</blockquote>
+
+<h3 id="推荐模型">推荐模型</h3>
+
+<h4 id="1-kimi月之暗面-推荐">1. Kimi（月之暗面）⭐ 推荐</h4>
+
+<p><strong>特点</strong>：</p>
+<ul>
+  <li>📚 超长上下文：支持200万字</li>
+  <li>📄 长文档处理专家</li>
+  <li>🎯 中文理解好</li>
+  <li>💰 套餐划算</li>
+</ul>
+
+<p><strong>配置步骤</strong>：</p>
+
+<ol>
+  <li>
+    <p><strong>访问平台</strong>：https://www.kimi.com/code</p>
+  </li>
+  <li><strong>购买套餐</strong>（可选）：
+    <ul>
+      <li>推荐：Allegretto套餐</li>
+      <li>适合日常使用</li>
+    </ul>
+  </li>
+  <li><strong>创建API Key</strong>：
+    <ul>
+      <li>打开控制台</li>
+      <li>创建API Key</li>
+      <li>复制并保存（只显示一次！）</li>
+    </ul>
+  </li>
+</ol>
+
+<p><img src="https://upload.maynor1024.live/file/1770957262024__null_-20260213123418045._null_" alt="创建Kimi API Key" /></p>
+
+<ol>
+  <li><strong>配置到OpenClaw</strong>：</li>
+</ol>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行配置向导</span>
+openclaw onboard
+
+<span class="c"># 选择：</span>
+<span class="c"># 1. QuickStart</span>
+<span class="c"># 2. 模型供应商：Moonshot AI</span>
+<span class="c"># 3. 粘贴API Key</span>
+<span class="c"># 4. 选择模型：kimi-code/kimi-for-codi</span>
+</code></pre></div></div>
+
+<p><strong>成本估算</strong>：</p>
+<ul>
+  <li>轻度使用：10-20元/月</li>
+  <li>中度使用：30-50元/月</li>
+</ul>
+
+<hr />
+
+<h4 id="2-deepseek深度求索-最便宜">2. DeepSeek（深度求索）💰 最便宜</h4>
+
+<p><strong>特点</strong>：</p>
+<ul>
+  <li>💰 最便宜：输入0.001元/千tokens</li>
+  <li>🧠 推理能力强</li>
+  <li>💻 编程能力出色</li>
+</ul>
+
+<p><strong>配置步骤</strong>：</p>
+
+<ol>
+  <li>
+    <p><strong>注册并充值</strong>：https://platform.deepseek.com/</p>
+
+    <p>⚠️ <strong>注意</strong>：必须充值才能使用（建议先充10元试用）</p>
+  </li>
+</ol>
+
+<p><img src="https://upload.maynor1024.live/file/1770961892504__null_-20260213135123663._null_" alt="DeepSeek充值" /></p>
+
+<ol>
+  <li><strong>创建API Key</strong>：
+    <ul>
+      <li>点击”API keys”</li>
+      <li>点击”创建API key”</li>
+      <li>复制并保存（只显示一次！）</li>
+    </ul>
+  </li>
+</ol>
+
+<p><img src="https://upload.maynor1024.live/file/1770957195220__null_-20260213123309627._null_" alt="创建DeepSeek API Key" /></p>
+
+<ol>
+  <li><strong>配置到OpenClaw</strong>：</li>
+</ol>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行配置向导</span>
+openclaw onboard
+
+<span class="c"># 选择：</span>
+<span class="c"># 1. QuickStart</span>
+<span class="c"># 2. 模型供应商：DeepSeek</span>
+<span class="c"># 3. 粘贴API Key</span>
+<span class="c"># 4. 选择模型：deepseek-chat</span>
+</code></pre></div></div>
+
+<p><strong>成本估算</strong>：</p>
+<ul>
+  <li>日常使用：5-10元/月</li>
+  <li>中度使用：10-30元/月</li>
+</ul>
+
+<hr />
+
+<h3 id="其他模型">其他模型</h3>
+
+<p>更多模型配置（GLM-4、通义千问、文心一言等）请参考：</p>
+<ul>
+  <li><a href="02-2-maintenance-upgrade.md#api配置详解">第2.2章：维护升级</a></li>
+  <li><a href="/appendix/K-api-key-config-guide.html">附录K：API配置指南</a></li>
+</ul>
+
+<hr />
+
+<h2 id="常见问题-2">常见问题</h2>
+
+<h3 id="安装问题">安装问题</h3>
+
+<p><strong>Q1: Node.js版本不对</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查版本</span>
+node <span class="nt">--version</span>
+
+<span class="c"># 如果低于22，升级</span>
+nvm <span class="nb">install </span>22
+nvm use 22
+</code></pre></div></div>
+
+<p><strong>Q2: 权限错误</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># macOS/Linux</span>
+<span class="nb">sudo chown</span> <span class="nt">-R</span> <span class="nv">$USER</span> ~/.openclaw
+</code></pre></div></div>
+
+<p><strong>Q3: 网络连接失败</strong></p>
+
+<ul>
+  <li>检查网络连接</li>
+  <li>尝试使用代理</li>
+  <li>或使用云端部署</li>
+</ul>
+
+<h3 id="api配置问题">API配置问题</h3>
+
+<p><strong>Q1: API Key无效</strong></p>
+
+<ul>
+  <li>检查是否完整复制（包括sk-前缀）</li>
+  <li>检查是否有多余空格</li>
+  <li>检查账户余额是否充足</li>
+</ul>
+
+<p><strong>Q2: 模型不可用</strong></p>
+
+<ul>
+  <li>检查模型ID是否正确</li>
+  <li>检查API服务是否正常</li>
+  <li>尝试切换其他模型</li>
+</ul>
+
+<p><strong>Q3: Token消耗太快</strong></p>
+
+<ul>
+  <li>使用更便宜的模型（DeepSeek）</li>
+  <li>优化提示词</li>
+  <li>定期清理会话历史</li>
+</ul>
+
+<h3 id="gateway问题">Gateway问题</h3>
+
+<p><strong>Q1: Gateway无法启动</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+
+<span class="c"># 重启Gateway</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<p><strong>Q2: 端口被占用</strong></p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看端口占用</span>
+lsof <span class="nt">-i</span> :18789
+
+<span class="c"># 修改端口</span>
+openclaw config <span class="nb">set </span>gateway.port 18790
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="本章小结">本章小结</h2>
+
+<p>本章介绍了OpenClaw的三种主要安装方式：</p>
+
+<ol>
+  <li><strong>Mac本地部署</strong>：体验最好，功能最全，适合有Mac的用户</li>
+  <li><strong>云端一键部署</strong>：成本低，24小时运行，适合无Mac或需要远程访问的用户</li>
+  <li><strong>国内一键安装</strong>：速度快，中文友好，适合国内用户</li>
+</ol>
+
+<p>同时介绍了两个最推荐的AI模型：</p>
+<ul>
+  <li><strong>Kimi</strong>：长文档处理专家，适合需要处理大量文本的场景</li>
+  <li><strong>DeepSeek</strong>：性价比之王，适合日常使用和编程任务</li>
+</ul>
+
+<h3 id="下一步">下一步</h3>
+
+<ul>
+  <li>📖 <strong>进阶部署</strong>：如需Windows/Linux/Docker部署，请参考<a href="03-advanced-deployment.md">第3章：进阶部署</a></li>
+  <li>🔧 <strong>维护升级</strong>：如需详细API配置和版本升级，请参考<a href="/backups/format-unify-20260220-160917/04-maintenance-upgrade.html">第4章：维护升级</a></li>
+  <li>🚀 <strong>快速上手</strong>：安装完成后，继续阅读<a href="05-quick-start.md">第5章：快速上手</a></li>
+  <li>🔗 <strong>平台集成</strong>：如需接入飞书/企微/钉钉，请参考<a href="../03-advanced/11-multi-platform-integration.md">第11章：多平台集成</a></li>
+</ul>
+
+<hr />
+
+<p><strong>其他章节</strong>：</p>
+<ul>
+  <li><a href="03-advanced-deployment.md">第3章：进阶部署</a> - Windows、Linux、Docker、Cloudflare部署</li>
+  <li><a href="/backups/format-unify-20260220-160917/04-maintenance-upgrade.html">第4章：维护升级</a> - 更新维护、API详解、版本升级</li>
+</ul>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第9.1章：飞书Bot配置 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第9.1章：飞书Bot配置 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第9.1章：飞书Bot配置" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/backups/add-numbers-20260220-161352/12-feishu-bot.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/backups/add-numbers-20260220-161352/12-feishu-bot.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第9.1章：飞书Bot配置" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第9.1章：飞书Bot配置","url":"https://openclaw.indev.cn/backups/add-numbers-20260220-161352/12-feishu-bot.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>💡 <strong>推荐指数</strong>：⭐⭐⭐⭐⭐ 飞书是国内最推荐的IM平台，功能完整、开发友好。</p>
+</blockquote>
+
+<blockquote>
+  <p>💡 <strong>状态</strong>：生产就绪，支持机器人私聊和群组，使用 WebSocket 长连接模式接收消息。</p>
+</blockquote>
+
+<p><img src="https://upload.maynor1024.live/file/1770742223389_04-test-chat.png" alt="飞书Bot示意图" /></p>
+
+<hr />
+
+<h2 id="-本章导航">📋 本章导航</h2>
+
+<ul>
+  <li><a href="#911-飞书机器人介绍">9.1.1 飞书机器人介绍</a></li>
+  <li><a href="#912-快速开始">9.1.2 快速开始</a></li>
+  <li><a href="#913-创建飞书应用">9.1.3 创建飞书应用</a></li>
+  <li><a href="#914-配置openclaw">9.1.4 配置OpenClaw</a></li>
+  <li><a href="#915-启动并测试">9.1.5 启动并测试</a></li>
+  <li><a href="#916-访问控制">9.1.6 访问控制</a></li>
+  <li><a href="#917-群组配置">9.1.7 群组配置</a></li>
+  <li><a href="#918-获取群组用户id">9.1.8 获取群组/用户ID</a></li>
+  <li><a href="#919-高级配置">9.1.9 高级配置</a></li>
+  <li><a href="#9110-多账号配置">9.1.10 多账号配置</a></li>
+  <li><a href="#9111-多agent配置">9.1.11 多Agent配置</a></li>
+  <li><a href="#9112-常见问题">9.1.12 常见问题</a></li>
+</ul>
+
+<p><strong>其他章节</strong>：</p>
+<ul>
+  <li><a href="/backups/add-numbers-20260220-161352/11-multi-platform-integration.html">← 返回多平台集成概述</a></li>
+  <li><a href="13-wework-dingtalk-qq.md">→ 查看企微+钉钉+QQ配置</a></li>
+</ul>
+
+<hr />
+
+<h2 id="飞书机器人介绍">飞书机器人介绍</h2>
+
+<h3 id="为什么选择飞书">为什么选择飞书？</h3>
+
+<p>飞书（Lark/Feishu）是字节跳动推出的企业协作平台，具有以下优势：</p>
+
+<p><strong>技术优势</strong>：</p>
+<ul>
+  <li>✅ <strong>流式输出</strong>：支持实时流式响应，体验最好</li>
+  <li>✅ <strong>富文本支持</strong>：支持Markdown、卡片消息</li>
+  <li>✅ <strong>API完善</strong>：开发文档清晰，接口稳定</li>
+  <li>✅ <strong>WebSocket长连接</strong>：消息实时推送</li>
+</ul>
+
+<p><strong>功能优势</strong>：</p>
+<ul>
+  <li>✅ <strong>多Agent支持</strong>：可配置多个专业助手</li>
+  <li>✅ <strong>群组功能</strong>：支持群聊、@提及</li>
+  <li>✅ <strong>文件传输</strong>：支持文件上传下载</li>
+  <li>✅ <strong>访问控制</strong>：支持白名单、权限管理</li>
+</ul>
+
+<p><strong>使用优势</strong>：</p>
+<ul>
+  <li>✅ <strong>免费使用</strong>：基础功能完全免费</li>
+  <li>✅ <strong>跨平台</strong>：支持Windows、Mac、iOS、Android、Web</li>
+  <li>✅ <strong>现代化设计</strong>：界面简洁，用户体验好</li>
+  <li>✅ <strong>企业级</strong>：适合个人和团队使用</li>
+</ul>
+
+<h3 id="适用场景">适用场景</h3>
+
+<ul>
+  <li>📱 <strong>个人效率提升</strong>：随时随地使用AI助手</li>
+  <li>👥 <strong>团队协作</strong>：多人共享AI助手</li>
+  <li>📊 <strong>项目管理</strong>：任务跟踪、进度汇报</li>
+  <li>📚 <strong>知识管理</strong>：文档整理、信息检索</li>
+  <li>🤖 <strong>工作自动化</strong>：定时任务、流程自动化</li>
+</ul>
+
+<hr />
+
+<h2 id="快速开始">快速开始</h2>
+
+<h3 id="前置要求">前置要求</h3>
+
+<ol>
+  <li><strong>飞书账号</strong>
+    <ul>
+      <li>注册飞书账号（个人或企业）</li>
+      <li>下载飞书客户端</li>
+    </ul>
+  </li>
+  <li><strong>OpenClaw环境</strong>
+    <ul>
+      <li>已安装OpenClaw</li>
+      <li>Gateway正常运行</li>
+    </ul>
+  </li>
+  <li><strong>开发者权限</strong>
+    <ul>
+      <li>有权限创建飞书应用</li>
+      <li>有权限配置机器人</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="配置流程概览">配置流程概览</h3>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 创建飞书应用
+   ↓
+2. 获取App ID和App Secret
+   ↓
+3. 配置OpenClaw
+   ↓
+4. 启动并测试
+   ↓
+5. 配置访问控制（可选）
+</code></pre></div></div>
+
+<p><strong>预计时间</strong>：15-30分钟</p>
+
+<hr />
+
+<h2 id="创建飞书应用">创建飞书应用</h2>
+
+<h3 id="步骤1访问飞书开放平台">步骤1：访问飞书开放平台</h3>
+
+<ol>
+  <li>打开浏览器，访问：https://open.feishu.cn/</li>
+  <li>使用飞书账号登录</li>
+  <li>进入”开发者后台”</li>
+</ol>
+
+<h3 id="步骤2创建企业自建应用">步骤2：创建企业自建应用</h3>
+
+<ol>
+  <li>点击”创建企业自建应用”</li>
+  <li>填写应用信息：
+    <ul>
+      <li><strong>应用名称</strong>：OpenClaw Bot（或自定义）</li>
+      <li><strong>应用描述</strong>：AI助手机器人</li>
+      <li><strong>应用图标</strong>：上传图标（可选）</li>
+    </ul>
+  </li>
+  <li>点击”创建”</li>
+</ol>
+
+<h3 id="步骤3获取凭证信息">步骤3：获取凭证信息</h3>
+
+<p>创建成功后，进入应用详情页：</p>
+
+<ol>
+  <li>点击”凭证与基础信息”</li>
+  <li>记录以下信息：
+    <ul>
+      <li><strong>App ID</strong>：格式为 <code class="language-plaintext highlighter-rouge">cli_xxxxxxxxxx</code></li>
+      <li><strong>App Secret</strong>：点击”查看”获取</li>
+    </ul>
+  </li>
+</ol>
+
+<p>⚠️ <strong>重要</strong>：App Secret只显示一次，务必妥善保存！</p>
+
+<h3 id="步骤4配置应用权限">步骤4：配置应用权限</h3>
+
+<ol>
+  <li>点击”权限管理”</li>
+  <li>搜索并开通以下权限：</li>
+</ol>
+
+<p><strong>必需权限</strong>：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">im:message</code> - 获取与发送单聊、群组消息</li>
+  <li><code class="language-plaintext highlighter-rouge">im:message.group_at_msg</code> - 获取群组中所有消息</li>
+  <li><code class="language-plaintext highlighter-rouge">im:message.group_at_msg:readonly</code> - 接收群聊中@机器人消息事件</li>
+  <li><code class="language-plaintext highlighter-rouge">im:message.p2p_msg</code> - 获取用户发给机器人的单聊消息</li>
+  <li><code class="language-plaintext highlighter-rouge">im:message.p2p_msg:readonly</code> - 接收用户发给机器人的单聊消息事件</li>
+  <li><code class="language-plaintext highlighter-rouge">im:message:send_as_bot</code> - 以应用的身份发消息</li>
+</ul>
+
+<p><strong>可选权限</strong>（推荐开通）：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">im:chat</code> - 获取群组信息</li>
+  <li><code class="language-plaintext highlighter-rouge">im:chat:readonly</code> - 获取群组信息（只读）</li>
+  <li><code class="language-plaintext highlighter-rouge">contact:user.id:readonly</code> - 获取用户 user ID</li>
+</ul>
+
+<ol>
+  <li>点击”发布版本”
+    <ul>
+      <li>选择”全员可用”</li>
+      <li>提交审核（通常几分钟内通过）</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="步骤5配置事件订阅">步骤5：配置事件订阅</h3>
+
+<ol>
+  <li>点击”事件订阅”</li>
+  <li>点击”添加事件”</li>
+  <li>搜索并添加以下事件：</li>
+</ol>
+
+<p><strong>必需事件</strong>：</p>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">im.message.receive_v1</code> - 接收消息</li>
+</ul>
+
+<ol>
+  <li>配置请求地址（暂时跳过，OpenClaw会自动处理）</li>
+</ol>
+
+<hr />
+
+<h2 id="配置openclaw">配置OpenClaw</h2>
+
+<h3 id="方式一使用配置向导推荐">方式一：使用配置向导（推荐）</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行配置向导</span>
+openclaw onboard
+
+<span class="c"># 按照提示操作：</span>
+<span class="c"># 1. 选择 "Configure Channels"</span>
+<span class="c"># 2. 选择 "Feishu"</span>
+<span class="c"># 3. 输入 App ID</span>
+<span class="c"># 4. 输入 App Secret</span>
+<span class="c"># 5. 完成配置</span>
+</code></pre></div></div>
+
+<h3 id="方式二手动配置">方式二：手动配置</h3>
+
+<p>编辑配置文件 <code class="language-plaintext highlighter-rouge">~/.openclaw/openclaw.json</code>：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"feishu"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"appId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cli_xxxxxxxxxx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"appSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your_app_secret_here"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"verificationToken"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auto_generated"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"encryptKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"auto_generated"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="方式三使用命令行">方式三：使用命令行</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置App ID</span>
+openclaw config <span class="nb">set </span>channels.feishu.appId <span class="s2">"cli_xxxxxxxxxx"</span>
+
+<span class="c"># 配置App Secret</span>
+openclaw config <span class="nb">set </span>channels.feishu.appSecret <span class="s2">"your_app_secret_here"</span>
+
+<span class="c"># 启用飞书频道</span>
+openclaw config <span class="nb">set </span>channels.feishu.enabled <span class="nb">true</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="启动并测试">启动并测试</h2>
+
+<h3 id="步骤1重启gateway">步骤1：重启Gateway</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 重启Gateway以应用配置</span>
+openclaw gateway restart
+
+<span class="c"># 等待几秒后检查状态</span>
+<span class="nb">sleep </span>5
+openclaw gateway status
+</code></pre></div></div>
+
+<p>成功的输出应该显示：</p>
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>Runtime: running (pid xxxxx, state active)
+RPC probe: ok
+Listening: *:18789
+Dashboard: http://127.0.0.1:18789/
+</code></pre></div></div>
+
+<h3 id="步骤2在飞书中找到机器人">步骤2：在飞书中找到机器人</h3>
+
+<ol>
+  <li>打开飞书客户端</li>
+  <li>点击”工作台”</li>
+  <li>找到你创建的应用（OpenClaw Bot）</li>
+  <li>点击进入</li>
+</ol>
+
+<h3 id="步骤3发送测试消息">步骤3：发送测试消息</h3>
+
+<p>在对话框中发送：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你好，能听到我说话吗？
+</code></pre></div></div>
+
+<h3 id="步骤4验证回复">步骤4：验证回复</h3>
+
+<p>如果配置成功，机器人会回复类似：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>你好！我是OpenClaw AI助手，很高兴为你服务。
+我可以帮你：
+- 回答问题
+- 处理任务
+- 搜索信息
+- 执行命令
+
+有什么我可以帮你的吗？
+</code></pre></div></div>
+
+<h3 id="步骤5查看日志如果有问题">步骤5：查看日志（如果有问题）</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看Gateway日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+
+<span class="c"># 查看飞书频道日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/feishu.log
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="访问控制">访问控制</h2>
+
+<h3 id="为什么需要访问控制">为什么需要访问控制？</h3>
+
+<ul>
+  <li>🔒 <strong>安全性</strong>：防止未授权访问</li>
+  <li>💰 <strong>成本控制</strong>：避免API滥用</li>
+  <li>👥 <strong>用户管理</strong>：只允许特定用户使用</li>
+</ul>
+
+<h3 id="配置白名单">配置白名单</h3>
+
+<h4 id="方式一配置用户白名单">方式一：配置用户白名单</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 添加允许的用户ID</span>
+openclaw config <span class="nb">set </span>channels.feishu.allowlist <span class="s1">'["ou_xxxxxx","ou_yyyyyy"]'</span>
+</code></pre></div></div>
+
+<h4 id="方式二配置群组白名单">方式二：配置群组白名单</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 添加允许的群组ID</span>
+openclaw config <span class="nb">set </span>channels.feishu.groupAllowlist <span class="s1">'["oc_xxxxxx","oc_yyyyyy"]'</span>
+</code></pre></div></div>
+
+<h4 id="方式三编辑配置文件">方式三：编辑配置文件</h4>
+
+<p>编辑 <code class="language-plaintext highlighter-rouge">~/.openclaw/openclaw.json</code>：</p>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"feishu"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"appId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cli_xxxxxxxxxx"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"appSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"your_app_secret_here"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"allowlist"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"ou_user1"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"ou_user2"</span><span class="w">
+      </span><span class="p">],</span><span class="w">
+      </span><span class="nl">"groupAllowlist"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"oc_group1"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"oc_group2"</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="配置管理员">配置管理员</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 添加管理员用户</span>
+openclaw config <span class="nb">set </span>channels.feishu.admins <span class="s1">'["ou_admin1","ou_admin2"]'</span>
+</code></pre></div></div>
+
+<p>管理员拥有特殊权限：</p>
+<ul>
+  <li>可以执行管理命令</li>
+  <li>可以查看系统状态</li>
+  <li>可以管理其他用户</li>
+</ul>
+
+<hr />
+
+<h2 id="群组配置">群组配置</h2>
+
+<h3 id="将机器人添加到群组">将机器人添加到群组</h3>
+
+<ol>
+  <li><strong>创建群组</strong>（如果还没有）
+    <ul>
+      <li>在飞书中创建新群组</li>
+      <li>添加需要使用机器人的成员</li>
+    </ul>
+  </li>
+  <li><strong>添加机器人到群组</strong>
+    <ul>
+      <li>打开群组</li>
+      <li>点击右上角”…”</li>
+      <li>选择”添加机器人”</li>
+      <li>搜索并添加你的机器人</li>
+    </ul>
+  </li>
+  <li><strong>测试群组功能</strong>
+    <ul>
+      <li>在群组中@机器人</li>
+      <li>发送消息：<code class="language-plaintext highlighter-rouge">@OpenClaw Bot 你好</code></li>
+      <li>验证机器人回复</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="群组消息模式">群组消息模式</h3>
+
+<p>OpenClaw支持两种群组消息模式：</p>
+
+<h4 id="模式1提及模式默认">模式1：@提及模式（默认）</h4>
+
+<p>只有@机器人时才会响应：</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre class="highlight"><code>@OpenClaw Bot 今天天气怎么样？
+</code></pre></div></div>
+
+<h4 id="模式2全部消息模式">模式2：全部消息模式</h4>
+
+<p>响应群组中的所有消息（需要配置）：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 启用全部消息模式</span>
+openclaw config <span class="nb">set </span>channels.feishu.respondToAllGroupMessages <span class="nb">true</span>
+</code></pre></div></div>
+
+<p>⚠️ <strong>注意</strong>：全部消息模式会消耗更多API调用，建议谨慎使用。</p>
+
+<hr />
+
+<h2 id="获取群组用户id">获取群组/用户ID</h2>
+
+<h3 id="获取用户id">获取用户ID</h3>
+
+<h4 id="方法1通过日志查看">方法1：通过日志查看</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+
+<span class="c"># 发送消息后，日志会显示：</span>
+<span class="c"># Received message from user: ou_xxxxxx</span>
+</code></pre></div></div>
+
+<h4 id="方法2使用命令查询">方法2：使用命令查询</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查询用户信息</span>
+openclaw channels feishu user-info <span class="nt">--phone</span> <span class="s2">"+8613800138000"</span>
+</code></pre></div></div>
+
+<h3 id="获取群组id">获取群组ID</h3>
+
+<h4 id="方法1通过日志查看-1">方法1：通过日志查看</h4>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+
+<span class="c"># 在群组中发送消息后，日志会显示：</span>
+<span class="c"># Received message from group: oc_xxxxxx</span>
+</code></pre></div></div>
+
+<h4 id="方法2使用飞书开放平台">方法2：使用飞书开放平台</h4>
+
+<ol>
+  <li>登录飞书开放平台</li>
+  <li>进入”开发者后台”</li>
+  <li>选择你的应用</li>
+  <li>点击”机器人”</li>
+  <li>查看”群组列表”</li>
+</ol>
+
+<hr />
+
+<h2 id="高级配置">高级配置</h2>
+
+<h3 id="配置消息格式">配置消息格式</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"feishu"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"messageFormat"</span><span class="p">:</span><span class="w"> </span><span class="s2">"markdown"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"enableRichText"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"enableCard"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="配置超时时间">配置超时时间</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"feishu"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"timeout"</span><span class="p">:</span><span class="w"> </span><span class="mi">30000</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"retryAttempts"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="配置代理">配置代理</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"feishu"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"proxy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"127.0.0.1"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">7890</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h2 id="多账号配置">多账号配置</h2>
+
+<p>OpenClaw支持同时配置多个飞书机器人。</p>
+
+<h3 id="配置示例">配置示例</h3>
+
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"feishu"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"accounts"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bot1"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"appId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cli_xxxxxxxxxx"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"appSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"secret1"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"allowlist"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ou_user1"</span><span class="p">]</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"bot2"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"appId"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cli_yyyyyyyyyy"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"appSecret"</span><span class="p">:</span><span class="w"> </span><span class="s2">"secret2"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"allowlist"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"ou_user2"</span><span class="p">]</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<h3 id="使用场景">使用场景</h3>
+
+<ul>
+  <li>🏢 <strong>部门隔离</strong>：不同部门使用不同机器人</li>
+  <li>🎯 <strong>功能分离</strong>：工作机器人 vs 生活机器人</li>
+  <li>👥 <strong>用户分组</strong>：VIP用户 vs 普通用户</li>
+</ul>
+
+<hr />
+
+<h2 id="多agent配置">多Agent配置</h2>
+
+<blockquote>
+  <p>⭐ <strong>新功能</strong>：支持配置多个专业Agent，每个Agent有不同的专长。</p>
+</blockquote>
+
+<h3 id="什么是多agent">什么是多Agent？</h3>
+
+<p>多Agent允许你配置多个AI助手，每个助手有不同的：</p>
+<ul>
+  <li>专业领域（编程、写作、翻译等）</li>
+  <li>模型配置（GPT-4、Claude、Kimi等）</li>
+  <li>系统提示词</li>
+  <li>工具和Skills</li>
+</ul>
+
+<h3 id="配置示例-1">配置示例</h3>
+
+<p>详细的多Agent配置教程请参考：</p>
+<ul>
+  <li><a href="../../appendix/multi-agent-guide.md">附录：多Agent配置指南</a></li>
+  <li><a href="../../appendix/multi-agent-examples.md">实战案例：4个专业助手</a></li>
+</ul>
+
+<h3 id="快速开始-1">快速开始</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 创建新Agent</span>
+openclaw agent create <span class="nt">--name</span> <span class="s2">"编程助手"</span> <span class="nt">--model</span> <span class="s2">"gpt-4"</span>
+
+<span class="c"># 配置Agent</span>
+openclaw agent config <span class="nt">--name</span> <span class="s2">"编程助手"</span> <span class="nt">--system-prompt</span> <span class="s2">"你是一个专业的编程助手"</span>
+
+<span class="c"># 在飞书中使用</span>
+<span class="c"># 发送消息：@编程助手 帮我写一个Python函数</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="常见问题">常见问题</h2>
+
+<h3 id="q1-机器人无法收到消息">Q1: 机器人无法收到消息</h3>
+
+<p><strong>可能原因</strong>：</p>
+<ol>
+  <li>Gateway未运行</li>
+  <li>权限未开通</li>
+  <li>事件订阅未配置</li>
+</ol>
+
+<p><strong>解决方案</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查Gateway状态</span>
+openclaw gateway status
+
+<span class="c"># 查看日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+
+<span class="c"># 重启Gateway</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<h3 id="q2-机器人回复很慢">Q2: 机器人回复很慢</h3>
+
+<p><strong>可能原因</strong>：</p>
+<ol>
+  <li>网络延迟</li>
+  <li>API响应慢</li>
+  <li>模型选择不当</li>
+</ol>
+
+<p><strong>解决方案</strong>：</p>
+<ul>
+  <li>使用国内模型（Kimi、DeepSeek）</li>
+  <li>优化网络连接</li>
+  <li>调整超时时间</li>
+</ul>
+
+<h3 id="q3-群组中无法机器人">Q3: 群组中无法@机器人</h3>
+
+<p><strong>可能原因</strong>：</p>
+<ol>
+  <li>机器人未添加到群组</li>
+  <li>权限不足</li>
+  <li>群组未在白名单中</li>
+</ol>
+
+<p><strong>解决方案</strong>：</p>
+<ul>
+  <li>确认机器人已添加到群组</li>
+  <li>检查权限配置</li>
+  <li>将群组ID添加到白名单</li>
+</ul>
+
+<h3 id="q4-如何查看api消耗">Q4: 如何查看API消耗？</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看API统计</span>
+openclaw stats api
+
+<span class="c"># 查看详细日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log | <span class="nb">grep</span> <span class="s2">"API"</span>
+</code></pre></div></div>
+
+<h3 id="q5-如何备份配置">Q5: 如何备份配置？</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 备份配置文件</span>
+<span class="nb">cp</span> ~/.openclaw/openclaw.json ~/.openclaw/openclaw.json.backup
+
+<span class="c"># 备份整个配置目录</span>
+<span class="nb">tar</span> <span class="nt">-czf</span> openclaw-backup-<span class="si">$(</span><span class="nb">date</span> +%Y%m%d<span class="si">)</span>.tar.gz ~/.openclaw
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="本章小结">本章小结</h2>
+
+<p>本章介绍了飞书Bot的完整配置流程：</p>
+
+<ol>
+  <li><strong>创建飞书应用</strong>：在飞书开放平台创建企业自建应用</li>
+  <li><strong>配置OpenClaw</strong>：通过向导或手动配置App ID和Secret</li>
+  <li><strong>启动并测试</strong>：验证机器人功能</li>
+  <li><strong>访问控制</strong>：配置白名单和权限</li>
+  <li><strong>群组配置</strong>：将机器人添加到群组</li>
+  <li><strong>高级功能</strong>：多账号、多Agent配置</li>
+</ol>
+
+<p>飞书是OpenClaw最推荐的IM平台，功能完整、开发友好，适合个人和团队使用。</p>
+
+<hr />
+
+<h2 id="下一步">下一步</h2>
+
+<ul>
+  <li><a href="/backups/add-numbers-20260220-161352/11-multi-platform-integration.html">← 返回多平台集成概述</a></li>
+  <li><a href="13-wework-dingtalk-qq.md">→ 查看企微+钉钉+QQ配置</a></li>
+  <li><a href="14-api-integration.md">→ 查看API集成</a></li>
+</ul>
+
+<hr />
+
+<p><strong>相关资源</strong>：</p>
+<ul>
+  <li><a href="https://open.feishu.cn/document/">飞书开放平台文档</a></li>
+  <li><a href="https://docs.openclaw.ai/">OpenClaw官方文档</a></li>
+  <li><a href="/appendix/J-feishu-checklist.html">附录：飞书配置检查清单</a></li>
+</ul>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

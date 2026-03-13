@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>章节内容重复分析报告 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>章节内容重复分析报告 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="章节内容重复分析报告" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/CHAPTER-DUPLICATION-ANALYSIS.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/CHAPTER-DUPLICATION-ANALYSIS.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="章节内容重复分析报告" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"章节内容重复分析报告","url":"https://openclaw.indev.cn/CHAPTER-DUPLICATION-ANALYSIS.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h2 id="发现的重复内容">发现的重复内容</h2>
+
+<h3 id="第14章-vs-第17章---ai绘画内容重复">第14章 vs 第17章 - AI绘画内容重复</h3>
+
+<p><strong>第14章</strong> (03-advanced/14-api-integration.md)</p>
+<ul>
+  <li>标题: 第14章 API服务集成（绘图/Notion/视频/语音）</li>
+  <li>内容:
+    <ul>
+      <li>14.1.1 服务选择</li>
+      <li>14.1.2 安装bananapro-image-gen Skill</li>
+      <li>14.1.3 配置API</li>
+      <li>14.1.4 基础使用教程</li>
+      <li>14.1.5 命令行使用（进阶）</li>
+      <li>14.1.6 提示词技巧</li>
+    </ul>
+  </li>
+</ul>
+
+<p><strong>第17章</strong> (04-practical-cases/17-creative-applications.md)</p>
+<ul>
+  <li>标题: 第17章 创意应用探索（AI绘画/视频/翻译/数据分析）</li>
+  <li>内容:
+    <ul>
+      <li>17.1 AI绘画工作流</li>
+      <li>17.1.1 场景描述</li>
+      <li>17.1.2 安装bananapro-image-gen Skill ⚠️ <strong>重复</strong></li>
+      <li>17.1.3 手机上用OpenClaw画图</li>
+      <li>17.1.4 实战案例：生成教程章节总结图</li>
+    </ul>
+  </li>
+</ul>
+
+<h2 id="重复内容详情">重复内容详情</h2>
+
+<p>两章都包含:</p>
+<ol>
+  <li>✅ bananapro-image-gen Skill的安装步骤</li>
+  <li>✅ 克隆仓库、复制文件、安装依赖的命令</li>
+  <li>✅ 检查安装是否成功的方法</li>
+</ol>
+
+<h2 id="建议的解决方案">建议的解决方案</h2>
+
+<h3 id="方案1-保留第14章第17章引用">方案1: 保留第14章,第17章引用</h3>
+
+<ul>
+  <li>第14章: 保留完整的安装和配置教程(作为技术文档)</li>
+  <li>第17章: 删除安装步骤,改为引用第14章,专注于实战案例</li>
+</ul>
+
+<p>修改第17章的17.1.2节:</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gu">### 17.1.2 前置准备</span>
+
+在开始AI绘画实战之前,请先完成以下准备:
+<span class="p">
+1.</span> <span class="gs">**安装bananapro-image-gen Skill**</span>: 参考 <span class="p">[</span><span class="nv">第14章 14.1.2节</span><span class="p">](</span><span class="sx">../03-advanced/14-api-integration.md#1412-安装bananapro-image-gen-skill</span><span class="p">)</span> 完成安装
+<span class="p">2.</span> <span class="gs">**配置API**</span>: 参考 <span class="p">[</span><span class="nv">第14章 14.1.3节</span><span class="p">](</span><span class="sx">../03-advanced/14-api-integration.md#1413-配置api</span><span class="p">)</span> 配置你的API密钥
+
+完成上述步骤后,就可以开始下面的实战案例了。
+</code></pre></div></div>
+
+<h3 id="方案2-合并章节">方案2: 合并章节</h3>
+
+<p>将第14章和第17章的AI绘画部分合并,但这会打乱现有的章节结构。</p>
+
+<h3 id="方案3-保留两处但内容差异化">方案3: 保留两处,但内容差异化</h3>
+
+<ul>
+  <li>第14章: 侧重技术配置和API使用</li>
+  <li>第17章: 侧重实战案例和创意应用</li>
+</ul>
+
+<p>但需要在第17章开头说明:”本节假设你已完成第14章的配置”</p>
+
+<h2 id="推荐方案">推荐方案</h2>
+
+<p><strong>推荐方案1</strong> - 这样可以:</p>
+<ul>
+  <li>避免内容重复</li>
+  <li>保持章节结构清晰</li>
+  <li>第14章作为技术参考</li>
+  <li>第17章专注实战应用</li>
+  <li>通过交叉引用连接两章</li>
+</ul>
+
+<h2 id="其他章节检查">其他章节检查</h2>
+
+<p>其他章节暂未发现明显的内容重复问题。</p>
+
+<h2 id="下一步行动">下一步行动</h2>
+
+<ol>
+  <li>确认采用哪个方案</li>
+  <li>修改第17章的17.1.2节</li>
+  <li>更新章节交叉引用</li>
+  <li>重新生成DOCX文档</li>
+</ol>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

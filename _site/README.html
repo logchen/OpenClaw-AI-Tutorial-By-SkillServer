@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🦞 Awesome OpenClaw Tutorial - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>🦞 Awesome OpenClaw Tutorial | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="🦞 Awesome OpenClaw Tutorial" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/README.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/README.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="🦞 Awesome OpenClaw Tutorial" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"🦞 Awesome OpenClaw Tutorial","url":"https://openclaw.indev.cn/README.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h1 id="-一本书玩转openclaw超级个体实战指南">🦞 一本书玩转OpenClaw：超级个体实战指南</h1>
+
+<blockquote>
+  <p>从零开始打造你的AI工作助手：最全面的中文教程，涵盖安装、配置、实战案例和避坑指南</p>
+</blockquote>
+
+<p><a href="https://github.com/xianyu110/awesome-openclaw-tutorial"><img src="https://img.shields.io/github/stars/xianyu110/awesome-openclaw-tutorial?style=social" alt="GitHub stars" /></a>
+<a href="https://github.com/xianyu110/awesome-openclaw-tutorial"><img src="https://img.shields.io/github/forks/xianyu110/awesome-openclaw-tutorial?style=social" alt="GitHub forks" /></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License" /></a>
+<a href="https://github.com/xianyu110/awesome-openclaw-tutorial"><img src="https://img.shields.io/badge/version-v1.0-green.svg" alt="Version" /></a>
+<a href="PROJECT-SUMMARY.md"><img src="https://img.shields.io/badge/status-完成-success.svg" alt="Status" /></a></p>
+
+<h2 id="-项目状态">🎉 项目状态</h2>
+
+<p><strong>教程已完成，正在持续优化中！</strong> 🎊</p>
+
+<ul>
+  <li>✅ <strong>17章正文</strong>：约267,000字（新增多 Agent 配置）</li>
+  <li>✅ <strong>4个附录</strong>：约25,000字</li>
+  <li>✅ <strong>总字数</strong>：约292,000字</li>
+  <li>✅ <strong>70+实战案例</strong>：可直接应用</li>
+  <li>✅ <strong>完整配图</strong>：50+张配置截图</li>
+  <li>🔄 <strong>持续优化</strong>：删除重复内容，提升质量</li>
+  <li>🆕 <strong>新增内容</strong>：多 Agent 配置（第9章）、超级个体实战案例（第15章）、AI绘图实战（第14章）</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>👉 <a href="PROJECT-SUMMARY.md">查看完整项目总结</a></td>
+      <td><a href="/CHANGELOG.html">查看最新更新</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="-遇到问题快速解决">🆘 遇到问题？快速解决</h2>
+
+<table>
+<tr>
+<td width="50%">
+
+### 🔧 安装问题
+- [安装失败怎么办？](/appendix/E-common-problems.html#安装配置问题)
+- [Node.js版本不对？](/docs/01-basics/02-installation.html#系统要求)
+- [权限错误？](/appendix/E-common-problems.html#权限问题)
+- [网络超时？](/appendix/E-common-problems.html#网络问题)
+
+</td>
+<td width="50%">
+
+### 🔌 连接问题
+- [API连接失败？](/appendix/E-common-problems.html#api连接问题)
+- [飞书Bot不回复？](/docs/03-advanced/09-multi-platform-integration.html#常见问题)
+- [Gateway启动失败？](/appendix/E-common-problems.html#gateway问题)
+- [端口被占用？](/appendix/E-common-problems.html#端口问题)
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🧩 Skills问题
+- [Skills安装失败？](/docs/03-advanced/08-skills-extension.html#故障排查)
+- [Skills不生效？](/docs/03-advanced/08-skills-extension.html#常见问题)
+- [如何卸载Skills？](/docs/03-advanced/08-skills-extension.html#技能管理)
+- [Skills冲突？](/docs/03-advanced/08-skills-extension.html#版本管理)
+
+</td>
+<td width="50%">
+
+### 💰 成本问题
+- [API费用太高？](/docs/03-advanced/11-advanced-configuration.html#成本优化)
+- [如何选择模型？](/docs/01-basics/03-quick-start.html#模型选择指南)
+- [国产模型推荐？](/appendix/C-api-comparison.html)
+- [如何省钱？](/appendix/F-best-practices.html#成本控制避坑)
+
+</td>
+</tr>
+</table>
+
+<p><strong>找不到答案？</strong></p>
+<ul>
+  <li>📖 <a href="/appendix/E-common-problems.html">查看完整FAQ</a></li>
+  <li>💬 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial/discussions">GitHub Discussions</a></li>
+  <li>🐛 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial/issues">报告Bug</a></li>
+</ul>
+
+<hr />
+
+<h2 id="-新手快速通道">🎯 新手快速通道</h2>
+
+<table>
+<tr>
+<td width="33%">
+
+### 📚 7天学习路径
+从零到精通，跟着路径学习
+
+- ✅ 每天2小时
+- ✅ 7天掌握核心技能
+- ✅ 3个实战项目
+- ✅ 进度追踪清单
+
+👉 [开始学习](/LEARNING-PATH.html)
+
+</td>
+<td width="33%">
+
+### 💰 成本计算器
+了解真实成本，省钱攻略
+
+- 💵 本地：5-30元/月
+- ☁️ 云端：25-50元/月
+- 📊 节省64%-96%
+- 💡 省钱小贴士
+
+👉 [计算成本](/COST-CALCULATOR.html)
+
+</td>
+<td width="33%">
+
+### 📝 更新日志
+查看最新功能和改进
+
+- 🆕 v1.2.0 (2026-02-13)
+- ✨ OpenClaw Manager
+- 🔧 工具安装案例
+- 📖 完整版本历史
+
+👉 [查看更新](/CHANGELOG.html)
+
+</td>
+</tr>
+</table>
+
+<h2 id="-关于本教程">📖 关于本教程</h2>
+
+<blockquote>
+  <p>⚠️ <strong>版本说明</strong>：由于 OpenClaw 仍在快速开发中，本教程基于 <strong>2026.3.2</strong> 版本编写。该版本经过充分验证，稳定可靠。不推荐使用 2026.2.12 版本（存在已知 bug）。</p>
+</blockquote>
+
+<blockquote>
+  <p>💡 <strong>重要前提</strong>：OpenClaw 预装了 <strong>49个内置技能（Skills）</strong>，本教程中的大部分功能演示都基于这些内置技能。这些技能涵盖文件管理、知识管理、日程管理、自动化等核心场景，开箱即用。</p>
+
+  <p>📊 <strong>Skills 生态</strong>：内置49个 + 官方93个 + 社区1715+个 = 总计1800+个可用 Skills。详见 <a href="/docs/skills-ecosystem.html">Skills 生态说明</a>。</p>
+</blockquote>
+
+<p>这是一份<strong>完全免费、持续更新</strong>的OpenClaw中文教程，专为<strong>超级个体</strong>打造，基于：</p>
+<ul>
+  <li>✅ <strong>263,000字完整内容</strong>：15章正文 + 4个附录</li>
+  <li>✅ <strong>70+实战案例</strong>：来自真实使用经验</li>
+  <li>✅ <strong>57+配置截图</strong>：手把手图文教学</li>
+  <li>✅ <strong>43篇实战文章</strong>：经过两万人社区验证</li>
+  <li>✅ <strong>20+篇官方教程</strong>：腾讯云官方教程体系</li>
+  <li>🎉 <strong>最新补充</strong>：百度Skills生态、Coding Agent、多Agent头脑风暴</li>
+</ul>
+
+<blockquote>
+  <p><strong>注意</strong>：旧版ClawdBot已停止维护，本教程已全面更新为OpenClaw最新版本。</p>
+
+  <p><strong>项目名称演变</strong>：Clawdbot → Moltbot → OpenClaw（2026年1月因商标问题更名，功能完全一致）</p>
+</blockquote>
+
+<h3 id="-教程特色">🎯 教程特色</h3>
+
+<ol>
+  <li><strong>超级个体定位</strong> - 一个人+OpenClaw=无限可能，让你的效率提升10倍</li>
+  <li><strong>云端部署优先</strong> - 降低技术门槛，手机随时使用</li>
+  <li><strong>国产模型为主</strong> - 成本低、速度快、中文友好</li>
+  <li><strong>实战案例丰富</strong> - 66个完整工作流，可直接应用</li>
+  <li><strong>中国本土化</strong> - 企业微信/钉钉/飞书深度集成</li>
+  <li><strong>完整资源导航</strong> - 官方资源、社区资源、学习路径</li>
+</ol>
+
+<h2 id="-适合人群">🎯 适合人群</h2>
+
+<ul>
+  <li>🚀 <strong>超级个体</strong>：想要一个人顶一个团队，实现个人价值最大化</li>
+  <li>🔰 <strong>完全新手</strong>：从零开始，手把手教你安装配置</li>
+  <li>💼 <strong>知识工作者</strong>：学习如何用OpenClaw提升10倍个人效率</li>
+  <li>👨‍💻 <strong>开发者</strong>：深入了解Skills开发和API集成</li>
+  <li>✍️ <strong>内容创作者</strong>：探索自动化工作流和高级应用</li>
+</ul>
+
+<h2 id="-快速开始">🚀 快速开始</h2>
+
+<h3 id="-前提条件与推荐配置">📋 前提条件与推荐配置</h3>
+
+<p><strong>推荐配置（获得最佳体验）</strong>：</p>
+
+<p><strong>操作系统</strong>：</p>
+<ul>
+  <li>🍎 <strong>Mac（强烈推荐）</strong>：原生支持最完善，可操作日历、备忘录、截图等系统功能</li>
+  <li>🪟 Windows：完全可用，但部分系统集成功能受限</li>
+  <li>🐧 Linux：适合开发者，配置灵活</li>
+</ul>
+
+<p><strong>IM工具选择</strong>：</p>
+<ul>
+  <li>🌍 <strong>国外用户</strong>：推荐 <strong>Telegram</strong>（适配度最好，功能最完整）</li>
+  <li>🇨🇳 <strong>国内用户</strong>：推荐 <strong>飞书</strong>（现代化、开发友好、功能丰富）</li>
+  <li>备选：企业微信、钉钉、QQ</li>
+</ul>
+
+<p><strong>部署方式</strong>：</p>
+<ul>
+  <li>💻 <strong>有Mac电脑</strong>：推荐本地部署（体验最好，功能最全）</li>
+  <li>☁️ <strong>无Mac或想24小时运行</strong>：推荐云端部署（成本低，稳定可靠）</li>
+</ul>
+
+<hr />
+
+<h3 id="-推荐中转api服务">💡 推荐：中转API服务</h3>
+
+<p><strong>一个地址访问300+国内外大模型</strong></p>
+
+<p>使用中转API，无需配置多个API密钥，一站式访问所有主流大模型：</p>
+<ul>
+  <li>🌍 支持 GPT-4、Claude、Gemini 等国际模型</li>
+  <li>🇨🇳 支持 Kimi、DeepSeek、GLM-4 等国产模型</li>
+  <li>💰 统一计费，成本更低</li>
+  <li>⚡ 国内访问速度快，稳定可靠</li>
+</ul>
+
+<p>👉 <strong><a href="https://s.apifox.cn/1dd2f97d-5021-4d82-8e03-a232cc3f63eb/doc-8138201">查看中转API文档</a></strong></p>
+
+<hr />
+
+<h3 id="新手推荐路径">新手推荐路径</h3>
+
+<p><strong>如果你有Mac电脑</strong>：</p>
+<ol>
+  <li><strong><a href="/docs/01-basics/01-introduction.html">第1章：认识OpenClaw</a></strong> - 了解OpenClaw是什么</li>
+  <li><strong><a href="/docs/01-basics/02-installation.html#mac本地部署推荐">第2章：Mac本地部署</a></strong> - 10分钟完成安装</li>
+  <li><strong><a href="/docs/03-advanced/09-multi-platform-integration.html#91-飞书bot配置">第9章：飞书Bot配置</a></strong> - 接入飞书，随时使用</li>
+  <li><strong><a href="/docs/01-basics/03-quick-start.html">第3章：快速上手</a></strong> - 发送第一条消息</li>
+</ol>
+
+<p><strong>如果你没有Mac或想24小时运行</strong>：</p>
+<ol>
+  <li><strong><a href="/docs/01-basics/01-introduction.html">第1章：认识OpenClaw</a></strong> - 了解OpenClaw是什么</li>
+  <li><strong><a href="/docs/01-basics/02-installation.html#云端一键部署">第2章：云端部署</a></strong> - 5分钟完成部署</li>
+  <li><strong><a href="/docs/03-advanced/09-multi-platform-integration.html#91-飞书bot配置">第9章：飞书Bot配置</a></strong> - 接入飞书，手机随时用</li>
+  <li><strong><a href="/docs/01-basics/03-quick-start.html">第3章：快速上手</a></strong> - 发送第一条消息</li>
+</ol>
+
+<h3 id="mac本地部署推荐有mac用户">Mac本地部署（推荐有Mac用户）</h3>
+
+<p>如果你有Mac电脑，强烈推荐本地部署：</p>
+<ul>
+  <li>🍎 <strong>系统集成</strong>：可操作日历、备忘录、文件系统</li>
+  <li>🔒 <strong>隐私安全</strong>：数据完全本地，不上传云端</li>
+  <li>⚡ <strong>响应速度快</strong>：本地运行，无网络延迟</li>
+  <li>💰 <strong>成本低</strong>：无需购买云服务器</li>
+</ul>
+
+<p><strong>一行命令完成安装</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | bash
+</code></pre></div></div>
+
+<p>👉 <a href="/docs/01-basics/02-installation.html#mac本地部署推荐">查看完整Mac部署教程</a></p>
+
+<hr />
+
+<h3 id="云端一键部署最简单">云端一键部署（最简单）</h3>
+
+<p>如果你是新手，强烈推荐使用<strong>云端一键部署</strong>：</p>
+<ul>
+  <li>⚡ <strong>秒级部署</strong>：点几下鼠标就完成</li>
+  <li>💰 <strong>成本低</strong>：20元/月起（阿里云/腾讯云）</li>
+  <li>📱 <strong>手机可用</strong>：随时随地访问</li>
+  <li>🎥 <strong>视频教程</strong>：跟着视频操作</li>
+  <li>🖼️ <strong>图文教程</strong>：10+张配置截图手把手教学</li>
+</ul>
+
+<p><strong>支持平台</strong>：</p>
+<ul>
+  <li><strong>腾讯云</strong>：20元/月，20M带宽 👉 <a href="/docs/01-basics/02-installation.html#腾讯云lighthouse部署推荐">查看教程</a></li>
+  <li><strong>阿里云</strong>：价格相近，一键镜像 👉 <a href="/docs/01-basics/02-installation.html#阿里云部署可选">查看教程</a></li>
+  <li><strong>火山引擎</strong>：9.9元/月，适合飞书用户 👉 <a href="/docs/01-basics/02-installation.html#火山引擎部署更便宜">查看教程</a></li>
+</ul>
+
+<p>👉 <a href="/docs/01-basics/02-installation.html#云端一键部署">查看完整云端部署教程</a></p>
+
+<h2 id="-教程目录">📚 教程目录</h2>
+
+<h3 id="-第一部分零基础入门3章">🎯 第一部分：零基础入门（3章）</h3>
+
+<h4 id="第1章openclaw是什么能帮你做什么"><a href="/docs/01-basics/01-introduction.html">第1章：OpenClaw是什么？能帮你做什么？</a></h4>
+<blockquote>
+  <p>5分钟了解OpenClaw核心价值，看看它如何让你效率提升10倍</p>
+  <ul>
+    <li>🤖 OpenClaw vs ChatGPT/Copilot：为什么选OpenClaw？</li>
+    <li>⚡ 4大核心优势：本地文件、自动化、多平台、可扩展</li>
+    <li>💼 5类人群的典型应用场景（知识工作者/程序员/创作者/学生/超级个体）</li>
+    <li>📊 真实效率数据：文档处理提升81%，硬盘清理提升92%</li>
+  </ul>
+</blockquote>
+
+<h4 id="第2章5分钟完成部署多种方案任选"><a href="/docs/01-basics/02-installation.html">第2章：5分钟完成部署（多种方案任选）</a></h4>
+<blockquote>
+  <p>手把手图文教程，新手也能轻松搞定，推荐云端部署随时随地用</p>
+  <ul>
+    <li>☁️ 云端一键部署：腾讯云20元/月、火山引擎9.9元/月（含视频教程）</li>
+    <li>🇨🇳 国内一键安装：官方中文版脚本，速度快、配置简单</li>
+    <li>☁️ Cloudflare Workers：全球CDN加速，5美元/月（进阶）</li>
+    <li>🐳 Docker部署：环境隔离，开发者选项</li>
+    <li>💻 本地安装：Mac/Windows/Linux完整教程</li>
+    <li>🔑 API配置：国产大模型省95%成本（DeepSeek/Kimi/GLM-4）</li>
+    <li>🎯 中转API：一个地址访问300+模型，统一计费更省钱</li>
+    <li>⚠️ 10个常见安装问题及解决方案</li>
+  </ul>
+</blockquote>
+
+<h4 id="第3章发送第一条消息配置你的专属ai助手"><a href="/docs/01-basics/03-quick-start.html">第3章：发送第一条消息，配置你的专属AI助手</a></h4>
+<blockquote>
+  <p>从零开始对话，学会基本命令和人设配置，让AI更懂你</p>
+  <ul>
+    <li>💬 第一次对话：测试连接、基础问答</li>
+    <li>📝 10个常用命令：文件搜索、日程创建、网页存档</li>
+    <li>🎭 人设配置技巧：让AI成为你的专属助手</li>
+    <li>🧠 模型选择指南：什么场景用什么模型最省钱</li>
+  </ul>
+</blockquote>
+
+<hr />
+
+<h3 id="-第二部分4大核心功能4章">🚀 第二部分：4大核心功能（4章）</h3>
+
+<h4 id="第4章本地文件管理神器效率提升81"><a href="/docs/02-core-features/04-file-management.html">第4章：本地文件管理神器（效率提升81%）</a></h4>
+<blockquote>
+  <p>告别手动翻找文件，AI帮你秒找、批量处理、自动整理</p>
+  <ul>
+    <li>🔍 智能搜索：从1000张图片中找到跑步机发票（真实案例）</li>
+    <li>📋 批量处理：自动填写报销单Excel，处理100+文件</li>
+    <li>🗂️ 自动整理：根据内容智能分类和重命名</li>
+    <li>🧹 硬盘清理：释放50GB空间，效率提升92%</li>
+  </ul>
+</blockquote>
+
+<h4 id="第5章个人知识库网页论文github一键存档"><a href="/docs/02-core-features/05-knowledge-management.html">第5章：个人知识库（网页/论文/GitHub一键存档）</a></h4>
+<blockquote>
+  <p>构建你的第二大脑，所有知识随时调用，跨设备同步</p>
+  <ul>
+    <li>📰 网页剪藏：技术文章自动总结并存储到备忘录</li>
+    <li>📚 论文管理：PDF自动解析、提取关键信息</li>
+    <li>💻 GitHub项目：自动追踪、生成学习笔记</li>
+    <li>☁️ 跨设备同步：Mac、iPhone无缝衔接</li>
+  </ul>
+</blockquote>
+
+<h4 id="第6章日程管理微信截图秒变日历事件"><a href="/docs/02-core-features/06-schedule-management.html">第6章：日程管理（微信截图秒变日历事件）</a></h4>
+<blockquote>
+  <p>告别手动输入，截图发给AI自动创建日历，同步到iPhone</p>
+  <ul>
+    <li>📸 微信截图识别：自动提取时间、地点、参与人</li>
+    <li>📅 日历自动创建：支持Apple日历、Google日历</li>
+    <li>📥 批量导入：Excel日程表一键导入</li>
+    <li>⏰ 智能提醒：不错过任何重要事项</li>
+  </ul>
+</blockquote>
+
+<h4 id="第7章自动化工作流定时任务网站监控ai日报"><a href="/docs/02-core-features/07-automation-workflow.html">第7章：自动化工作流（定时任务/网站监控/AI日报）</a></h4>
+<blockquote>
+  <p>让AI 24小时为你工作，监控网站、推送日报、执行定时任务</p>
+  <ul>
+    <li>⏰ 定时任务：每天9点自动推送AI行业日报</li>
+    <li>🔔 网站监控：Claude 5发布立即通知（真实案例）</li>
+    <li>📊 日报推送：聚合多个信息源，自动生成摘要</li>
+    <li>🔄 循环任务：周报、月报自动生成</li>
+  </ul>
+</blockquote>
+
+<hr />
+
+<h3 id="-第三部分进阶技能4章">💎 第三部分：进阶技能（4章)</h3>
+
+<h4 id="第8章skills扩展1800个技能让ai无所不能"><a href="/docs/03-advanced/08-skills-extension.html">第8章：Skills扩展（1800+个技能让AI无所不能）</a></h4>
+<blockquote>
+  <p>ClawHub技能市场，一键安装，让AI能力无限扩展</p>
+
+  <p>📊 <strong>Skills 生态</strong>：内置49个 + 官方93个 + 社区1715+个 = 总计1800+个（详见 <a href="/docs/skills-ecosystem.html">Skills 生态说明</a>）</p>
+</blockquote>
+
+<ul>
+  <li>🏪 ClawHub 官方市场：93个精选 Skills</li>
+  <li>⭐ 必装 Skills Top 10：文件管理、网页搜索、日历同步</li>
+  <li>🌟 <strong>Skills双幻神</strong>：find-skills（智能发现）+ ProactiveAgent（主动预测）</li>
+  <li>🛠️ 自定义 Skills 开发：打造专属技能</li>
+  <li>📦 Skills 管理技巧：安装、更新、卸载</li>
+  <li>🎯 <strong>百度千帆Skills生态</strong>：1715个企业级Skills，覆盖20+行业</li>
+</ul>
+
+<h4 id="第9章多平台集成飞书企微钉钉qq一键接入"><a href="/docs/03-advanced/09-multi-platform-integration.html">第9章：多平台集成（飞书/企微/钉钉/QQ一键接入）</a></h4>
+<blockquote>
+  <p>团队协作必备，让OpenClaw接入你的工作平台</p>
+  <ul>
+    <li>🚀 飞书Bot：现代化办公、文档协作、流式输出</li>
+    <li>💼 企业微信Bot：团队协作、自动回复</li>
+    <li>📱 钉钉Bot：办公自动化、审批提醒</li>
+    <li>💬 QQ Bot：个人助手、群管理</li>
+    <li>🤖 <strong>多机器人配置</strong>：同时管理多个飞书机器人</li>
+    <li>🎯 <strong>多 Agent 配置</strong>：不同机器人使用不同模型和工作空间</li>
+    <li>🔧 <strong>配置错误修复</strong>：常见配置问题及解决方案</li>
+  </ul>
+</blockquote>
+
+<h4 id="第10章api服务集成绘图notion视频语音"><a href="/docs/03-advanced/10-api-integration.html">第10章：API服务集成（绘图/Notion/视频/语音）</a></h4>
+<blockquote>
+  <p>接入第三方服务，让AI能力更强大</p>
+  <ul>
+    <li>🎨 AI绘图服务：Gemini图像生成集成</li>
+    <li>📝 Notion数据同步：自动更新数据库</li>
+    <li>🎬 视频生成服务：文字转视频</li>
+    <li>🔊 语音合成接入：文字转语音</li>
+  </ul>
+</blockquote>
+
+<h4 id="第11章高级配置多模型切换成本优化性能调优"><a href="/docs/03-advanced/11-advanced-configuration.html">第11章：高级配置（多模型切换/成本优化/性能调优）</a></h4>
+<blockquote>
+  <p>榨干OpenClaw性能，省钱又高效</p>
+  <ul>
+    <li>🎛️ Antigravity Manager：可视化配置管理</li>
+    <li>🔄 多模型切换：不同任务用不同模型，省50%成本</li>
+    <li>💰 成本优化：国产模型组合，月费用降至5-30元</li>
+    <li>⚡ 性能调优：响应速度提升3倍</li>
+  </ul>
+</blockquote>
+
+<hr />
+
+<h3 id="-第四部分实战案例4章">🎯 第四部分：实战案例（4章）</h3>
+
+<h4 id="第12章5类人群的效率提升实战"><a href="/docs/04-practical-cases/12-personal-productivity.html">第12章：5类人群的效率提升实战</a></h4>
+<blockquote>
+  <p>真实案例，直接套用，立即提升效率</p>
+  <ul>
+    <li>👔 知识工作者：文档处理、会议记录、邮件管理（效率提升85%）</li>
+    <li>👨‍💻 程序员：代码审查、Bug追踪、文档生成（效率提升78%）</li>
+    <li>✍️ 内容创作者：选题策划、素材整理、多平台发布（效率提升92%）</li>
+    <li>🎓 学生：论文阅读、笔记整理、作业辅导</li>
+    <li>🚀 <strong>云上OpenClaw的5种正确打开方式</strong></li>
+    <li>🌟 <strong>Skills双幻神实战</strong>：find-skills + ProactiveAgent 让OpenClaw更智能</li>
+  </ul>
+</blockquote>
+
+<h4 id="第13章高级自动化工作流多skills组合知识图谱"><a href="/docs/04-practical-cases/13-advanced-automation.html">第13章：高级自动化工作流（多Skills组合/知识图谱）</a></h4>
+<blockquote>
+  <p>进阶玩法，打造个人效率系统</p>
+  <ul>
+    <li>🔗 多Skills组合：网站监控+自动化推送+日报生成</li>
+    <li>🧠 个人知识图谱：构建你的知识网络</li>
+    <li>📈 效率优化策略：从80%到95%的进阶之路</li>
+    <li>💻 <strong>Coding Agent工作流</strong>：代码生成、Bug修复、代码审查（效率提升94.5%）</li>
+    <li>💡 5个高级自动化案例（ROI 9000%-15900%）</li>
+  </ul>
+</blockquote>
+
+<h4 id="第14章创意应用探索ai绘画视频翻译数据分析"><a href="/docs/04-practical-cases/14-creative-applications.html">第14章：创意应用探索（AI绘画/视频/翻译/数据分析）</a></h4>
+<blockquote>
+  <p>解锁OpenClaw的创意玩法</p>
+  <ul>
+    <li>🎨 AI绘画工作流：Gemini图像生成实战（效率提升90.4%）</li>
+    <li>🎬 视频脚本生成：自动化内容创作（效率提升92.6%）</li>
+    <li>🌍 多语言翻译：实时翻译与批量处理（效率提升99.4%）</li>
+    <li>📊 数据分析自动化：Excel/CSV自动处理（效率提升92.3%）</li>
+    <li>🧠 <strong>多Agent头脑风暴</strong>：战略决策、创意生成（效率提升92.9%，ROI 109,900%）</li>
+  </ul>
+</blockquote>
+
+<h4 id="第15章超级个体实战案例一人公司自由职业"><a href="/docs/04-practical-cases/15-solo-entrepreneur-cases.html">第15章：超级个体实战案例（一人公司/自由职业）</a></h4>
+<blockquote>
+  <p>AI时代的超级个体，如何用OpenClaw实现一人顶一个团队</p>
+  <ul>
+    <li>🚀 一人公司运营：从0到1的完整工作流</li>
+    <li>💼 自由职业者：项目管理、客户沟通、财务管理</li>
+    <li>📈 个人品牌打造：内容创作、社交媒体、知识变现</li>
+    <li>💰 成本控制策略：月成本&lt;1000元，效率提升10倍</li>
+  </ul>
+</blockquote>
+
+<hr />
+
+<hr />
+
+<h3 id="-附录速查手册">📖 附录：速查手册</h3>
+
+<ul>
+  <li><a href="/appendix/A-command-reference.html">附录A：命令速查表</a> - 100+常用命令，5大类快速查找</li>
+  <li><a href="/appendix/B-skills-catalog.html">附录B：必装Skills清单</a> - Top 10必装技能，附安装教程</li>
+  <li><a href="/appendix/C-api-comparison.html">附录C：API服务商对比</a> - 10+服务商价格对比，帮你省钱</li>
+  <li><a href="/appendix/D-community-resources.html">附录D：社区资源导航</a> - 官方文档、视频教程、交流群</li>
+  <li><a href="/appendix/E-common-problems.html">附录E：常见问题速查</a> - 安装/API/Skills/性能问题解决</li>
+  <li><a href="/appendix/F-best-practices.html">附录F：避坑指南与最佳实践</a> - 新手必看，前人经验总结</li>
+  <li><a href="/appendix/G-links-validation.html">附录G：文档链接验证</a> - 所有链接状态检查</li>
+  <li><a href="/appendix/H-config-templates.html">附录H：配置文件模板</a> - 开箱即用的配置示例</li>
+  <li><a href="/appendix/I-thinking-questions-answers.html">附录I：思考题参考答案</a> - 各章节思考题详解</li>
+</ul>
+
+<h2 id="-项目数据">📊 项目数据</h2>
+
+<h3 id="内容统计">内容统计</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>类别</th>
+      <th>数量</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>正文章节</td>
+      <td>15章</td>
+      <td>约267,000字</td>
+    </tr>
+    <tr>
+      <td>附录</td>
+      <td>8个</td>
+      <td>约86,000字（新增4个）</td>
+    </tr>
+    <tr>
+      <td>配置示例</td>
+      <td>4个</td>
+      <td>开箱即用</td>
+    </tr>
+    <tr>
+      <td>自动化脚本</td>
+      <td>4个</td>
+      <td>实用工具</td>
+    </tr>
+    <tr>
+      <td>Skills示例</td>
+      <td>2个</td>
+      <td>完整代码</td>
+    </tr>
+    <tr>
+      <td>总字数</td>
+      <td>353,000字</td>
+      <td>新增61,000字</td>
+    </tr>
+    <tr>
+      <td>实战案例</td>
+      <td>70+</td>
+      <td>可直接应用</td>
+    </tr>
+    <tr>
+      <td>配置截图</td>
+      <td>50+</td>
+      <td>手把手图文教学</td>
+    </tr>
+    <tr>
+      <td>命令参考</td>
+      <td>100+</td>
+      <td>完整命令速查表</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="最新更新2026-02-14">最新更新（2026-02-14）</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>类型</th>
+      <th>新增内容</th>
+      <th>字数/数量</th>
+      <th>亮点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>附录E</td>
+      <td>常见问题速查</td>
+      <td>15,000字</td>
+      <td>22个问题完整解决方案</td>
+    </tr>
+    <tr>
+      <td>附录F</td>
+      <td>避坑指南与最佳实践</td>
+      <td>18,000字</td>
+      <td>10大错误+8类最佳实践</td>
+    </tr>
+    <tr>
+      <td>附录G</td>
+      <td>文档链接验证</td>
+      <td>8,000字</td>
+      <td>245+链接验证清单</td>
+    </tr>
+    <tr>
+      <td>附录H</td>
+      <td>配置文件模板</td>
+      <td>20,000字</td>
+      <td>20+配置模板</td>
+    </tr>
+    <tr>
+      <td>示例</td>
+      <td>配置+脚本+Skills</td>
+      <td>16个文件</td>
+      <td>开箱即用</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>👉 <a href="/IMPROVEMENTS-SUMMARY.html">查看详细改进内容</a></p>
+
+<h3 id="优化进度">优化进度</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>优化项</th>
+      <th>状态</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>删除重复内容</td>
+      <td>🔄 进行中</td>
+      <td>已减少3,500字</td>
+    </tr>
+    <tr>
+      <td>统一代码格式</td>
+      <td>🔄 进行中</td>
+      <td>已优化20+处</td>
+    </tr>
+    <tr>
+      <td>补充缺失章节</td>
+      <td>📅 计划中</td>
+      <td>Week 2</td>
+    </tr>
+    <tr>
+      <td>优化章节结构</td>
+      <td>📅 计划中</td>
+      <td>Week 3</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>👉 <a href="/OPTIMIZATION-PROGRESS.html">查看详细优化进度</a></p>
+
+<h3 id="效率提升数据">效率提升数据</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>场景</th>
+      <th>效率提升</th>
+      <th>ROI</th>
+      <th>章节</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>文档处理</td>
+      <td>81.2%</td>
+      <td>-</td>
+      <td>第4章</td>
+    </tr>
+    <tr>
+      <td>硬盘清理</td>
+      <td>92.3%</td>
+      <td>-</td>
+      <td>第4章</td>
+    </tr>
+    <tr>
+      <td>知识工作者</td>
+      <td>85%</td>
+      <td>-</td>
+      <td>第11章</td>
+    </tr>
+    <tr>
+      <td>程序员</td>
+      <td>78%</td>
+      <td>-</td>
+      <td>第11章</td>
+    </tr>
+    <tr>
+      <td>内容创作者</td>
+      <td>92%</td>
+      <td>-</td>
+      <td>第11章</td>
+    </tr>
+    <tr>
+      <td>项目管理</td>
+      <td>88%</td>
+      <td>15,900%</td>
+      <td>第12章</td>
+    </tr>
+    <tr>
+      <td>会议记录</td>
+      <td>90%</td>
+      <td>9,000%</td>
+      <td>第12章</td>
+    </tr>
+    <tr>
+      <td><strong>Coding Agent</strong></td>
+      <td><strong>94.5%</strong></td>
+      <td>-</td>
+      <td><strong>第12章（新增）</strong></td>
+    </tr>
+    <tr>
+      <td>AI绘画</td>
+      <td>90.4%</td>
+      <td>-</td>
+      <td>第13章</td>
+    </tr>
+    <tr>
+      <td>视频脚本</td>
+      <td>92.6%</td>
+      <td>-</td>
+      <td>第13章</td>
+    </tr>
+    <tr>
+      <td>翻译</td>
+      <td>99.4%</td>
+      <td>-</td>
+      <td>第13章</td>
+    </tr>
+    <tr>
+      <td>数据分析</td>
+      <td>92.3%</td>
+      <td>-</td>
+      <td>第13章</td>
+    </tr>
+    <tr>
+      <td><strong>多Agent头脑风暴</strong></td>
+      <td><strong>92.9%</strong></td>
+      <td><strong>109,900%</strong></td>
+      <td><strong>第13章（新增）</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="成本优化数据">成本优化数据</h3>
+
+<ul>
+  <li>使用国产模型节省成本：<strong>95%</strong></li>
+  <li>多模型组合节省成本：<strong>50%</strong></li>
+  <li>独享账号方案节省成本：<strong>80%</strong>（重度使用）</li>
+  <li>百度千帆Skills：<strong>企业级能力，开箱即用</strong>（新增）</li>
+</ul>
+
+<h2 id="-最新亮点2026-02-12更新">🎉 最新亮点（2026-02-12更新）</h2>
+
+<h3 id="1-多-agent-配置第9章">1. 多 Agent 配置（第9章）</h3>
+<ul>
+  <li>✅ 4个专业助手配置实战</li>
+  <li>✅ 不同机器人使用不同模型</li>
+  <li>✅ 独立工作空间隔离</li>
+  <li>✅ 完整配置错误修复指南</li>
+  <li>✅ 获取用户 ID 详细教程</li>
+</ul>
+
+<h3 id="2-百度千帆skills生态第8章">2. 百度千帆Skills生态（第8章）</h3>
+<ul>
+  <li>✅ 1715个企业级Skills</li>
+  <li>✅ 覆盖20+行业场景</li>
+  <li>✅ 智能客服系统实战案例</li>
+  <li>✅ 完整配置教程</li>
+</ul>
+
+<h3 id="3-coding-agent工作流第12章">3. Coding Agent工作流（第12章）</h3>
+<ul>
+  <li>✅ 自动化代码生成</li>
+  <li>✅ 智能Bug修复</li>
+  <li>✅ 代码审查优化</li>
+  <li>✅ 效率提升94.5%</li>
+</ul>
+
+<h3 id="4-多agent头脑风暴第13章">4. 多Agent头脑风暴（第13章）</h3>
+<ul>
+  <li>✅ 模拟多位专家讨论</li>
+  <li>✅ 战略决策支持</li>
+  <li>✅ 创意生成</li>
+  <li>✅ ROI高达109,900%</li>
+</ul>
+
+<h2 id="-官方视频教程">🎥 官方视频教程</h2>
+
+<p>腾讯云官方提供了多个视频教程，强烈推荐观看：</p>
+
+<ul>
+  <li><a href="https://cloud.tencent.com/developer/video/85003">云上OpenClaw一键部署并接入企微和QQ</a></li>
+  <li><a href="https://cloud.tencent.com/developer/video/85055">云上OpenClaw一键部署并接入飞书和钉钉</a></li>
+  <li><a href="https://cloud.tencent.com/developer/video/85061">OpenClaw安装并使用Skills</a></li>
+</ul>
+
+<h2 id="-官方资源">🔗 官方资源</h2>
+
+<ul>
+  <li><strong>OpenClaw官方网站</strong>：https://openclaw.ai</li>
+  <li><strong>OpenClaw官方文档</strong>：https://docs.openclaw.ai</li>
+  <li><strong>GitHub仓库</strong>：https://github.com/openclaw/openclaw</li>
+  <li><strong>ClawHub技能广场</strong>：https://clawhub.ai</li>
+  <li><strong>Awesome Skills合集</strong>：https://github.com/VoltAgent/awesome-openclaw-skills</li>
+  <li><strong>Moltbook AI社交平台</strong>：https://www.moltbook.com</li>
+  <li><strong>腾讯云官方教程</strong>：<a href="/appendix/D-community-resources.html#腾讯云官方教程">查看完整列表</a></li>
+</ul>
+
+<h2 id="-实战案例精选">💡 实战案例精选</h2>
+
+<h3 id="-配置示例开箱即用">📦 配置示例（开箱即用）</h3>
+
+<p>在 <code class="language-plaintext highlighter-rouge">examples/</code> 目录下提供了完整的配置文件和脚本示例：</p>
+
+<p><strong>配置文件</strong>：</p>
+<ul>
+  <li><a href="/examples/configs/basic-config.json">基础配置</a> - 新手入门最小配置</li>
+  <li><a href="/examples/configs/multi-model-config.json">多模型配置</a> - DeepSeek + Kimi + GPT-4</li>
+  <li><a href="/examples/configs/multi-agent-config.json">多Agent配置</a> - 工作/个人/代码助手</li>
+  <li><a href="/examples/configs/feishu-config.json">飞书Bot配置</a> - 完整飞书集成</li>
+</ul>
+
+<p><strong>自动化脚本</strong>：</p>
+<ul>
+  <li><a href="/examples/automation/daily-report.sh">每日AI日报</a> - 自动生成并推送</li>
+  <li><a href="/examples/automation/backup-config.sh">配置备份</a> - 定时备份配置</li>
+  <li><a href="/examples/automation/batch-process-files.sh">批量文件处理</a> - 批量处理文件</li>
+  <li><a href="/examples/automation/website-monitor.sh">网站监控</a> - 监控内容变化</li>
+</ul>
+
+<p><strong>Skills开发</strong>：</p>
+<ul>
+  <li><a href="/examples/skills/custom-skill-template.js">自定义Skill模板</a> - 完整开发模板</li>
+  <li><a href="/examples/skills/weather-skill-example.js">天气查询示例</a> - 实用示例</li>
+</ul>
+
+<p>👉 <a href="/examples/README.html">查看所有示例</a></p>
+
+<hr />
+
+<h3 id="多平台集成">多平台集成</h3>
+<ul>
+  <li><a href="/docs/03-advanced/09-multi-platform-integration.html#实战案例配置双机器人">飞书双机器人配置：团队分离使用</a></li>
+  <li><a href="/docs/03-advanced/09-multi-platform-integration.html#9116-多-agent-配置高级">4个专业助手配置：主助理+内容+技术+资讯</a></li>
+  <li><a href="/docs/03-advanced/09-multi-platform-integration.html#故障排查">配置错误修复：agents.list 配置限制</a></li>
+</ul>
+
+<h3 id="文件管理">文件管理</h3>
+<ul>
+  <li><a href="/docs/02-core-features/04-file-management.html#场景1找文件">找发票：从1000张图片中找到跑步机发票</a></li>
+  <li><a href="/docs/02-core-features/04-file-management.html#场景2整理发票报销">整理发票：自动填写报销单Excel</a></li>
+  <li><a href="/docs/02-core-features/04-file-management.html#场景3批量重命名文件">批量重命名：根据内容自动命名文件</a></li>
+</ul>
+
+<h3 id="知识管理">知识管理</h3>
+<ul>
+  <li><a href="/docs/02-core-features/05-knowledge-management.html#核心原理">网页存档：一键保存技术文章到备忘录</a></li>
+  <li><a href="/docs/02-core-features/05-knowledge-management.html#实际使用">论文阅读：自动总结PDF论文</a></li>
+</ul>
+
+<h3 id="日程管理">日程管理</h3>
+<ul>
+  <li><a href="/docs/02-core-features/06-schedule-management.html#微信截图识别">微信截图识别：自动创建日历事件</a></li>
+</ul>
+
+<h3 id="自动化">自动化</h3>
+<ul>
+  <li><a href="/docs/02-core-features/07-automation-workflow.html#场景3网站监控">网站监控：Claude 5发布立即通知</a></li>
+  <li><a href="/docs/02-core-features/07-automation-workflow.html#场景2定时推送日报">AI日报：每天9点推送行业资讯</a></li>
+</ul>
+
+<h2 id="-特色功能">🌟 特色功能</h2>
+
+<h3 id="1-本地文件管理神器">1. 本地文件管理神器</h3>
+<ul>
+  <li>智能搜索：根据内容找文件</li>
+  <li>批量处理：一次处理100+文件</li>
+  <li>自动整理：智能分类和重命名</li>
+</ul>
+
+<h3 id="2-个人知识库">2. 个人知识库</h3>
+<ul>
+  <li>网页剪藏：自动总结并存储</li>
+  <li>论文管理：PDF自动解析</li>
+  <li>跨设备同步：Mac、iPhone无缝衔接</li>
+</ul>
+
+<h3 id="3-日程管理">3. 日程管理</h3>
+<ul>
+  <li>微信截图识别：自动提取时间地点</li>
+  <li>日历自动创建：同步到iPhone</li>
+  <li>智能提醒：不错过任何重要事项</li>
+</ul>
+
+<h3 id="4-自动化工作流">4. 自动化工作流</h3>
+<ul>
+  <li>定时任务：每天自动执行</li>
+  <li>网站监控：内容更新立即通知</li>
+  <li>日报推送：聚合多个信息源</li>
+</ul>
+
+<h3 id="5-多平台集成">5. 多平台集成</h3>
+<ul>
+  <li>飞书：现代化办公、流式输出</li>
+  <li>企业微信：团队协作</li>
+  <li>钉钉：办公自动化</li>
+  <li>QQ：个人助手</li>
+  <li>多机器人配置：同时管理多个机器人</li>
+  <li>多 Agent 配置：不同机器人使用不同模型</li>
+</ul>
+
+<h2 id="-成本对比">📊 成本对比</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>方案</th>
+      <th>月费用</th>
+      <th>适用场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>云端部署（腾讯云）</td>
+      <td>20元起</td>
+      <td>新手推荐</td>
+    </tr>
+    <tr>
+      <td>云端部署（火山引擎）</td>
+      <td>9.9元起</td>
+      <td>飞书用户</td>
+    </tr>
+    <tr>
+      <td>本地部署</td>
+      <td>0元</td>
+      <td>有Mac电脑</td>
+    </tr>
+    <tr>
+      <td>API费用（DeepSeek）</td>
+      <td>5-30元</td>
+      <td>日常使用</td>
+    </tr>
+    <tr>
+      <td>API费用（Kimi）</td>
+      <td>10-50元</td>
+      <td>长文档处理</td>
+    </tr>
+    <tr>
+      <td>API费用（Claude）</td>
+      <td>50-200元</td>
+      <td>重度使用</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>💡 <strong>省钱技巧</strong>：使用国产大模型（DeepSeek、Kimi）可以节省50%-70%成本</p>
+
+<h2 id="-贡献指南">🤝 贡献指南</h2>
+
+<p>欢迎贡献你的经验和案例！</p>
+
+<ol>
+  <li>Fork本仓库</li>
+  <li>创建你的分支 (<code class="language-plaintext highlighter-rouge">git checkout -b feature/AmazingFeature</code>)</li>
+  <li>提交你的修改 (<code class="language-plaintext highlighter-rouge">git commit -m 'Add some AmazingFeature'</code>)</li>
+  <li>推送到分支 (<code class="language-plaintext highlighter-rouge">git push origin feature/AmazingFeature</code>)</li>
+  <li>提交Pull Request</li>
+</ol>
+
+<h2 id="-联系方式">📮 联系方式</h2>
+
+<ul>
+  <li><strong>GitHub</strong>: <a href="https://github.com/xianyu110">@xianyu110</a></li>
+  <li><strong>Clawbot项目</strong>: <a href="https://github.com/xianyu110/clawbot">700+ Stars</a></li>
+  <li><strong>CSDN专栏</strong>: <a href="https://blog.csdn.net/xianyu120/category_13126767.html">OpenClaw从入门到精通</a></li>
+  <li><strong>B站</strong>: <a href="https://space.bilibili.com/399102586">@MaynorAI</a></li>
+  <li><strong>两万人AI社区主理人</strong></li>
+</ul>
+
+<h2 id="-交流群">👥 交流群</h2>
+
+<p>欢迎加入OpenClaw交流群，与更多开发者一起交流学习！备注：小龙虾</p>
+
+<div align="center">
+  <img src="https://upload.maynor1024.live/file/1772695436136_20260305152343578.jpg" alt="OpenClaw交流群二维码" width="300" />
+  <p>扫码加入OpenClaw交流群</p>
+</div>
+
+<h2 id="-支持项目">💖 支持项目</h2>
+
+<p>如果这个教程对你有帮助，请：</p>
+<ul>
+  <li>⭐ 给项目点个Star</li>
+  <li>🔄 分享给更多需要的人</li>
+  <li>💬 提交Issue反馈问题</li>
+  <li>🤝 贡献你的经验和案例</li>
+</ul>
+
+<h2 id="-项目进度">📈 项目进度</h2>
+
+<ul>
+  <li>✅ <strong>v1.0</strong>（2026-02-10）：全书完成，251,000字</li>
+  <li>✅ <strong>v1.0.1</strong>（2026-02-10）：更新为OpenClaw最新版本，补充50+配置截图</li>
+  <li>✅ <strong>v1.1</strong>（2026-02-11）：新增15,500字，补充3个核心章节
+    <ul>
+      <li>第8章：百度千帆Skills生态（5,000字）</li>
+      <li>第12章：Coding Agent工作流（4,500字）</li>
+      <li>第13章：多Agent头脑风暴（6,000字）</li>
+    </ul>
+  </li>
+  <li>🔄 <strong>v1.2</strong>（进行中）：优化内容质量，删除重复，统一格式</li>
+  <li>📝 <strong>v1.3</strong>（计划中）：补充更多实战案例</li>
+  <li>📝 <strong>v2.0</strong>（计划中）：跟随OpenClaw版本更新</li>
+</ul>
+
+<table>
+  <tbody>
+    <tr>
+      <td>👉 <a href="PROGRESS.md">查看详细进度</a></td>
+      <td><a href="FINAL-CHAPTERS-UPDATE-SUMMARY.md">查看最新更新</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="-openclaw-最新版本">🆕 OpenClaw 最新版本</h2>
+
+<p><strong>当前最新版本</strong>：openclaw 2026.3.2（2026.3.2日）</p>
+
+<p><strong>主要更新</strong>：</p>
+<ul>
+  <li>✅ iOS 支持（alpha 版本）</li>
+  <li>✅ Grok (xAI) 作为 web_search 提供商</li>
+  <li>✅ Agent 管理 RPC 方法（Web UI 可管理 agents）</li>
+  <li>✅ 改进的 Telegram 支持</li>
+  <li>✅ 多项安全性修复</li>
+</ul>
+
+<p>👉 <a href="https://github.com/openclaw/openclaw/releases">查看完整更新日志</a></p>
+
+<h2 id="-相关项目">🔗 相关项目</h2>
+
+<ul>
+  <li><strong>OpenClaw官方</strong>：https://github.com/openclaw/openclaw</li>
+  <li><strong>OpenClaw文档</strong>：https://docs.openclaw.ai</li>
+  <li><strong>Awesome Skills</strong>：https://github.com/VoltAgent/awesome-openclaw-skills</li>
+  <li><strong>Clawbot项目</strong>：https://github.com/xianyu110/clawbot（700+ Stars，历史参考）</li>
+</ul>
+
+<h2 id="-许可证">📄 许可证</h2>
+
+<p>本项目采用 <a href="LICENSE">MIT License</a></p>
+
+<hr />
+
+<p><strong>最后更新</strong>：2026年2月14日<br />
+<strong>教程版本</strong>：v1.4（持续更新）<br />
+<strong>书名</strong>：一本书玩转OpenClaw：超级个体实战指南<br />
+<strong>副标题</strong>：从零开始打造你的AI工作助手<br />
+<strong>总字数</strong>：353,000字（新增附录 61,000字 + 示例 16个文件）<br />
+<strong>章节数</strong>：15章 + 8附录<br />
+<strong>适用OpenClaw版本</strong>：2026.3.2（推荐稳定版，避免使用 2026.2.12）</p>
+
+<p><strong>本次更新亮点</strong>：</p>
+<ul>
+  <li>✅ 补充常见问题速查（22个问题完整解决方案）</li>
+  <li>✅ 新增避坑指南与最佳实践（10大错误+8类最佳实践）</li>
+  <li>✅ 提供配置文件模板（20+开箱即用模板）</li>
+  <li>✅ 添加实用示例（16个文件：配置+脚本+Skills）</li>
+  <li>✅ 完整链接验证（245+链接验证清单）</li>
+</ul>
+
+<p>👉 <a href="/IMPROVEMENTS-SUMMARY.html">查看详细改进内容</a></p>
+
+<hr />
+
+<div align="center">
+  <p>🎉 教程已完成 | 持续优化 | 完全免费 🎉</p>
+  <p>🚀 一个人 + OpenClaw = 无限可能 🚀</p>
+  <p>⭐ 如果觉得有用，请给个Star支持一下 ⭐</p>
+  <p><a href="PROJECT-SUMMARY.md">查看完整项目总结</a> | <a href="PROGRESS.md">查看详细进度</a> | <a href="OPTIMIZATION-PROGRESS.md">查看优化进度</a></p>
+</div>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

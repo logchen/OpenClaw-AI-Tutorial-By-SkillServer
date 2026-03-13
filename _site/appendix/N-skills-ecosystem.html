@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw Skills 生态说明 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>OpenClaw Skills 生态说明 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="OpenClaw Skills 生态说明" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/appendix/N-skills-ecosystem.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/appendix/N-skills-ecosystem.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="OpenClaw Skills 生态说明" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"OpenClaw Skills 生态说明","url":"https://openclaw.indev.cn/appendix/N-skills-ecosystem.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h2 id="-skills-分类统计2026年2月">📊 Skills 分类统计（2026年2月）</h2>
+
+<h3 id="-内置-skills预装">📦 内置 Skills（预装）</h3>
+
+<p><strong>数量</strong>: 49个<br />
+<strong>位置</strong>: OpenClaw 安装包自带<br />
+<strong>特点</strong>: 开箱即用，无需安装<br />
+<strong>类型</strong>: 文件管理、知识管理、日程管理、自动化等</p>
+
+<p><strong>说明</strong>: 这些 Skills 在安装 OpenClaw 时就已经包含，可以直接使用，无需额外安装。</p>
+
+<p><strong>查看命令</strong>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw skills list <span class="nt">--builtin</span>
+<span class="sb">```</span>text
+<span class="nt">---</span>
+
+<span class="c">### 🏪 ClawHub 官方 Skills</span>
+
+<span class="k">**</span>数量<span class="k">**</span>: 93个（包含49个内置）
+<span class="k">**</span>位置<span class="k">**</span>: ClawHub 官方仓库
+<span class="k">**</span>特点<span class="k">**</span>: 官方维护，质量保证
+<span class="k">**</span>安装<span class="k">**</span>: <span class="sb">`</span>clawhub <span class="nb">install</span> &lt;skill-name&gt;<span class="sb">`</span>
+
+<span class="k">**</span>说明<span class="k">**</span>: ClawHub 是 OpenClaw 官方的 Skills 市场，提供经过官方审核和维护的高质量 Skills。
+
+<span class="k">**</span>访问方式<span class="k">**</span>:
+<span class="sb">```</span>bash
+<span class="c"># 搜索 Skills</span>
+clawhub search &lt;关键词&gt;
+
+<span class="c"># 安装 Skills</span>
+clawhub <span class="nb">install</span> &lt;skill-name&gt;
+
+<span class="c"># 查看已安装</span>
+openclaw skills list
+<span class="sb">```</span>text
+<span class="nt">---</span>
+
+<span class="c">### 🌐 社区 Skills（扩展）</span>
+
+<span class="k">**</span>数量<span class="k">**</span>: 1715+个
+<span class="k">**</span>位置<span class="k">**</span>: GitHub 社区贡献
+<span class="k">**</span>特点<span class="k">**</span>: 功能丰富，需要筛选
+<span class="k">**</span>安装<span class="k">**</span>: 手动安装或通过 GitHub
+
+<span class="k">**</span>说明<span class="k">**</span>: 社区开发者贡献的 Skills，涵盖各种场景和需求。质量参差不齐，使用前建议查看评价和文档。
+
+<span class="k">**</span>安装方式<span class="k">**</span>:
+<span class="sb">```</span>bash
+<span class="c"># 从 GitHub 克隆</span>
+git clone https://github.com/user/skill-name ~/.openclaw/skills/skill-name
+
+<span class="c"># 或使用 clawhub（如果已发布）</span>
+clawhub <span class="nb">install </span>community/skill-name
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="-企业级-skills百度千帆">🏢 企业级 Skills（百度千帆）</h3>
+
+<p><strong>数量</strong>: 1715个<br />
+<strong>位置</strong>: 百度千帆平台<br />
+<strong>特点</strong>: 企业级质量，覆盖20+行业<br />
+<strong>适用</strong>: 企业用户、行业应用</p>
+
+<p><strong>说明</strong>: 百度千帆提供的企业级 Skills 生态，专为企业场景设计，包含行业解决方案。</p>
+
+<p><strong>行业覆盖</strong>:</p>
+
+<ul>
+  <li>金融、医疗、教育、零售</li>
+  <li>制造、物流、客服、营销</li>
+  <li>等 20+ 行业</li>
+</ul>
+
+<hr />
+
+<h2 id="-总计">📈 总计</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>类型</th>
+      <th>数量</th>
+      <th>质量</th>
+      <th>推荐度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>内置 Skills</td>
+      <td>49个</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>必用</td>
+    </tr>
+    <tr>
+      <td>ClawHub 官方</td>
+      <td>93个</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>强烈推荐</td>
+    </tr>
+    <tr>
+      <td>社区 Skills</td>
+      <td>1715+个</td>
+      <td>⭐⭐⭐</td>
+      <td>按需选择</td>
+    </tr>
+    <tr>
+      <td>企业级 Skills</td>
+      <td>1715个</td>
+      <td>⭐⭐⭐⭐⭐</td>
+      <td>企业推荐</td>
+    </tr>
+    <tr>
+      <td><strong>总计</strong></td>
+      <td><strong>1800+个</strong></td>
+      <td>-</td>
+      <td>-</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-推荐安装">🎯 推荐安装</h2>
+
+<h3 id="top-20-必装-skills">Top 20 必装 Skills</h3>
+
+<p>详见 <a href="03-advanced/08-skills-extension.md">第8章：Skills扩展</a></p>
+
+<h3 id="新手推荐">新手推荐</h3>
+
+<ol>
+  <li><strong>从内置 Skills 开始</strong> - 熟悉基本功能</li>
+  <li><strong>安装 Top 5 核心 Skills</strong> - 扩展核心能力</li>
+  <li><strong>根据需求选择社区 Skills</strong> - 满足特定场景</li>
+</ol>
+
+<hr />
+
+<h2 id="-使用建议">💡 使用建议</h2>
+
+<h3 id="选择-skills-的原则">选择 Skills 的原则</h3>
+
+<ol>
+  <li><strong>优先使用内置 Skills</strong> - 稳定可靠</li>
+  <li><strong>官方 Skills 次之</strong> - 质量保证</li>
+  <li><strong>社区 Skills 谨慎选择</strong> - 查看评价和文档</li>
+  <li><strong>企业用户考虑企业级 Skills</strong> - 专业支持</li>
+</ol>
+
+<h3 id="避免过度安装">避免过度安装</h3>
+
+<ul>
+  <li>❌ 不要一次性安装太多 Skills</li>
+  <li>✅ 按需安装，逐步扩展</li>
+  <li>✅ 定期清理不用的 Skills</li>
+  <li>✅ 关注 Skills 更新</li>
+</ul>
+
+<hr />
+
+<h2 id="-相关链接">🔗 相关链接</h2>
+
+<ul>
+  <li><a href="03-advanced/08-skills-extension.md">第8章：Skills扩展</a> - 详细的 Skills 使用指南</li>
+  <li><a href="https://clawhub.com">ClawHub 市场</a> - 官方 Skills 市场</li>
+  <li><a href="https://docs.openclaw.ai/skills">Skills 开发文档</a> - 开发自己的 Skills</li>
+</ul>
+
+<hr />
+
+<p><strong>最后更新</strong>: 2026-02-14<br />
+<strong>数据来源</strong>: OpenClaw 官方统计</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

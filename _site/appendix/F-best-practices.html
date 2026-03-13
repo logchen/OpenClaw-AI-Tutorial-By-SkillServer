@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第17章：避坑指南与最佳实践 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第17章：避坑指南与最佳实践 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第17章：避坑指南与最佳实践" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/appendix/F-best-practices.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/appendix/F-best-practices.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第17章：避坑指南与最佳实践" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第17章：避坑指南与最佳实践","url":"https://openclaw.indev.cn/appendix/F-best-practices.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <blockquote>
+  <p>💡 <strong>前人经验</strong>：这些是社区总结的最佳实践，帮你避开常见的坑</p>
+</blockquote>
+
+<hr />
+
+<h2 id="-目录">📋 目录</h2>
+
+<ul>
+  <li><a href="#新手常犯的10个错误">新手常犯的10个错误</a></li>
+  <li><a href="#模型选择避坑">模型选择避坑</a></li>
+  <li><a href="#成本控制避坑">成本控制避坑</a></li>
+  <li><a href="#安全隐私注意事项">安全隐私注意事项</a></li>
+  <li><a href="#性能优化最佳实践">性能优化最佳实践</a></li>
+  <li><a href="#skills使用最佳实践">Skills使用最佳实践</a></li>
+  <li><a href="#多平台集成最佳实践">多平台集成最佳实践</a></li>
+  <li><a href="#自动化工作流最佳实践">自动化工作流最佳实践</a></li>
+</ul>
+
+<hr />
+
+<h2 id="-新手常犯的10个错误">❌ 新手常犯的10个错误</h2>
+
+<h3 id="错误1不看文档就开始用">错误1：不看文档就开始用</h3>
+
+<p><strong>问题</strong>：</p>
+<ul>
+  <li>不了解基本概念就开始配置</li>
+  <li>遇到问题不知道如何解决</li>
+  <li>浪费大量时间试错</li>
+</ul>
+
+<p><strong>正确做法</strong>：</p>
+<ol>
+  <li>✅ 先阅读<a href="../01-basics/01-introduction.md">第1章：认识OpenClaw</a></li>
+  <li>✅ 按照<a href="../01-basics/03-quick-start.md">快速上手指南</a>操作</li>
+  <li>✅ 遇到问题先查<a href="16-common-problems.md">常见问题</a></li>
+</ol>
+
+<p><strong>时间节省</strong>：至少节省2-3小时的试错时间</p>
+
+<hr />
+
+<h3 id="错误2使用最贵的模型做所有事情">错误2：使用最贵的模型做所有事情</h3>
+
+<p><strong>问题</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ❌ 错误：用GPT-4做简单任务</span>
+openclaw config <span class="nb">set </span>models.default <span class="s2">"gpt-4"</span>
+
+<span class="c"># 结果：月费用500+元</span>
+</code></pre></div></div>
+
+<p><strong>正确做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ✅ 正确：根据任务选择模型</span>
+<span class="c"># 简单任务用DeepSeek</span>
+openclaw config <span class="nb">set </span>models.default <span class="s2">"deepseek-chat"</span>
+
+<span class="c"># 复杂任务用GPT-4</span>
+openclaw config <span class="nb">set </span>models.complex <span class="s2">"gpt-4"</span>
+
+<span class="c"># 结果：月费用30-50元，节省90%</span>
+</code></pre></div></div>
+
+<p><strong>成本对比</strong>：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>任务类型</th>
+      <th>错误选择</th>
+      <th>正确选择</th>
+      <th>成本差异</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>文件搜索</td>
+      <td>GPT-4 ($0.03/1K)</td>
+      <td>DeepSeek ($0.001/1K)</td>
+      <td>30倍</td>
+    </tr>
+    <tr>
+      <td>简单问答</td>
+      <td>GPT-4</td>
+      <td>DeepSeek</td>
+      <td>30倍</td>
+    </tr>
+    <tr>
+      <td>代码生成</td>
+      <td>GPT-4</td>
+      <td>DeepSeek</td>
+      <td>30倍</td>
+    </tr>
+    <tr>
+      <td>复杂推理</td>
+      <td>GPT-4</td>
+      <td>GPT-4</td>
+      <td>相同</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h3 id="错误3不配置工作目录">错误3：不配置工作目录</h3>
+
+<p><strong>问题</strong>：</p>
+<ul>
+  <li>OpenClaw可以访问所有文件</li>
+  <li>误删除重要文件的风险</li>
+  <li>隐私泄露风险</li>
+</ul>
+
+<p><strong>正确做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ✅ 配置专门的工作目录</span>
+openclaw config <span class="nb">set </span>workspace.path <span class="s2">"~/Documents/OpenClaw"</span>
+
+<span class="c"># ✅ 限制访问范围</span>
+openclaw config <span class="nb">set </span>files.searchPaths <span class="s1">'["~/Documents/OpenClaw", "~/Desktop"]'</span>
+
+<span class="c"># ✅ 排除敏感目录</span>
+openclaw config <span class="nb">set </span>files.excludePaths <span class="s1">'[
+  "~/.ssh",
+  "~/Documents/Private",
+  "~/Documents/Finance"
+]'</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="错误4api密钥明文存储">错误4：API密钥明文存储</h3>
+
+<p><strong>问题</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ❌ 错误：在配置文件中明文存储</span>
+<span class="o">{</span>
+  <span class="s2">"models"</span>: <span class="o">{</span>
+    <span class="s2">"providers"</span>: <span class="o">{</span>
+      <span class="s2">"openai"</span>: <span class="o">{</span>
+        <span class="s2">"apiKey"</span>: <span class="s2">"sk-1234567890abcdef"</span>  // 明文！
+      <span class="o">}</span>
+    <span class="o">}</span>
+  <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div></div>
+
+<p><strong>正确做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ✅ 使用环境变量</span>
+<span class="nb">export </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-xxx"</span>
+<span class="nb">export </span><span class="nv">DEEPSEEK_API_KEY</span><span class="o">=</span><span class="s2">"sk-xxx"</span>
+
+<span class="c"># ✅ 或使用密钥管理工具</span>
+openclaw config <span class="nb">set </span>models.providers.openai.apiKey <span class="nt">--from-env</span> OPENAI_API_KEY
+
+<span class="c"># ✅ 设置文件权限</span>
+<span class="nb">chmod </span>600 ~/.openclaw/config.json
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="错误5不定期清理缓存">错误5：不定期清理缓存</h3>
+
+<p><strong>问题</strong>：</p>
+<ul>
+  <li>缓存占用大量磁盘空间</li>
+  <li>内存占用越来越高</li>
+  <li>响应速度变慢</li>
+</ul>
+
+<p><strong>正确做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ✅ 定期清理缓存（每周一次）</span>
+openclaw cache clear <span class="nt">--history</span>
+openclaw cache clear <span class="nt">--index</span>
+
+<span class="c"># ✅ 配置自动清理</span>
+openclaw config <span class="nb">set </span>cache.autoClean <span class="nb">true
+</span>openclaw config <span class="nb">set </span>cache.maxAge 7  <span class="c"># 7天</span>
+
+<span class="c"># ✅ 限制缓存大小</span>
+openclaw config <span class="nb">set </span>cache.maxSize 1000  <span class="c"># MB</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="错误6忽略版本更新">错误6：忽略版本更新</h3>
+
+<p><strong>问题</strong>：</p>
+<ul>
+  <li>错过重要功能更新</li>
+  <li>错过安全补丁</li>
+  <li>遇到已修复的bug</li>
+</ul>
+
+<p><strong>正确做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ✅ 定期检查更新（每月一次）</span>
+openclaw update check
+
+<span class="c"># ✅ 查看更新日志</span>
+openclaw changelog
+
+<span class="c"># ✅ 更新到最新版本</span>
+openclaw update
+
+<span class="c"># ✅ 订阅更新通知</span>
+<span class="c"># 关注GitHub Release: https://github.com/openclaw/openclaw/releases</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="错误7不备份配置">错误7：不备份配置</h3>
+
+<p><strong>问题</strong>：</p>
+<ul>
+  <li>配置丢失后需要重新设置</li>
+  <li>无法恢复到之前的工作状态</li>
+  <li>浪费大量时间</li>
+</ul>
+
+<p><strong>正确做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ✅ 定期备份配置</span>
+<span class="c"># 方案1：手动备份</span>
+<span class="nb">cp</span> <span class="nt">-r</span> ~/.openclaw ~/.openclaw.backup.<span class="si">$(</span><span class="nb">date</span> +%Y%m%d<span class="si">)</span>
+
+<span class="c"># 方案2：使用Git管理</span>
+<span class="nb">cd</span> ~/.openclaw
+git init
+git add <span class="nb">.</span>
+git commit <span class="nt">-m</span> <span class="s2">"backup config"</span>
+
+<span class="c"># 方案3：自动备份脚本</span>
+<span class="nb">cat</span> <span class="o">&gt;</span> ~/backup-openclaw.sh <span class="o">&lt;&lt;</span> <span class="sh">'</span><span class="no">EOF</span><span class="sh">'
+#!/bin/bash
+BACKUP_DIR=~/openclaw-backups
+mkdir -p </span><span class="nv">$BACKUP_DIR</span><span class="sh">
+tar -czf </span><span class="nv">$BACKUP_DIR</span><span class="sh">/openclaw-</span><span class="si">$(</span><span class="nb">date</span> +%Y%m%d-%H%M%S<span class="si">)</span><span class="sh">.tar.gz ~/.openclaw
+# 保留最近7天的备份
+find </span><span class="nv">$BACKUP_DIR</span><span class="sh"> -name "openclaw-*.tar.gz" -mtime +7 -delete
+</span><span class="no">EOF
+
+</span><span class="nb">chmod</span> +x ~/backup-openclaw.sh
+
+<span class="c"># 添加到crontab（每天备份）</span>
+<span class="c"># 0 2 * * * ~/backup-openclaw.sh</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="错误8在生产环境测试新功能">错误8：在生产环境测试新功能</h3>
+
+<p><strong>问题</strong>：</p>
+<ul>
+  <li>新功能可能不稳定</li>
+  <li>影响正常工作</li>
+  <li>数据可能损坏</li>
+</ul>
+
+<p><strong>正确做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ✅ 使用测试环境</span>
+<span class="c"># 方案1：创建测试配置</span>
+<span class="nb">cp</span> <span class="nt">-r</span> ~/.openclaw ~/.openclaw-test
+<span class="nb">export </span><span class="nv">OPENCLAW_CONFIG_DIR</span><span class="o">=</span>~/.openclaw-test
+
+<span class="c"># 方案2：使用Docker</span>
+docker run <span class="nt">-it</span> openclaw/openclaw:latest
+
+<span class="c"># 方案3：使用不同端口</span>
+openclaw gateway run <span class="nt">--port</span> 18790 <span class="nt">--config</span> ~/.openclaw-test/config.json
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="错误9不监控api使用量">错误9：不监控API使用量</h3>
+
+<p><strong>问题</strong>：</p>
+<ul>
+  <li>API费用突然暴增</li>
+  <li>不知道哪里消耗了额度</li>
+  <li>预算超支</li>
+</ul>
+
+<p><strong>正确做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ✅ 启用使用量监控</span>
+openclaw config <span class="nb">set </span>monitoring.enabled <span class="nb">true</span>
+
+<span class="c"># ✅ 设置预算警告</span>
+openclaw config <span class="nb">set </span>monitoring.budget.daily 10  <span class="c"># 每天10元</span>
+openclaw config <span class="nb">set </span>monitoring.budget.monthly 300  <span class="c"># 每月300元</span>
+
+<span class="c"># ✅ 查看使用统计</span>
+openclaw stats usage <span class="nt">--daily</span>
+openclaw stats usage <span class="nt">--monthly</span>
+
+<span class="c"># ✅ 设置通知</span>
+openclaw config <span class="nb">set </span>monitoring.alerts.email <span class="s2">"your@email.com"</span>
+openclaw config <span class="nb">set </span>monitoring.alerts.threshold 0.8  <span class="c"># 80%时警告</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="错误10不使用skills">错误10：不使用Skills</h3>
+
+<p><strong>问题</strong>：</p>
+<ul>
+  <li>手动实现已有的功能</li>
+  <li>浪费时间重复造轮子</li>
+  <li>功能不如专业Skills完善</li>
+</ul>
+
+<p><strong>正确做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ✅ 先搜索是否有现成的Skills</span>
+openclaw skills search <span class="s2">"file search"</span>
+
+<span class="c"># ✅ 安装必备Skills</span>
+clawhub <span class="nb">install</span> @openclaw/skill-file-search
+clawhub <span class="nb">install</span> @openclaw/skill-web-search
+clawhub <span class="nb">install</span> @openclaw/skill-calendar
+
+<span class="c"># ✅ 定期浏览ClawHub</span>
+<span class="c"># 访问：https://clawhub.ai</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-模型选择避坑">🎯 模型选择避坑</h2>
+
+<h3 id="场景1日常对话">场景1：日常对话</h3>
+
+<p><strong>❌ 错误选择</strong>：GPT-4（贵且慢）</p>
+
+<p><strong>✅ 推荐选择</strong>：</p>
+<ol>
+  <li>DeepSeek-Chat（性价比最高）</li>
+  <li>Kimi（中文友好）</li>
+  <li>GLM-4（国产稳定）</li>
+</ol>
+
+<p><strong>配置示例</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"default"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek-chat"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"deepseek"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sk-xxx"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"deepseek-chat"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">4000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.7</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h3 id="场景2代码生成">场景2：代码生成</h3>
+
+<p><strong>❌ 错误选择</strong>：通用对话模型</p>
+
+<p><strong>✅ 推荐选择</strong>：</p>
+<ol>
+  <li>DeepSeek-Coder（专业代码模型）</li>
+  <li>Claude-3.5-Sonnet（代码能力强）</li>
+  <li>GPT-4（复杂逻辑）</li>
+</ol>
+
+<p><strong>配置示例</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"code"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek-coder"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"deepseek"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"deepseek-coder"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">8000</span><span class="p">,</span><span class="w">
+            </span><span class="nl">"temperature"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.2</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">代码生成用低温度</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h3 id="场景3长文档处理">场景3：长文档处理</h3>
+
+<p><strong>❌ 错误选择</strong>：短上下文模型</p>
+
+<p><strong>✅ 推荐选择</strong>：</p>
+<ol>
+  <li>Kimi（200K上下文）</li>
+  <li>Claude-3-Opus（200K上下文）</li>
+  <li>GPT-4-Turbo（128K上下文）</li>
+</ol>
+
+<p><strong>配置示例</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"longContext"</span><span class="p">:</span><span class="w"> </span><span class="s2">"kimi"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"moonshot"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"apiKey"</span><span class="p">:</span><span class="w"> </span><span class="s2">"sk-xxx"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"kimi"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">200000</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h3 id="场景4多模态图片理解">场景4：多模态（图片理解）</h3>
+
+<p><strong>❌ 错误选择</strong>：纯文本模型</p>
+
+<p><strong>✅ 推荐选择</strong>：</p>
+<ol>
+  <li>GPT-4-Vision</li>
+  <li>Claude-3-Opus</li>
+  <li>Gemini-Pro-Vision</li>
+</ol>
+
+<p><strong>配置示例</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"vision"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gpt-4-vision"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"providers"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"openai"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"gpt-4-vision"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+            </span><span class="nl">"maxTokens"</span><span class="p">:</span><span class="w"> </span><span class="mi">4000</span><span class="w">
+          </span><span class="p">}</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h2 id="-成本控制避坑">💰 成本控制避坑</h2>
+
+<h3 id="策略1分层使用模型">策略1：分层使用模型</h3>
+
+<p><strong>原则</strong>：简单任务用便宜模型，复杂任务用贵模型</p>
+
+<p><strong>实施方案</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"routing"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"rules"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"condition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tokens &lt; 500"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek-chat"</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">简单任务</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"condition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tokens &gt;= 500 &amp;&amp; tokens &lt; 2000"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gpt-3.5-turbo"</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">中等任务</span><span class="w">
+        </span><span class="p">},</span><span class="w">
+        </span><span class="p">{</span><span class="w">
+          </span><span class="nl">"condition"</span><span class="p">:</span><span class="w"> </span><span class="s2">"tokens &gt;= 2000"</span><span class="p">,</span><span class="w">
+          </span><span class="nl">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gpt-4"</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">复杂任务</span><span class="w">
+        </span><span class="p">}</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>成本节省</strong>：60-80%</p>
+
+<hr />
+
+<h3 id="策略2使用缓存">策略2：使用缓存</h3>
+
+<p><strong>原则</strong>：相同问题不重复调用API</p>
+
+<p><strong>实施方案</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"cache"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"ttl"</span><span class="p">:</span><span class="w"> </span><span class="mi">3600</span><span class="p">,</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="mi">1</span><span class="err">小时</span><span class="w">
+    </span><span class="nl">"maxSize"</span><span class="p">:</span><span class="w"> </span><span class="mi">1000</span><span class="p">,</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">最多缓存</span><span class="mi">1000</span><span class="err">条</span><span class="w">
+    </span><span class="nl">"strategy"</span><span class="p">:</span><span class="w"> </span><span class="s2">"lru"</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">最近最少使用</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>成本节省</strong>：30-50%</p>
+
+<hr />
+
+<h3 id="策略3批量处理">策略3：批量处理</h3>
+
+<p><strong>原则</strong>：合并多个小请求为一个大请求</p>
+
+<p><strong>❌ 错误做法</strong>：</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 发送10次请求</span>
+<span class="k">for</span> <span class="p">(</span><span class="kd">let</span> <span class="nx">i</span> <span class="o">=</span> <span class="mi">0</span><span class="p">;</span> <span class="nx">i</span> <span class="o">&lt;</span> <span class="mi">10</span><span class="p">;</span> <span class="nx">i</span><span class="o">++</span><span class="p">)</span> <span class="p">{</span>
+  <span class="k">await</span> <span class="nx">openclaw</span><span class="p">.</span><span class="nx">ask</span><span class="p">(</span><span class="s2">`处理文件</span><span class="p">${</span><span class="nx">i</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+<span class="p">}</span>
+<span class="c1">// 成本：10次API调用</span>
+</code></pre></div></div>
+
+<p><strong>✅ 正确做法</strong>：</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 合并为1次请求</span>
+<span class="kd">const</span> <span class="nx">files</span> <span class="o">=</span> <span class="nb">Array</span><span class="p">.</span><span class="k">from</span><span class="p">({</span><span class="na">length</span><span class="p">:</span> <span class="mi">10</span><span class="p">},</span> <span class="p">(</span><span class="nx">_</span><span class="p">,</span> <span class="nx">i</span><span class="p">)</span> <span class="o">=&gt;</span> <span class="s2">`文件</span><span class="p">${</span><span class="nx">i</span><span class="p">}</span><span class="s2">`</span><span class="p">);</span>
+<span class="k">await</span> <span class="nx">openclaw</span><span class="p">.</span><span class="nx">ask</span><span class="p">(</span><span class="s2">`批量处理这些文件：</span><span class="p">${</span><span class="nx">files</span><span class="p">.</span><span class="nx">join</span><span class="p">(</span><span class="dl">'</span><span class="s1">, </span><span class="dl">'</span><span class="p">)}</span><span class="s2">`</span><span class="p">);</span>
+<span class="c1">// 成本：1次API调用</span>
+</code></pre></div></div>
+
+<p><strong>成本节省</strong>：90%</p>
+
+<hr />
+
+<h3 id="策略4设置预算限制">策略4：设置预算限制</h3>
+
+<p><strong>实施方案</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 设置每日预算</span>
+openclaw config <span class="nb">set </span>budget.daily 10  <span class="c"># 10元/天</span>
+
+<span class="c"># 设置每月预算</span>
+openclaw config <span class="nb">set </span>budget.monthly 300  <span class="c"># 300元/月</span>
+
+<span class="c"># 超出预算时的行为</span>
+openclaw config <span class="nb">set </span>budget.onExceed <span class="s2">"notify"</span>  <span class="c"># 通知</span>
+<span class="c"># 或</span>
+openclaw config <span class="nb">set </span>budget.onExceed <span class="s2">"stop"</span>  <span class="c"># 停止服务</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="策略5使用独享账号">策略5：使用独享账号</h3>
+
+<p><strong>适用场景</strong>：重度使用（每月&gt;1000次调用）</p>
+
+<p><strong>成本对比</strong>：</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>方案</th>
+      <th>月调用次数</th>
+      <th>按次付费</th>
+      <th>独享账号</th>
+      <th>节省</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>轻度使用</td>
+      <td>100</td>
+      <td>¥30</td>
+      <td>¥200</td>
+      <td>-170</td>
+    </tr>
+    <tr>
+      <td>中度使用</td>
+      <td>500</td>
+      <td>¥150</td>
+      <td>¥200</td>
+      <td>-50</td>
+    </tr>
+    <tr>
+      <td>重度使用</td>
+      <td>2000</td>
+      <td>¥600</td>
+      <td>¥200</td>
+      <td>+400</td>
+    </tr>
+    <tr>
+      <td>超重度</td>
+      <td>5000</td>
+      <td>¥1500</td>
+      <td>¥200</td>
+      <td>+1300</td>
+    </tr>
+  </tbody>
+</table>
+
+<p><strong>结论</strong>：月调用&gt;1000次时，独享账号更划算</p>
+
+<hr />
+
+<h2 id="-安全隐私注意事项">🔒 安全隐私注意事项</h2>
+
+<h3 id="1-api密钥安全">1. API密钥安全</h3>
+
+<p><strong>必须做到</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ✅ 使用环境变量</span>
+<span class="nb">export </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-xxx"</span>
+
+<span class="c"># ✅ 设置文件权限</span>
+<span class="nb">chmod </span>600 ~/.openclaw/config.json
+
+<span class="c"># ✅ 不要提交到Git</span>
+<span class="nb">echo</span> <span class="s2">".openclaw/config.json"</span> <span class="o">&gt;&gt;</span> .gitignore
+
+<span class="c"># ✅ 定期轮换密钥</span>
+<span class="c"># 每3个月更换一次API密钥</span>
+</code></pre></div></div>
+
+<p><strong>绝对不要</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># ❌ 明文存储在代码中</span>
+const apiKey <span class="o">=</span> <span class="s2">"sk-1234567890abcdef"</span><span class="p">;</span>
+
+<span class="c"># ❌ 提交到公开仓库</span>
+git add config.json
+git push
+
+<span class="c"># ❌ 分享配置文件</span>
+<span class="c"># 不要把包含API密钥的配置文件发给别人</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="2-数据隐私">2. 数据隐私</h3>
+
+<p><strong>敏感数据处理</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"privacy"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"rules"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"phone"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mask"</span><span class="p">,</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">脱敏</span><span class="w">
+        </span><span class="nl">"pattern"</span><span class="p">:</span><span class="w"> </span><span class="s2">"</span><span class="se">\\</span><span class="s2">d{11}"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"email"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"mask"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"idcard"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"action"</span><span class="p">:</span><span class="w"> </span><span class="s2">"block"</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">阻止发送</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>文件访问控制</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"allowPaths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"~/Documents/OpenClaw"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"~/Desktop"</span><span class="w">
+    </span><span class="p">],</span><span class="w">
+    </span><span class="nl">"denyPaths"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"~/.ssh"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"~/Documents/Private"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"~/Documents/Finance"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"~/Documents/Medical"</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h3 id="3-网络安全">3. 网络安全</h3>
+
+<p><strong>使用HTTPS</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"gateway"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"ssl"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"cert"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/to/cert.pem"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"key"</span><span class="p">:</span><span class="w"> </span><span class="s2">"/path/to/key.pem"</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>IP白名单</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"gateway"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"allowIPs"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"127.0.0.1"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"192.168.1.0/24"</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h3 id="4-审计日志">4. 审计日志</h3>
+
+<p><strong>启用审计</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"audit"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"logLevel"</span><span class="p">:</span><span class="w"> </span><span class="s2">"info"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"logFile"</span><span class="p">:</span><span class="w"> </span><span class="s2">"~/.openclaw/logs/audit.log"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"retention"</span><span class="p">:</span><span class="w"> </span><span class="mi">90</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">保留</span><span class="mi">90</span><span class="err">天</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>定期检查</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看最近的操作</span>
+<span class="nb">tail</span> <span class="nt">-n</span> 100 ~/.openclaw/logs/audit.log
+
+<span class="c"># 搜索敏感操作</span>
+<span class="nb">grep</span> <span class="s2">"delete"</span> ~/.openclaw/logs/audit.log
+<span class="nb">grep</span> <span class="s2">"upload"</span> ~/.openclaw/logs/audit.log
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-性能优化最佳实践">⚡ 性能优化最佳实践</h2>
+
+<h3 id="1-启用流式输出">1. 启用流式输出</h3>
+
+<p><strong>配置</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"models"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"streaming"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"streamingDelay"</span><span class="p">:</span><span class="w"> </span><span class="mi">50</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">ms</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>效果</strong>：</p>
+<ul>
+  <li>响应速度提升：50-70%</li>
+  <li>用户体验更好：边生成边显示</li>
+</ul>
+
+<hr />
+
+<h3 id="2-使用本地缓存">2. 使用本地缓存</h3>
+
+<p><strong>配置</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"cache"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"redis"</span><span class="p">,</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">或</span><span class="w"> </span><span class="s2">"memory"</span><span class="w">
+    </span><span class="nl">"redis"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"host"</span><span class="p">:</span><span class="w"> </span><span class="s2">"localhost"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"port"</span><span class="p">:</span><span class="w"> </span><span class="mi">6379</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>效果</strong>：</p>
+<ul>
+  <li>响应速度提升：80-90%</li>
+  <li>API调用减少：30-50%</li>
+</ul>
+
+<hr />
+
+<h3 id="3-优化文件索引">3. 优化文件索引</h3>
+
+<p><strong>配置</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"files"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"index"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"incremental"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">增量索引</span><span class="w">
+      </span><span class="nl">"schedule"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0 2 * * *"</span><span class="p">,</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">每天凌晨</span><span class="mi">2</span><span class="err">点</span><span class="w">
+      </span><span class="nl">"excludePatterns"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+        </span><span class="s2">"node_modules"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">".git"</span><span class="p">,</span><span class="w">
+        </span><span class="s2">"*.log"</span><span class="w">
+      </span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>效果</strong>：</p>
+<ul>
+  <li>搜索速度提升：90%+</li>
+  <li>磁盘占用减少：50%</li>
+</ul>
+
+<hr />
+
+<h3 id="4-使用cdn加速">4. 使用CDN加速</h3>
+
+<p><strong>适用场景</strong>：云端部署</p>
+
+<p><strong>配置</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"cdn"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"provider"</span><span class="p">:</span><span class="w"> </span><span class="s2">"cloudflare"</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"domain"</span><span class="p">:</span><span class="w"> </span><span class="s2">"openclaw.yourdomain.com"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>效果</strong>：</p>
+<ul>
+  <li>全球访问速度提升：60-80%</li>
+  <li>服务器负载降低：40%</li>
+</ul>
+
+<hr />
+
+<h2 id="-skills使用最佳实践">🧩 Skills使用最佳实践</h2>
+
+<h3 id="1-只安装需要的skills">1. 只安装需要的Skills</h3>
+
+<p><strong>❌ 错误做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 安装所有Skills</span>
+clawhub <span class="nb">install</span> <span class="nt">--all</span>
+</code></pre></div></div>
+
+<p><strong>✅ 正确做法</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 只安装需要的Skills</span>
+clawhub <span class="nb">install</span> @openclaw/skill-file-search
+clawhub <span class="nb">install</span> @openclaw/skill-web-search
+clawhub <span class="nb">install</span> @openclaw/skill-calendar
+</code></pre></div></div>
+
+<p><strong>原因</strong>：</p>
+<ul>
+  <li>减少内存占用</li>
+  <li>提升启动速度</li>
+  <li>降低冲突风险</li>
+</ul>
+
+<hr />
+
+<h3 id="2-定期更新skills">2. 定期更新Skills</h3>
+
+<p><strong>配置自动更新</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"skills"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"autoUpdate"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+    </span><span class="nl">"updateSchedule"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0 3 * * 0"</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">每周日凌晨</span><span class="mi">3</span><span class="err">点</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>手动更新</strong>：</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查更新</span>
+openclaw skills outdated
+
+<span class="c"># 更新所有Skills</span>
+openclaw skills update <span class="nt">--all</span>
+
+<span class="c"># 更新特定Skills</span>
+openclaw skills update @openclaw/skill-file-search
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="3-配置skills优先级">3. 配置Skills优先级</h3>
+
+<p><strong>配置</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"skills"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"priority"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="w">
+      </span><span class="s2">"@openclaw/skill-file-search"</span><span class="p">,</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">高优先级</span><span class="w">
+      </span><span class="s2">"@openclaw/skill-web-search"</span><span class="p">,</span><span class="w">
+      </span><span class="s2">"@openclaw/skill-calendar"</span><span class="w">      </span><span class="err">//</span><span class="w"> </span><span class="err">低优先级</span><span class="w">
+    </span><span class="p">]</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<p><strong>效果</strong>：</p>
+<ul>
+  <li>提升响应速度</li>
+  <li>减少冲突</li>
+  <li>更精准的结果</li>
+</ul>
+
+<hr />
+
+<h2 id="-多平台集成最佳实践">📱 多平台集成最佳实践</h2>
+
+<h3 id="1-分离工作和个人">1. 分离工作和个人</h3>
+
+<p><strong>配置多个Agent</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"agents"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"work"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"gpt-4"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"workspace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"~/Documents/Work"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"feishu"</span><span class="p">]</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"personal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"model"</span><span class="p">:</span><span class="w"> </span><span class="s2">"deepseek-chat"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"workspace"</span><span class="p">:</span><span class="w"> </span><span class="s2">"~/Documents/Personal"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"telegram"</span><span class="p">]</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h3 id="2-配置消息过滤">2. 配置消息过滤</h3>
+
+<p><strong>避免信息过载</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"feishu"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"filters"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"ignoreGroups"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"闲聊群"</span><span class="p">,</span><span class="w"> </span><span class="s2">"通知群"</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"onlyMentions"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">  </span><span class="err">//</span><span class="w"> </span><span class="err">只响应@消息</span><span class="w">
+        </span><span class="nl">"keywords"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"openclaw"</span><span class="p">,</span><span class="w"> </span><span class="s2">"帮助"</span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h3 id="3-设置工作时间">3. 设置工作时间</h3>
+
+<p><strong>配置</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"schedule"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"workHours"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"timezone"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Asia/Shanghai"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"hours"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"monday"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"09:00-18:00"</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"tuesday"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"09:00-18:00"</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"wednesday"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"09:00-18:00"</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"thursday"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"09:00-18:00"</span><span class="p">],</span><span class="w">
+        </span><span class="nl">"friday"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"09:00-18:00"</span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">},</span><span class="w">
+    </span><span class="nl">"outOfHoursMessage"</span><span class="p">:</span><span class="w"> </span><span class="s2">"我现在不在工作时间，紧急事项请发邮件"</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h2 id="-自动化工作流最佳实践">🔄 自动化工作流最佳实践</h2>
+
+<h3 id="1-使用幂等操作">1. 使用幂等操作</h3>
+
+<p><strong>原则</strong>：确保重复执行不会产生副作用</p>
+
+<p><strong>❌ 错误示例</strong>：</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 每次执行都创建新文件</span>
+<span class="k">await</span> <span class="nx">createFile</span><span class="p">(</span><span class="dl">'</span><span class="s1">report.txt</span><span class="dl">'</span><span class="p">,</span> <span class="nx">content</span><span class="p">);</span>
+</code></pre></div></div>
+
+<p><strong>✅ 正确示例</strong>：</p>
+<div class="language-javascript highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c1">// 检查文件是否存在</span>
+<span class="k">if</span> <span class="p">(</span><span class="o">!</span><span class="k">await</span> <span class="nx">fileExists</span><span class="p">(</span><span class="dl">'</span><span class="s1">report.txt</span><span class="dl">'</span><span class="p">))</span> <span class="p">{</span>
+  <span class="k">await</span> <span class="nx">createFile</span><span class="p">(</span><span class="dl">'</span><span class="s1">report.txt</span><span class="dl">'</span><span class="p">,</span> <span class="nx">content</span><span class="p">);</span>
+<span class="p">}</span> <span class="k">else</span> <span class="p">{</span>
+  <span class="k">await</span> <span class="nx">updateFile</span><span class="p">(</span><span class="dl">'</span><span class="s1">report.txt</span><span class="dl">'</span><span class="p">,</span> <span class="nx">content</span><span class="p">);</span>
+<span class="p">}</span>
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="2-添加错误处理">2. 添加错误处理</h3>
+
+<p><strong>配置</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"automation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"errorHandling"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"retry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"maxAttempts"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"backoff"</span><span class="p">:</span><span class="w"> </span><span class="s2">"exponential"</span><span class="w">
+      </span><span class="p">},</span><span class="w">
+      </span><span class="nl">"notification"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"channels"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span><span class="s2">"email"</span><span class="p">,</span><span class="w"> </span><span class="s2">"feishu"</span><span class="p">]</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h3 id="3-记录执行日志">3. 记录执行日志</h3>
+
+<p><strong>配置</strong>：</p>
+<div class="language-json highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">{</span><span class="w">
+  </span><span class="nl">"automation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+    </span><span class="nl">"logging"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+      </span><span class="nl">"enabled"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"level"</span><span class="p">:</span><span class="w"> </span><span class="s2">"info"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"file"</span><span class="p">:</span><span class="w"> </span><span class="s2">"~/.openclaw/logs/automation.log"</span><span class="p">,</span><span class="w">
+      </span><span class="nl">"rotation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span><span class="w">
+        </span><span class="nl">"maxSize"</span><span class="p">:</span><span class="w"> </span><span class="s2">"10M"</span><span class="p">,</span><span class="w">
+        </span><span class="nl">"maxFiles"</span><span class="p">:</span><span class="w"> </span><span class="mi">10</span><span class="w">
+      </span><span class="p">}</span><span class="w">
+    </span><span class="p">}</span><span class="w">
+  </span><span class="p">}</span><span class="w">
+</span><span class="p">}</span><span class="w">
+</span></code></pre></div></div>
+
+<hr />
+
+<h2 id="-相关资源">📚 相关资源</h2>
+
+<ul>
+  <li><a href="16-common-problems.md">第16章：常见问题速查</a></li>
+  <li><a href="../../appendix/A-command-reference.md">附录A：命令速查表</a></li>
+  <li><a href="../../appendix/C-api-comparison.md">附录C：API服务商对比</a></li>
+</ul>
+
+<hr />
+
+<p><strong>最后更新</strong>：2026年2月14日</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

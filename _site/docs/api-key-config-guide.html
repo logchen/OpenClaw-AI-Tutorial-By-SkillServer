@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OpenClaw API Key 配置完整指南 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>OpenClaw API Key 配置完整指南 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="OpenClaw API Key 配置完整指南" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/docs/api-key-config-guide.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/docs/api-key-config-guide.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="OpenClaw API Key 配置完整指南" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"OpenClaw API Key 配置完整指南","url":"https://openclaw.indev.cn/docs/api-key-config-guide.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h2 id="-配置方式概览">📋 配置方式概览</h2>
+
+<p>OpenClaw 支持多种 API Key 配置方式，每种方式都有其适用场景和优先级。</p>
+
+<h3 id="配置方式对比">配置方式对比</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>方式</th>
+      <th>优先级</th>
+      <th>适用场景</th>
+      <th>持久化</th>
+      <th>难度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>环境变量</td>
+      <td>⭐⭐⭐⭐⭐ 最高</td>
+      <td>临时测试、Docker、CI/CD</td>
+      <td>❌</td>
+      <td>⭐ 简单</td>
+    </tr>
+    <tr>
+      <td>Agent 专属配置</td>
+      <td>⭐⭐⭐⭐ 高</td>
+      <td>多 Agent 不同 Key</td>
+      <td>✅</td>
+      <td>⭐⭐ 中等</td>
+    </tr>
+    <tr>
+      <td>全局配置</td>
+      <td>⭐⭐⭐ 中</td>
+      <td>所有 Agent 共享</td>
+      <td>✅</td>
+      <td>⭐ 简单</td>
+    </tr>
+    <tr>
+      <td>配置向导</td>
+      <td>⭐⭐ 低</td>
+      <td>首次安装</td>
+      <td>✅</td>
+      <td>⭐ 简单</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-配置优先级">🔄 配置优先级</h2>
+
+<h3 id="优先级顺序从高到低">优先级顺序（从高到低）</h3>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code>1. 环境变量（最高优先级）
+   ↓
+2. Agent 专属配置
+   ↓
+3. 全局配置
+   ↓
+4. 配置向导
+   ↓
+5. 默认值（最低优先级）
+</code></pre></div></div>
+
+<h3 id="优先级示例">优先级示例</h3>
+
+<p>假设你同时配置了：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 1. 环境变量</span>
+<span class="nb">export </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s2">"sk-ant-env"</span>
+
+<span class="c"># 2. Agent 配置</span>
+openclaw config <span class="nb">set </span>models.providers.anthropic.apiKey <span class="s2">"sk-ant-agent"</span> <span class="nt">--agent</span> tech-dev
+
+<span class="c"># 3. 全局配置</span>
+openclaw config <span class="nb">set </span>models.providers.anthropic.apiKey <span class="s2">"sk-ant-global"</span>
+<span class="sb">```</span>text
+<span class="k">**</span>实际使用<span class="k">**</span>: <span class="sb">`</span>sk-ant-env<span class="sb">`</span>（环境变量优先级最高）
+
+<span class="nt">---</span>
+
+<span class="c">## 🎯 方式一：环境变量（推荐：临时测试）</span>
+
+<span class="c">### 适用场景</span>
+
+- ✅ 临时测试不同的 API Key
+- ✅ Docker 容器部署
+- ✅ CI/CD 自动化
+- ✅ 不想写入配置文件
+- ✅ 需要最高优先级
+
+<span class="c">### 配置方法</span>
+
+<span class="c">#### 临时设置（当前会话）</span>
+
+<span class="sb">```</span>bash
+<span class="c"># Anthropic</span>
+<span class="nb">export </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s2">"sk-ant-xxx"</span>
+
+<span class="c"># OpenAI</span>
+<span class="nb">export </span><span class="nv">OPENAI_API_KEY</span><span class="o">=</span><span class="s2">"sk-xxx"</span>
+
+<span class="c"># Google</span>
+<span class="nb">export </span><span class="nv">GOOGLE_API_KEY</span><span class="o">=</span><span class="s2">"xxx"</span>
+
+<span class="c"># DeepSeek</span>
+<span class="nb">export </span><span class="nv">DEEPSEEK_API_KEY</span><span class="o">=</span><span class="s2">"sk-xxx"</span>
+
+<span class="c"># Moonshot</span>
+<span class="nb">export </span><span class="nv">MOONSHOT_API_KEY</span><span class="o">=</span><span class="s2">"sk-xxx"</span>
+<span class="sb">```</span>text
+<span class="c">#### 永久设置（写入 Shell 配置）</span>
+
+<span class="k">**</span>macOS/Linux <span class="o">(</span>zsh<span class="o">)</span><span class="k">**</span>:
+<span class="sb">```</span>bash
+<span class="c"># 添加到 ~/.zshrc</span>
+<span class="nb">echo</span> <span class="s1">'export ANTHROPIC_API_KEY="sk-ant-xxx"'</span> <span class="o">&gt;&gt;</span> ~/.zshrc
+<span class="nb">source</span> ~/.zshrc
+<span class="sb">```</span>text
+<span class="k">**</span>macOS/Linux <span class="o">(</span>bash<span class="o">)</span><span class="k">**</span>:
+<span class="sb">```</span>bash
+<span class="c"># 添加到 ~/.bashrc</span>
+<span class="nb">echo</span> <span class="s1">'export ANTHROPIC_API_KEY="sk-ant-xxx"'</span> <span class="o">&gt;&gt;</span> ~/.bashrc
+<span class="nb">source</span> ~/.bashrc
+<span class="sb">```</span>text
+<span class="k">**</span>Windows <span class="o">(</span>PowerShell<span class="o">)</span><span class="k">**</span>:
+<span class="sb">```</span>powershell
+<span class="c"># 临时设置</span>
+<span class="nv">$env</span>:ANTHROPIC_API_KEY<span class="o">=</span><span class="s2">"sk-ant-xxx"</span>
+
+<span class="c"># 永久设置（用户级）</span>
+<span class="o">[</span>System.Environment]::SetEnvironmentVariable<span class="o">(</span><span class="s2">"ANTHROPIC_API_KEY"</span>, <span class="s2">"sk-ant-xxx"</span>, <span class="s2">"User"</span><span class="o">)</span>
+<span class="sb">```</span>text
+<span class="c">### 验证配置</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 查看环境变量</span>
+<span class="nb">echo</span> <span class="nv">$ANTHROPIC_API_KEY</span>
+
+<span class="c"># 测试连接</span>
+openclaw models list
+<span class="sb">```</span>text
+<span class="c">### 优点和缺点</span>
+
+<span class="k">**</span>优点<span class="k">**</span>:
+- ✅ 最高优先级，覆盖所有其他配置
+- ✅ 灵活，易于切换
+- ✅ 适合 Docker 和 CI/CD
+- ✅ 不写入配置文件，更安全
+
+<span class="k">**</span>缺点<span class="k">**</span>:
+- ❌ 临时设置重启后失效
+- ❌ 不适合多 Agent 场景
+- ❌ 需要在每个终端会话中设置
+
+<span class="nt">---</span>
+
+<span class="c">## 🎯 方式二：Agent 专属配置（推荐：多 Agent）</span>
+
+<span class="c">### 适用场景</span>
+
+- ✅ 多个 Agent 使用不同的 API Key
+- ✅ 需要隔离配置
+- ✅ 长期使用
+- ✅ 需要持久化
+
+<span class="c">### 配置方法</span>
+
+<span class="c">#### 使用命令行</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 为特定 Agent 配置</span>
+openclaw config <span class="nb">set </span>models.providers.anthropic.apiKey <span class="s2">"sk-ant-xxx"</span> <span class="nt">--agent</span> tech-dev
+
+<span class="c"># 为另一个 Agent 配置不同的 Key</span>
+openclaw config <span class="nb">set </span>models.providers.openai.apiKey <span class="s2">"sk-yyy"</span> <span class="nt">--agent</span> content-writer
+
+<span class="c"># 验证配置</span>
+openclaw config get models.providers.anthropic.apiKey <span class="nt">--agent</span> tech-dev
+<span class="sb">```</span>text
+<span class="c">#### 直接编辑配置文件</span>
+
+<span class="k">**</span>配置文件位置<span class="k">**</span>: <span class="sb">`</span>~/.openclaw/agents/&lt;agentId&gt;/openclaw.json<span class="sb">`</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 编辑配置文件</span>
+nano ~/.openclaw/agents/tech-dev/openclaw.json
+<span class="sb">```</span>text
+<span class="k">**</span>配置内容<span class="k">**</span>:
+<span class="sb">```</span>json
+<span class="o">{</span>
+  <span class="s2">"models"</span>: <span class="o">{</span>
+    <span class="s2">"default"</span>: <span class="s2">"anthropic/claude-sonnet-4-5"</span>,
+    <span class="s2">"providers"</span>: <span class="o">{</span>
+      <span class="s2">"anthropic"</span>: <span class="o">{</span>
+        <span class="s2">"apiKey"</span>: <span class="s2">"sk-ant-xxx"</span>,
+        <span class="s2">"baseUrl"</span>: <span class="s2">"https://api.anthropic.com"</span>
+      <span class="o">}</span>
+    <span class="o">}</span>
+  <span class="o">}</span>
+<span class="o">}</span>
+<span class="sb">```</span>text
+<span class="c">### 验证配置</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 查看 Agent 配置</span>
+openclaw config get <span class="nt">--agent</span> tech-dev
+
+<span class="c"># 测试连接</span>
+openclaw agent <span class="nt">--message</span> <span class="nt">--agent</span> tech-dev <span class="s2">"Hello"</span>
+<span class="sb">```</span>text
+<span class="c">### 优点和缺点</span>
+
+<span class="k">**</span>优点<span class="k">**</span>:
+- ✅ 每个 Agent 独立配置
+- ✅ 配置隔离，互不影响
+- ✅ 持久化存储
+- ✅ 适合多 Agent 场景
+
+<span class="k">**</span>缺点<span class="k">**</span>:
+- ❌ 需要为每个 Agent 单独配置
+- ❌ 管理成本较高
+- ❌ 被环境变量覆盖
+
+<span class="nt">---</span>
+
+<span class="c">## 🎯 方式三：全局配置（推荐：单 Agent）</span>
+
+<span class="c">### 适用场景</span>
+
+- ✅ 所有 Agent 共享同一个 API Key
+- ✅ 单 Agent 使用
+- ✅ 长期使用
+- ✅ 需要持久化
+
+<span class="c">### 配置方法</span>
+
+<span class="c">#### 方法1：交互式命令（推荐新手）</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 运行交互式命令</span>
+openclaw models auth add
+
+<span class="c"># 按提示操作：</span>
+<span class="c"># 1. 选择 provider（如 anthropic）</span>
+<span class="c"># 2. 输入 API Key</span>
+<span class="c"># 3. 确认保存</span>
+<span class="sb">```</span>text
+<span class="c">#### 方法2：配置命令</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 直接设置</span>
+openclaw config <span class="nb">set </span>models.providers.anthropic.apiKey <span class="s2">"sk-ant-xxx"</span>
+
+<span class="c"># 设置默认 model</span>
+openclaw config <span class="nb">set </span>models.default <span class="s2">"anthropic/claude-sonnet-4-5"</span>
+
+<span class="c"># 验证配置</span>
+openclaw config get models.providers.anthropic.apiKey
+<span class="sb">```</span>text
+<span class="c">#### 方法3：直接编辑配置文件</span>
+
+<span class="k">**</span>配置文件位置<span class="k">**</span>: <span class="sb">`</span>~/.openclaw/openclaw.json<span class="sb">`</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 编辑配置文件</span>
+nano ~/.openclaw/openclaw.json
+<span class="sb">```</span>text
+<span class="k">**</span>配置内容<span class="k">**</span>:
+<span class="sb">```</span>json
+<span class="o">{</span>
+  <span class="s2">"models"</span>: <span class="o">{</span>
+    <span class="s2">"default"</span>: <span class="s2">"anthropic/claude-sonnet-4-5"</span>,
+    <span class="s2">"providers"</span>: <span class="o">{</span>
+      <span class="s2">"anthropic"</span>: <span class="o">{</span>
+        <span class="s2">"apiKey"</span>: <span class="s2">"sk-ant-xxx"</span>
+      <span class="o">}</span>,
+      <span class="s2">"openai"</span>: <span class="o">{</span>
+        <span class="s2">"apiKey"</span>: <span class="s2">"sk-yyy"</span>
+      <span class="o">}</span>
+    <span class="o">}</span>
+  <span class="o">}</span>
+<span class="o">}</span>
+<span class="sb">```</span>text
+<span class="c">### 验证配置</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 查看全局配置</span>
+openclaw config get
+
+<span class="c"># 测试连接</span>
+openclaw models list
+<span class="sb">```</span>text
+<span class="c">### 优点和缺点</span>
+
+<span class="k">**</span>优点<span class="k">**</span>:
+- ✅ 配置一次，全局生效
+- ✅ 持久化存储
+- ✅ 适合大多数场景
+- ✅ 管理简单
+
+<span class="k">**</span>缺点<span class="k">**</span>:
+- ❌ 无法区分不同 Agent
+- ❌ 被环境变量和 Agent 配置覆盖
+
+<span class="nt">---</span>
+
+<span class="c">## 🎯 方式四：配置向导（推荐：首次安装）</span>
+
+<span class="c">### 适用场景</span>
+
+- ✅ 首次安装 OpenClaw
+- ✅ 不熟悉命令行
+- ✅ 需要交互式引导
+
+<span class="c">### 配置方法</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 运行配置向导</span>
+openclaw onboard
+
+<span class="c"># 按提示操作：</span>
+<span class="c"># 1. 选择 provider</span>
+<span class="c"># 2. 输入 API Key</span>
+<span class="c"># 3. 选择默认 model</span>
+<span class="c"># 4. 完成配置</span>
+<span class="sb">```</span>text
+<span class="c">### 验证配置</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 查看配置</span>
+openclaw config get
+
+<span class="c"># 测试连接</span>
+openclaw channels status
+<span class="sb">```</span>text
+<span class="c">### 优点和缺点</span>
+
+<span class="k">**</span>优点<span class="k">**</span>:
+- ✅ 交互式，不易出错
+- ✅ 适合新手
+- ✅ 一次性完成所有配置
+
+<span class="k">**</span>缺点<span class="k">**</span>:
+- ❌ 只能配置一次
+- ❌ 修改配置需要其他方式
+- ❌ 优先级最低
+
+<span class="nt">---</span>
+
+<span class="c">## 🔍 配置验证</span>
+
+<span class="c">### 检查配置是否生效</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 1. 查看配置</span>
+openclaw config get models.providers.anthropic.apiKey
+
+<span class="c"># 2. 查看环境变量</span>
+<span class="nb">echo</span> <span class="nv">$ANTHROPIC_API_KEY</span>
+
+<span class="c"># 3. 测试 API 连接</span>
+openclaw models list
+
+<span class="c"># 4. 查看 Gateway 状态</span>
+openclaw channels status
+
+<span class="c"># 5. 发送测试消息</span>
+openclaw agent <span class="nt">--message</span> <span class="s2">"Hello, test API Key"</span>
+<span class="sb">```</span>text
+<span class="c">### 查看生效的配置</span>
+
+<span class="sb">```</span>bash
+<span class="c"># 查看当前使用的 model</span>
+openclaw config get models.default
+
+<span class="c"># 查看所有 provider 配置</span>
+openclaw config get models.providers
+
+<span class="c"># 以 JSON 格式输出</span>
+openclaw config get <span class="nt">--json</span>
+<span class="sb">```</span>text
+<span class="nt">---</span>
+
+<span class="c">## 🔧 配置故障排查</span>
+
+<span class="c">### 问题1：配置后不生效</span>
+
+<span class="k">**</span>症状<span class="k">**</span>: 设置了 API Key，但仍然提示未配置
+
+<span class="k">**</span>排查步骤<span class="k">**</span>:
+
+1. <span class="k">**</span>检查配置优先级<span class="k">**</span>
+   <span class="sb">```</span>bash
+   <span class="c"># 检查环境变量（最高优先级）</span>
+   <span class="nb">echo</span> <span class="nv">$ANTHROPIC_API_KEY</span>
+   
+   <span class="c"># 检查 Agent 配置</span>
+   openclaw config get models.providers.anthropic.apiKey <span class="nt">--agent</span> tech-dev
+   
+   <span class="c"># 检查全局配置</span>
+   openclaw config get models.providers.anthropic.apiKey
+</code></pre></div></div>
+
+<ol>
+  <li><strong>重启 Gateway</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw gateway restart
+</code></pre></div>    </div>
+  </li>
+  <li><strong>查看日志</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw logs <span class="nt">--tail</span> 50
+</code></pre></div>    </div>
+  </li>
+  <li><strong>验证 API Key 格式</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># Anthropic: sk-ant-xxx</span>
+<span class="c"># OpenAI: sk-xxx</span>
+<span class="c"># Google: xxx</span>
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<hr />
+
+<h3 id="问题2多个-agent-使用不同的-api-key">问题2：多个 Agent 使用不同的 API Key</h3>
+
+<p><strong>场景</strong>: 需要为不同的 Agent 配置不同的 API Key</p>
+
+<p><strong>解决方案</strong>:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 方案1：使用 Agent 专属配置</span>
+openclaw config <span class="nb">set </span>models.providers.anthropic.apiKey <span class="s2">"sk-ant-xxx"</span> <span class="nt">--agent</span> tech-dev
+openclaw config <span class="nb">set </span>models.providers.openai.apiKey <span class="s2">"sk-yyy"</span> <span class="nt">--agent</span> content-writer
+
+<span class="c"># 方案2：使用环境变量（临时切换）</span>
+<span class="nb">export </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s2">"sk-ant-xxx"</span>
+openclaw agent <span class="nt">--message</span> <span class="nt">--agent</span> tech-dev <span class="s2">"Hello"</span>
+
+<span class="nb">export </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s2">"sk-ant-yyy"</span>
+openclaw agent <span class="nt">--message</span> <span class="nt">--agent</span> content-writer <span class="s2">"Hello"</span>
+<span class="sb">```</span>text
+<span class="nt">---</span>
+
+<span class="c">### 问题3：如何切换 provider</span>
+
+<span class="k">**</span>场景<span class="k">**</span>: 需要在不同的 AI provider 之间切换
+
+<span class="k">**</span>解决方案<span class="k">**</span>:
+
+<span class="sb">```</span>bash
+<span class="c"># 查看当前 provider</span>
+openclaw config get models.default
+
+<span class="c"># 切换到 Anthropic</span>
+openclaw config <span class="nb">set </span>models.default <span class="s2">"anthropic/claude-sonnet-4-5"</span>
+
+<span class="c"># 切换到 OpenAI</span>
+openclaw config <span class="nb">set </span>models.default <span class="s2">"openai/gpt-4"</span>
+
+<span class="c"># 切换到 Google</span>
+openclaw config <span class="nb">set </span>models.default <span class="s2">"google/gemini-pro"</span>
+
+<span class="c"># 验证</span>
+openclaw models list
+<span class="sb">```</span>text
+<span class="nt">---</span>
+
+<span class="c">### 问题4：API Key 泄露了怎么办</span>
+
+<span class="k">**</span>应急措施<span class="k">**</span>:
+
+1. <span class="k">**</span>立即撤销旧 Key<span class="k">**</span>
+   - 登录 provider 控制台
+   - 撤销泄露的 API Key
+
+2. <span class="k">**</span>生成新 Key<span class="k">**</span>
+   - 在 provider 控制台生成新 Key
+
+3. <span class="k">**</span>更新配置<span class="k">**</span>
+   <span class="sb">```</span>bash
+   <span class="c"># 更新全局配置</span>
+   openclaw config <span class="nb">set </span>models.providers.anthropic.apiKey <span class="s2">"sk-ant-new"</span>
+   
+   <span class="c"># 或更新环境变量</span>
+   <span class="nb">export </span><span class="nv">ANTHROPIC_API_KEY</span><span class="o">=</span><span class="s2">"sk-ant-new"</span>
+</code></pre></div></div>
+
+<ol>
+  <li><strong>清理旧配置</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查所有配置文件</span>
+<span class="nb">grep</span> <span class="nt">-r</span> <span class="s2">"sk-ant-old"</span> ~/.openclaw/
+   
+<span class="c"># 删除旧 Key</span>
+openclaw config <span class="nb">unset </span>models.providers.anthropic.apiKey
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<hr />
+
+<h2 id="-配置最佳实践">📋 配置最佳实践</h2>
+
+<h3 id="推荐的配置策略">推荐的配置策略</h3>
+
+<h4 id="新手用户">新手用户</h4>
+
+<ol>
+  <li><strong>使用配置向导</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw onboard
+</code></pre></div>    </div>
+  </li>
+  <li><strong>或使用全局配置</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw models auth add
+</code></pre></div>    </div>
+  </li>
+  <li><strong>验证配置</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw models list
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h4 id="进阶用户">进阶用户</h4>
+
+<ol>
+  <li><strong>使用 Agent 专属配置</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw config <span class="nb">set </span>models.providers.anthropic.apiKey <span class="s2">"sk-ant-xxx"</span> <span class="nt">--agent</span> tech-dev
+</code></pre></div>    </div>
+  </li>
+  <li><strong>合理利用配置优先级</strong>
+    <ul>
+      <li>全局配置作为默认</li>
+      <li>Agent 配置作为覆盖</li>
+      <li>环境变量作为临时切换</li>
+    </ul>
+  </li>
+  <li><strong>定期备份配置</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="nb">cp</span> <span class="nt">-r</span> ~/.openclaw ~/.openclaw.backup-<span class="si">$(</span><span class="nb">date</span> +%Y%m%d<span class="si">)</span>
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<h4 id="企业用户">企业用户</h4>
+
+<ol>
+  <li><strong>使用环境变量管理敏感信息</strong>
+```bash
+    <h1 id="在-docker-compose-中">在 Docker Compose 中</h1>
+    <p>environment:</p>
+    <ul>
+      <li>ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+```</li>
+    </ul>
+  </li>
+  <li><strong>版本控制配置模板</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 配置模板（不包含真实 Key）</span>
+<span class="o">{</span>
+  <span class="s2">"models"</span>: <span class="o">{</span>
+    <span class="s2">"providers"</span>: <span class="o">{</span>
+      <span class="s2">"anthropic"</span>: <span class="o">{</span>
+        <span class="s2">"apiKey"</span>: <span class="s2">"</span><span class="k">${</span><span class="nv">ANTHROPIC_API_KEY</span><span class="k">}</span><span class="s2">"</span>
+      <span class="o">}</span>
+    <span class="o">}</span>
+  <span class="o">}</span>
+<span class="o">}</span>
+</code></pre></div>    </div>
+  </li>
+  <li><strong>自动化配置部署</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用脚本自动配置</span>
+./scripts/setup-config.sh
+</code></pre></div>    </div>
+  </li>
+</ol>
+
+<hr />
+
+<h2 id="-安全建议">🔐 安全建议</h2>
+
+<h3 id="api-key-安全管理">API Key 安全管理</h3>
+
+<ol>
+  <li><strong>不要硬编码 API Key</strong>
+    <ul>
+      <li>❌ 不要写在代码中</li>
+      <li>❌ 不要提交到 Git</li>
+      <li>✅ 使用环境变量或配置文件</li>
+    </ul>
+  </li>
+  <li><strong>使用 .gitignore</strong>
+    <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># .gitignore</span>
+.openclaw/openclaw.json
+.openclaw/agents/<span class="k">*</span>/openclaw.json
+.openclaw/credentials/
+.env
+</code></pre></div>    </div>
+  </li>
+  <li><strong>定期轮换 API Key</strong>
+    <ul>
+      <li>每 3-6 个月更换一次</li>
+      <li>发现泄露立即更换</li>
+    </ul>
+  </li>
+  <li><strong>使用最小权限原则</strong>
+    <ul>
+      <li>只授予必要的权限</li>
+      <li>不同用途使用不同的 Key</li>
+    </ul>
+  </li>
+  <li><strong>监控 API 使用情况</strong>
+    <ul>
+      <li>定期检查 API 调用量</li>
+      <li>发现异常立即处理</li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<h2 id="-相关文档">📚 相关文档</h2>
+
+<ul>
+  <li><a href="/docs/config-file-structure.html">配置文件结构完整指南</a> - 配置文件详细说明</li>
+  <li><a href="/docs/01-basics/02-installation.html">第2章：安装配置</a> - 基础配置教程</li>
+  <li><a href="/docs/03-advanced/11-advanced-configuration.html">第11章：高级配置</a> - 高级配置技巧</li>
+</ul>
+
+<hr />
+
+<h2 id="-常见问题-faq">💡 常见问题 FAQ</h2>
+
+<h3 id="q1-我应该使用哪种配置方式">Q1: 我应该使用哪种配置方式？</h3>
+
+<p><strong>A</strong>: 根据你的场景选择：</p>
+<ul>
+  <li>新手：使用配置向导或全局配置</li>
+  <li>多 Agent：使用 Agent 专属配置</li>
+  <li>临时测试：使用环境变量</li>
+  <li>Docker 部署：使用环境变量</li>
+</ul>
+
+<h3 id="q2-配置优先级是怎样的">Q2: 配置优先级是怎样的？</h3>
+
+<p><strong>A</strong>: 环境变量 &gt; Agent 配置 &gt; 全局配置 &gt; 配置向导 &gt; 默认值</p>
+
+<h3 id="q3-如何查看当前使用的-api-key">Q3: 如何查看当前使用的 API Key？</h3>
+
+<p><strong>A</strong>:</p>
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw config get models.providers.anthropic.apiKey
+<span class="sb">```</span>text
+<span class="c">### Q4: 配置后不生效怎么办？</span>
+
+<span class="k">**</span>A<span class="k">**</span>: 
+1. 检查配置优先级
+2. 重启 Gateway
+3. 查看日志
+4. 验证 API Key 格式
+
+<span class="c">### Q5: 如何为不同的 Agent 配置不同的 API Key？</span>
+
+<span class="k">**</span>A<span class="k">**</span>: 
+<span class="sb">```</span>bash
+openclaw config <span class="nb">set </span>models.providers.anthropic.apiKey <span class="s2">"sk-ant-xxx"</span> <span class="nt">--agent</span> agent1
+openclaw config <span class="nb">set </span>models.providers.openai.apiKey <span class="s2">"sk-yyy"</span> <span class="nt">--agent</span> agent2
+</code></pre></div></div>
+
+<hr />
+
+<p><strong>最后更新</strong>: 2026-02-14<br />
+<strong>适用版本</strong>: OpenClaw 2026.3.2+</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

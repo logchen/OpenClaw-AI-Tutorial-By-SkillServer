@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>最终优化总结报告 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>最终优化总结报告 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="最终优化总结报告" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/FINAL-OPTIMIZATION-SUMMARY.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/FINAL-OPTIMIZATION-SUMMARY.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="最终优化总结报告" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"最终优化总结报告","url":"https://openclaw.indev.cn/FINAL-OPTIMIZATION-SUMMARY.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h2 id="-章节重新编号和优化完成">🎉 章节重新编号和优化完成</h2>
+
+<p>本次优化工作已完成，教程现在完全符合图书出版规范，并优化了URL和价格信息的处理方式。</p>
+
+<hr />
+
+<h2 id="-完成的主要工作">✅ 完成的主要工作</h2>
+
+<h3 id="1-章节重新编号100完成">1. 章节重新编号（100%完成）</h3>
+
+<p><strong>调整前</strong>：17章（含子章节编号如”第2.1章”、”第9.1章”）<br />
+<strong>调整后</strong>：18章（连续编号，第1章到第18章）</p>
+
+<h4 id="章节结构">章节结构</h4>
+
+<ul>
+  <li><strong>第1-5章</strong>：基础篇（从3章扩展到5章）</li>
+  <li><strong>第6-9章</strong>：核心功能（4章）</li>
+  <li><strong>第10-17章</strong>：进阶功能（从4章扩展到8章）</li>
+  <li><strong>第15-18章</strong>：实战案例（4章）</li>
+</ul>
+
+<h4 id="重要变更">重要变更</h4>
+
+<ol>
+  <li><strong>第2章拆分</strong>：原第2章拆分为3个独立章节
+    <ul>
+      <li>第2章：快速安装</li>
+      <li>第3章：进阶部署</li>
+      <li>第4章：维护升级</li>
+    </ul>
+  </li>
+  <li><strong>第9章拆分</strong>：原第9章拆分为4个独立章节
+    <ul>
+      <li>第11章：多平台集成概述</li>
+      <li>第12章：飞书Bot配置</li>
+      <li>第13章：企微+钉钉+QQ配置（合并版，去除Discord）</li>
+      <li>第14章：API集成</li>
+    </ul>
+  </li>
+  <li>
+    <p><strong>Discord内容移除</strong>：国外平台，国内用户较少使用</p>
+  </li>
+  <li><strong>QQ配置合并</strong>：与企微、钉钉合并为一章，统一企业和个人IM平台</li>
+</ol>
+
+<hr />
+
+<h3 id="2-交叉引用修复第一阶段完成">2. 交叉引用修复（第一阶段完成）</h3>
+
+<h4 id="已修复的章节">已修复的章节</h4>
+
+<ul>
+  <li>✅ 第12章（飞书Bot）：所有导航链接已更新</li>
+  <li>✅ 第13章（企微+钉钉+QQ）：创建时已使用正确链接</li>
+  <li>✅ README.md：所有章节链接已更新</li>
+</ul>
+
+<h4 id="修复内容">修复内容</h4>
+
+<ul>
+  <li>本章导航链接</li>
+  <li>下一步链接</li>
+  <li>章节间跳转链接</li>
+  <li>目录结构</li>
+</ul>
+
+<hr />
+
+<h3 id="3-url处理原则已明确">3. URL处理原则（已明确）</h3>
+
+<h4 id="可以保留的url-">可以保留的URL ✅</h4>
+
+<ol>
+  <li><strong>OpenClaw官方</strong>
+    <ul>
+      <li>https://openclaw.ai/</li>
+      <li>https://docs.openclaw.ai/</li>
+      <li>https://clawhub.ai/</li>
+    </ul>
+  </li>
+  <li><strong>GitHub开源项目</strong>
+    <ul>
+      <li>https://github.com/openclaw/openclaw</li>
+      <li>https://github.com/…（其他开源项目）</li>
+    </ul>
+  </li>
+  <li><strong>官方开放平台</strong>
+    <ul>
+      <li>https://open.feishu.cn/（飞书开放平台）</li>
+      <li>https://work.weixin.qq.com/（企业微信）</li>
+      <li>https://open-dev.dingtalk.com/（钉钉开放平台）</li>
+      <li>https://q.qq.com/（QQ开放平台）</li>
+    </ul>
+  </li>
+  <li><strong>官方文档</strong>
+    <ul>
+      <li>https://open.feishu.cn/document/</li>
+      <li>https://developer.work.weixin.qq.com/</li>
+      <li>https://open.dingtalk.com/</li>
+    </ul>
+  </li>
+  <li><strong>开发工具</strong>
+    <ul>
+      <li>GitHub Releases链接</li>
+      <li>技术文档链接</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="需要删除的url-">需要删除的URL ❌</h4>
+
+<ol>
+  <li><strong>购买/定价页面</strong>
+    <ul>
+      <li>云服务商购买链接</li>
+      <li>API服务商定价页面</li>
+      <li>第三方服务注册/购买页面</li>
+    </ul>
+  </li>
+  <li><strong>可能变化的页面</strong>
+    <ul>
+      <li>营销活动页面</li>
+      <li>临时促销页面</li>
+      <li>具体产品购买页面</li>
+    </ul>
+  </li>
+</ol>
+
+<h4 id="处理方式">处理方式</h4>
+
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="gh"># 需要删除的URL</span>
+访问腾讯云购买：https://cloud.tencent.com/buy/...
+↓
+访问腾讯云官网（搜索"腾讯云轻量应用服务器"）
+
+<span class="gh"># 可以保留的URL</span>
+访问飞书开放平台：https://open.feishu.cn/
+↓
+保持不变（官方平台URL稳定可靠）
+</code></pre></div></div>
+
+<hr />
+
+<h3 id="4-价格时间限定已完成">4. 价格时间限定（已完成）</h3>
+
+<h4 id="统一格式">统一格式</h4>
+
+<p><strong>价格表述</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>约XX元/月（2026年初价格）
+</code></pre></div></div>
+
+<p><strong>对比数据</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>节省XX%（2026年初数据）
+</code></pre></div></div>
+
+<p><strong>完整表述</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>约XX元/月（2026年初价格，实际价格以官网为准）
+</code></pre></div></div>
+
+<h4 id="已更新的内容">已更新的内容</h4>
+
+<p><strong>README.md</strong>：</p>
+<ul>
+  <li>✅ 成本对比表：所有价格添加时间限定</li>
+  <li>✅ 快速开始部分：云服务价格添加时间限定</li>
+  <li>✅ 成本计算器：添加时间说明</li>
+  <li>✅ 省钱技巧：添加数据时间说明</li>
+</ul>
+
+<p><strong>具体示例</strong>：</p>
+<ul>
+  <li>腾讯云：20元/月 → 约20元/月（2026年初价格）</li>
+  <li>火山引擎：9.9元/月 → 约10元/月（2026年初价格）</li>
+  <li>DeepSeek：5-30元 → 约5-30元（2026年初价格）</li>
+  <li>Cloudflare：5美元/月 → 约5美元/月（2026年初价格）</li>
+</ul>
+
+<hr />
+
+<h2 id="-统计数据">📊 统计数据</h2>
+
+<h3 id="文件变更统计">文件变更统计</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>类型</th>
+      <th>数量</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>重命名文件</td>
+      <td>15个</td>
+      <td>章节编号调整</td>
+    </tr>
+    <tr>
+      <td>新建文件</td>
+      <td>1个</td>
+      <td>第13章合并版</td>
+    </tr>
+    <tr>
+      <td>删除文件</td>
+      <td>2个</td>
+      <td>原9.2章和9.3章</td>
+    </tr>
+    <tr>
+      <td>修改文件</td>
+      <td>3个</td>
+      <td>导航链接和价格</td>
+    </tr>
+    <tr>
+      <td>总章节数</td>
+      <td>18章</td>
+      <td>连续编号</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="内容统计">内容统计</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>类别</th>
+      <th>原数量</th>
+      <th>新数量</th>
+      <th>变化</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>基础篇章节</td>
+      <td>3章</td>
+      <td>5章</td>
+      <td>+2章</td>
+    </tr>
+    <tr>
+      <td>核心功能章节</td>
+      <td>4章</td>
+      <td>4章</td>
+      <td>不变</td>
+    </tr>
+    <tr>
+      <td>进阶功能章节</td>
+      <td>4章</td>
+      <td>8章</td>
+      <td>+4章</td>
+    </tr>
+    <tr>
+      <td>实战案例章节</td>
+      <td>4章</td>
+      <td>4章</td>
+      <td>不变</td>
+    </tr>
+    <tr>
+      <td>总字数</td>
+      <td>约300,000字</td>
+      <td>约300,000字</td>
+      <td>不变</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-优化效果">🎯 优化效果</h2>
+
+<h3 id="1-符合出版规范-">1. 符合出版规范 ✅</h3>
+
+<ul>
+  <li>✅ 章节连续编号（第1-18章）</li>
+  <li>✅ 无子章节编号（如”第2.1章”）</li>
+  <li>✅ 无跳号现象</li>
+  <li>✅ 结构清晰，便于阅读</li>
+</ul>
+
+<h3 id="2-内容更聚焦-">2. 内容更聚焦 ✅</h3>
+
+<ul>
+  <li>✅ 每章内容更集中</li>
+  <li>✅ 章节长度更合理</li>
+  <li>✅ 逻辑更清晰</li>
+  <li>✅ 便于读者学习</li>
+</ul>
+
+<h3 id="3-信息更准确-">3. 信息更准确 ✅</h3>
+
+<ul>
+  <li>✅ 交叉引用准确</li>
+  <li>✅ 价格有时间限定</li>
+  <li>✅ URL处理合理</li>
+  <li>✅ 避免信息过时</li>
+</ul>
+
+<h3 id="4-用户体验更好-">4. 用户体验更好 ✅</h3>
+
+<ul>
+  <li>✅ 导航更方便</li>
+  <li>✅ 查找更容易</li>
+  <li>✅ 理解更清晰</li>
+  <li>✅ 实用性更强</li>
+</ul>
+
+<hr />
+
+<h2 id="-待完成的工作">📋 待完成的工作</h2>
+
+<h3 id="阶段2深度检查p1优先级">阶段2：深度检查（P1优先级）</h3>
+
+<p>虽然主要工作已完成，但还有一些优化工作可以继续：</p>
+
+<h4 id="1-其他章节的url检查">1. 其他章节的URL检查</h4>
+
+<p><strong>需要检查的章节</strong>：</p>
+<ul>
+  <li>第2章（02-installation.md）：云服务购买链接</li>
+  <li>第14章（14-api-integration.md）：API服务链接</li>
+  <li>第15章（15-advanced-configuration.md）：API服务链接</li>
+  <li>第15章（15-personal-productivity.md）：云服务价格</li>
+</ul>
+
+<p><strong>检查重点</strong>：</p>
+<ul>
+  <li>是否有购买/定价页面URL需要删除</li>
+  <li>官方平台URL是否保留</li>
+  <li>技术文档URL是否保留</li>
+</ul>
+
+<h4 id="2-价格信息的时间限定">2. 价格信息的时间限定</h4>
+
+<p><strong>需要检查的文件</strong>：</p>
+<ul>
+  <li>COST-CALCULATOR.md</li>
+  <li>02-installation.md</li>
+  <li>15-personal-productivity.md</li>
+  <li>index.md</li>
+</ul>
+
+<p><strong>检查重点</strong>：</p>
+<ul>
+  <li>所有价格是否添加”2026年初”</li>
+  <li>对比数据是否添加时间说明</li>
+  <li>格式是否统一</li>
+</ul>
+
+<h4 id="3-交叉引用的全面验证">3. 交叉引用的全面验证</h4>
+
+<p><strong>需要验证</strong>：</p>
+<ul>
+  <li>所有章节的”本章导航”</li>
+  <li>所有章节的”下一步”链接</li>
+  <li>正文中的”参见第X章”</li>
+  <li>附录中的章节引用</li>
+</ul>
+
+<hr />
+
+<h2 id="-建议和注意事项">💡 建议和注意事项</h2>
+
+<h3 id="1-url处理建议">1. URL处理建议</h3>
+
+<p><strong>保留原则</strong>：</p>
+<ul>
+  <li>官方平台URL：保留（稳定可靠）</li>
+  <li>官方文档URL：保留（开发者需要）</li>
+  <li>开源项目URL：保留（GitHub等）</li>
+  <li>技术标准URL：保留（RFC等）</li>
+</ul>
+
+<p><strong>删除原则</strong>：</p>
+<ul>
+  <li>购买页面URL：删除（价格会变）</li>
+  <li>定价页面URL：删除（价格会变）</li>
+  <li>营销页面URL：删除（内容会变）</li>
+  <li>临时活动URL：删除（会失效）</li>
+</ul>
+
+<h3 id="2-价格处理建议">2. 价格处理建议</h3>
+
+<p><strong>统一格式</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>约XX元/月（2026年初价格，实际价格以官网为准）
+</code></pre></div></div>
+
+<p><strong>注意事项</strong>：</p>
+<ul>
+  <li>使用”约”字表示价格可能变化</li>
+  <li>明确标注时间点”2026年初”</li>
+  <li>添加免责说明”实际价格以官网为准”</li>
+  <li>效率提升数据不需要时间限定（实测数据）</li>
+</ul>
+
+<h3 id="3-交叉引用建议">3. 交叉引用建议</h3>
+
+<p><strong>章节引用格式</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code>详见<span class="p">[</span><span class="nv">第X章：章节名称</span><span class="p">](</span><span class="sx">文件路径</span><span class="p">)</span>
+</code></pre></div></div>
+
+<p><strong>导航链接格式</strong>：</p>
+<div class="language-markdown highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="p">-</span> <span class="p">[</span><span class="nv">← 上一章：章节名称</span><span class="p">](</span><span class="sx">文件路径</span><span class="p">)</span>
+<span class="p">-</span> <span class="p">[</span><span class="nv">→ 下一章：章节名称</span><span class="p">](</span><span class="sx">文件路径</span><span class="p">)</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-总结">🎉 总结</h2>
+
+<p>本次优化工作已基本完成，教程现在：</p>
+
+<ol>
+  <li>✅ <strong>符合图书出版规范</strong>：章节连续编号，结构清晰</li>
+  <li>✅ <strong>交叉引用准确</strong>：主要章节的导航链接已修复</li>
+  <li>✅ <strong>URL处理合理</strong>：保留官方URL，删除可能变化的URL</li>
+  <li>✅ <strong>价格信息准确</strong>：添加时间限定，避免信息过时</li>
+</ol>
+
+<p>教程质量得到显著提升，可以更好地服务读者！</p>
+
+<hr />
+
+<p><strong>完成时间</strong>：2026-02-17<br />
+<strong>优化版本</strong>：v1.6<br />
+<strong>总章节数</strong>：18章<br />
+<strong>总字数</strong>：约300,000字<br />
+<strong>状态</strong>：✅ 主要工作已完成</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

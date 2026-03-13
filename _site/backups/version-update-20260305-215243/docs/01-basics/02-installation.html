@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>第2章：快速安装 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>第2章：快速安装 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="第2章：快速安装" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/01-basics/02-installation.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/01-basics/02-installation.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="第2章：快速安装" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"第2章：快速安装","url":"https://openclaw.indev.cn/backups/version-update-20260305-215243/docs/01-basics/02-installation.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <p>本章介绍 OpenClaw 的三种主要安装方式，并说明如何配置 AI 模型。读者可根据自身设备条件和使用场景选择合适的部署方案。</p>
+
+<hr />
+
+<h2 id="本章导航">本章导航</h2>
+
+<ul>
+  <li><a href="#前提条件与推荐配置">前提条件与推荐配置</a></li>
+  <li><a href="#21-mac本地部署推荐">Mac本地部署（推荐）</a></li>
+  <li><a href="#22-云端一键部署">云端一键部署</a></li>
+  <li><a href="#23-国内一键安装快速版">国内一键安装（快速版）</a></li>
+  <li><a href="#24-快速api配置">快速API配置</a></li>
+  <li><a href="#25-常见问题">常见问题</a></li>
+</ul>
+
+<p>其他章节：进阶部署见第3章，维护升级见第4章。</p>
+
+<hr />
+
+<h2 id="前提条件与推荐配置">前提条件与推荐配置</h2>
+
+<p>本节说明运行 OpenClaw 所需的基本条件，以及在操作系统、即时通讯工具和部署方式方面的推荐选项。根据以下推荐配置，选择最适合当前使用场景的组合。</p>
+
+<h3 id="推荐配置">推荐配置</h3>
+
+<p><strong>操作系统</strong>：</p>
+
+<ul>
+  <li><strong>Mac（强烈推荐）</strong>：原生支持最完善，可操作日历、备忘录、截图等系统功能</li>
+  <li>Windows：完全可用，但部分系统集成功能受限</li>
+  <li>Linux：适合开发者，配置灵活</li>
+</ul>
+
+<p><strong>IM工具选择</strong>：</p>
+
+<ul>
+  <li><strong>国外用户</strong>：推荐 <strong>Telegram</strong>（适配度最好，功能最完整）</li>
+  <li><strong>国内用户</strong>：推荐 <strong>飞书</strong>（现代化、开发友好、功能丰富）</li>
+  <li>备选：企业微信、钉钉、QQ</li>
+</ul>
+
+<p><strong>部署方式</strong>：</p>
+
+<ul>
+  <li><strong>有Mac电脑</strong>：推荐本地部署（体验最好，功能最全）</li>
+  <li><strong>无Mac或想24小时运行</strong>：推荐云端部署（成本低，稳定可靠）</li>
+</ul>
+
+<h4 id="mac推荐理由">Mac推荐理由</h4>
+
+<p>OpenClaw 在 Mac 上的体验是所有平台中最好的。这种优势源于 Mac 系统本身的设计理念与 OpenClaw 的使用场景高度契合，从系统集成的深度到用户体验的细节，Mac 平台为 OpenClaw 提供了最理想的运行环境。</p>
+
+<p>在系统集成方面，Mac 提供了丰富的系统级 API，使 OpenClaw 能够深度融入操作系统。以日历管理为例，OpenClaw 不仅可以读取和创建日历事件，还支持设置提醒、添加参与者、设置重复规则等高级功能；备忘录操作除了基本的创建和搜索，还能自动分类、添加标签、插入图片和附件；提醒事项可以设置基于时间或地理位置的提醒，并与 iPhone、iPad 完全同步。这种深度集成让 OpenClaw 不再是独立的应用，而是成为 Mac 系统的有机组成部分。</p>
+
+<p>文件系统的访问能力同样体现了 Mac 的优势。得益于 Mac 合理的文件系统设计，OpenClaw 可以高效地搜索、读取和整理本地文件。此外，Mac 的截图工具支持全屏截图、窗口截图、区域截图等多种模式，截图后可以直接进行标注、裁剪和分享，整个流程非常流畅。</p>
+
+<p>跨设备协同能力则将 Mac 的优势进一步放大。通过 iCloud，在 Mac 上创建的备忘录、日历事件、提醒事项都会自动同步到其他 Apple 设备，在 Mac 上开始的工作可以在 iPhone 上继续完成，实现无缝衔接。</p>
+
+<p>对于开发者而言，Mac 的 Unix 基础让开发环境配置更加自然，相比 Windows 需要安装 WSL2 才能获得类似体验，Mac 安装 Node.js、配置环境变量、运行命令行工具都非常直接。搭载 M 系列芯片的 Mac 运行 OpenClaw 几乎感觉不到性能损耗，稳定可靠的运行环境让用户可以专注于工作本身。</p>
+
+<p>在隐私和安全方面，所有数据存储在本地，不会上传到云端，所有应用访问系统功能也需要用户明确授权，适合处理敏感信息的用户。</p>
+
+<h4 id="飞书推荐理由">飞书推荐理由</h4>
+
+<p>飞书是字节跳动推出的企业协作平台，在 OpenClaw 支持的所有国内平台中，飞书的整体体验最为出色。这一优势体现在用户体验、开发者友好度、功能完整性和服务稳定性四个维度。</p>
+
+<p>在用户体验方面，飞书采用现代化设计理念，界面简洁美观，操作流畅自然，与消费级产品的质感接近，学习成本极低。飞书支持 Windows、Mac、Linux、iOS、Android、Web 等全平台，数据实时同步，在任何设备上都能无缝切换，不存在消息延迟或遗漏的问题。</p>
+
+<p>在开发者友好度方面，飞书提供了完整的 API 文档，接口设计规范，错误提示清晰，并支持 WebSocket 长连接推送，消息实时性好。开发者工具和调试界面完善，问题排查方便，有活跃的社区可供交流。这些特性从工程角度保证了 OpenClaw 与飞书集成的稳定性。</p>
+
+<p>在功能方面，飞书支持 Markdown 格式、代码高亮、表格、引用等富文本展示，可以在对话中直接创建和编辑文档、表格、思维导图，还支持卡片消息、按钮交互、表单收集等高级机器人能力，使 OpenClaw 的回复内容更加结构化和易读。</p>
+
+<p>在稳定性和成本方面，飞书基于字节跳动的技术积累，消息推送稳定，服务可用性高，数据加密传输。个人用户使用免费版即可满足日常需求，无广告，对消息数量和文件大小也没有严格限制。综合以上优势，飞书是国内用户接入 OpenClaw 的首选平台。</p>
+
+<h4 id="telegram推荐理由">Telegram推荐理由</h4>
+
+<p>Telegram 是全球最受欢迎的即时通讯工具之一，在 OpenClaw 支持的所有平台中，Telegram 的 Bot 适配度是最好的。这一结论源于 Telegram 从设计之初就将 Bot 作为核心功能，并为此提供了业界最完善的 API 支持。</p>
+
+<p>在技术能力方面，Telegram 基于 MTProto 协议，消息推送速度极快，几乎没有延迟。Bot API 功能丰富且文档详细，支持内联模式（可在任意聊天中调用 Bot，无需切换对话）、自定义键盘按钮、Webhook 推送等高级特性。对单文件最高支持 2GB 的传输，消息数量也无上限，完全免费，在处理文件传输类任务时具有明显优势。</p>
+
+<p>在用户体验方面，Telegram 界面简洁现代，支持全球所有主流平台，数据云端同步，全局搜索功能强大，可以快速定位历史消息和文件。在隐私安全方面，Secret Chat 模式支持端到端加密，客户端代码开源，支持消息自动销毁，无任何广告。</p>
+
+<p>在全球化使用场景方面，Telegram 全球用户超过十亿，社区活跃，多语言支持完善，在全球大部分地区均可正常使用，非常适合需要与海外用户或团队协作的场景。</p>
+
+<hr />
+
+<h2 id="21-mac本地部署">2.1 Mac本地部署</h2>
+
+<p>Mac 本地部署是 OpenClaw 体验最完整的安装方式，适合拥有 Mac 电脑且希望深度使用系统集成功能（日历、备忘录、文件管理等）的用户。本节将逐步说明从环境检查到启动验证的完整安装流程。</p>
+
+<h3 id="211-为什么选择mac本地部署">2.1.1 为什么选择Mac本地部署</h3>
+
+<p>Mac 本地部署与云端部署的根本差异在于：本地部署可以直接调用 macOS 的系统级 API，而云端部署只能通过网络接口访问有限功能。这种区别决定了 Mac 本地部署的不可替代性。</p>
+
+<p>在系统集成方面，Mac 本地部署支持直接读取和创建日历事件（含提醒、参与者、重复规则）、创建和搜索备忘录（含自动分类、标签、附件）、设置提醒事项（支持时间和地理位置触发）、搜索和整理本地文件、调用系统截图工具，以及通过 iCloud 与 iPhone、iPad 自动同步。这些能力在云端部署模式下无法实现。</p>
+
+<p>在性能方面，本地运行无网络延迟，响应速度以毫秒计。在隐私方面，所有对话记录和文件均存储在本地，不经过任何中间服务器。在成本方面，一次安装即可永久使用，无需支付服务器月租费用，仅需承担 AI 模型的 API 调用费用（通常每月 10～50 元）。</p>
+
+<p>Mac 本地部署适合以下人群：拥有 MacBook 或 iMac 的用户、注重隐私和数据安全的用户、需要系统集成功能（日历、备忘录等）的用户、开发者和技术爱好者，以及需要处理敏感信息的专业人士。</p>
+
+<h3 id="212-系统要求">2.1.2 系统要求</h3>
+
+<p>在开始安装前，请确认当前设备满足以下要求，见表2-1。</p>
+
+<p>表2-1  Mac本地部署系统要求</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>项目</th>
+      <th>最低要求</th>
+      <th>推荐配置</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>操作系统</td>
+      <td>macOS 12 Monterey</td>
+      <td>macOS 14 Sonoma 或 macOS 15 Sequoia</td>
+    </tr>
+    <tr>
+      <td>CPU</td>
+      <td>Intel i5 或 M系列芯片</td>
+      <td>M2 及以上</td>
+    </tr>
+    <tr>
+      <td>内存</td>
+      <td>8GB</td>
+      <td>16GB</td>
+    </tr>
+    <tr>
+      <td>硬盘</td>
+      <td>10GB 空闲空间</td>
+      <td>20GB 空闲空间</td>
+    </tr>
+    <tr>
+      <td>Node.js</td>
+      <td>22.0.0+（安装脚本会自动处理）</td>
+      <td>最新 LTS 版本</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="213-安装步骤">2.1.3 安装步骤</h3>
+
+<h4 id="第一步打开终端">第一步：打开终端</h4>
+
+<p>按 <code class="language-plaintext highlighter-rouge">Command + 空格</code> 打开 Spotlight，输入 <code class="language-plaintext highlighter-rouge">Terminal</code> 或”终端”，按回车打开终端应用。如图2-1所示。</p>
+
+<p>图2-1  通过 Spotlight 搜索打开终端</p>
+
+<h4 id="第二步安装openclaw">第二步：安装OpenClaw</h4>
+
+<p>在终端中执行以下安装脚本，安装程序将自动检测系统环境、安装 Node.js（如未安装）、下载 OpenClaw 并配置环境变量。命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | bash
+</code></pre></div></div>
+
+<p>执行上述命令后，终端将显示安装进度，整个过程大约需要 2～5 分钟。安装完成后，终端会输出成功提示，此时可以进入下一步验证。</p>
+
+<h4 id="第三步验证安装">第三步：验证安装</h4>
+
+<p>安装完成后，执行以下命令验证版本号是否正常输出。命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw <span class="nt">--version</span>
+</code></pre></div></div>
+
+<p>如果终端显示版本号（如 <code class="language-plaintext highlighter-rouge">2026.2.9</code>），说明安装成功，可以继续进行初始化配置。如果未显示版本号或提示命令未找到，请参考 2.5 节的常见问题排查。</p>
+
+<h4 id="第四步初始化配置">第四步：初始化配置</h4>
+
+<p>运行配置向导，按照交互提示逐步完成配置。命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw onboard
+</code></pre></div></div>
+
+<p>配置向导共分为以下几个步骤：</p>
+
+<p><strong>步骤1：接受风险提示</strong></p>
+
+<p>选择 <code class="language-plaintext highlighter-rouge">Yes</code> 继续。如图2-2所示。</p>
+
+<p>图2-2  安装向导——接受风险提示</p>
+
+<p><strong>步骤2：选择启动模式</strong></p>
+
+<p>推荐选择 <code class="language-plaintext highlighter-rouge">QuickStart</code> 快速启动模式，该模式适合初次安装，配置项较少。如图2-3所示。</p>
+
+<p>图2-3  安装向导——选择 QuickStart 快速启动模式</p>
+
+<p><strong>步骤3：选择AI模型</strong></p>
+
+<p>选择 AI 模型供应商，支持国内外主流模型。如图2-4所示。</p>
+
+<p>图2-4  安装向导——选择 AI 模型供应商</p>
+
+<p>国内推荐的三个模型如下：</p>
+
+<ul>
+  <li><strong>Kimi（Moonshot AI）</strong>：长文本专家，支持 200 万字上下文</li>
+  <li><strong>DeepSeek</strong>：性价比之王，推理能力强</li>
+  <li><strong>智谱GLM</strong>：中文理解好，支持多模态</li>
+</ul>
+
+<p>各模型的 API Key 获取方式见 2.4 节。</p>
+
+<p><strong>步骤4：输入API Key</strong></p>
+
+<p>根据所选模型，输入对应的 API Key。API Key 的获取方式参见 2.4 节。</p>
+
+<p><strong>步骤5：选择聊天工具</strong></p>
+
+<p>如需接入飞书或 Telegram，在此步骤选择对应选项；如暂不接入，选择 <code class="language-plaintext highlighter-rouge">None</code>，后续可通过配置文件单独添加。如图2-5所示。</p>
+
+<p>图2-5  安装向导——选择聊天平台</p>
+
+<p><strong>步骤6：Gateway端口设置</strong></p>
+
+<p>默认端口 <code class="language-plaintext highlighter-rouge">18789</code> 适用于大多数场景，直接回车确认即可。如图2-6所示。</p>
+
+<p>图2-6  安装向导——Gateway 端口配置（默认18789）</p>
+
+<p><strong>步骤7：选择技能包</strong></p>
+
+<p>使用空格键勾选需要的技能包，也可以直接跳过，后续在第3章进行补充安装。如图2-7所示。</p>
+
+<p>图2-7  安装向导——选择需要安装的技能包</p>
+
+<p><strong>步骤8：API Key配置</strong></p>
+
+<p>此步骤用于配置额外服务的 API Key，暂不需要的可以选择 <code class="language-plaintext highlighter-rouge">no</code> 跳过。如图2-8所示。</p>
+
+<p>图2-8  安装向导——配置 AI 模型 API 密钥</p>
+
+<p><strong>步骤9：启用Hooks</strong></p>
+
+<p>推荐启用内容引导、日志和会话记录这三个钩子功能，它们有助于提升对话质量和问题排查效率。如图2-9所示。</p>
+
+<p>图2-9  安装向导——启用自动化钩子功能</p>
+
+<p><strong>步骤10：完成配置</strong></p>
+
+<p>配置完成后，向导会自动启动 Gateway 服务并打开 Web UI，访问地址为 <code class="language-plaintext highlighter-rouge">http://127.0.0.1:18789/chat</code>。至此，初始化配置完成，可以通过浏览器直接与 OpenClaw 进行对话。</p>
+
+<h4 id="第五步验证服务状态">第五步：验证服务状态</h4>
+
+<p>执行以下命令检查 Gateway 运行状态。命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查Gateway状态</span>
+openclaw channels status
+
+<span class="c"># 应该显示：</span>
+<span class="c"># Gateway reachable.</span>
+</code></pre></div></div>
+
+<p>如果终端输出 <code class="language-plaintext highlighter-rouge">Gateway reachable.</code>，说明服务运行正常，安装全部完成。</p>
+
+<hr />
+
+<h3 id="214-日常使用">2.1.4 日常使用</h3>
+
+<p>完成安装后，日常使用只需管理 Gateway 服务的启动与停止。以下是常用命令。命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 启动Gateway服务</span>
+openclaw gateway start
+
+<span class="c"># 设置开机自启（推荐）</span>
+openclaw gateway <span class="nb">enable</span>
+
+<span class="c"># 停止服务</span>
+openclaw gateway stop
+</code></pre></div></div>
+
+<p>启动服务后，打开浏览器访问 <code class="language-plaintext highlighter-rouge">http://127.0.0.1:18789/chat</code> 即可进入 Web UI 对话界面。</p>
+
+<hr />
+
+<h3 id="215-接入飞书">2.1.5 接入飞书</h3>
+
+<p>完成 Mac 本地部署之后，强烈建议将 OpenClaw 接入飞书，以获得更好的移动端使用体验。</p>
+
+<p>单纯依赖 Web UI 使用 OpenClaw，只能在打开浏览器的情况下进行对话，无法在手机上随时发起请求，也无法接收 OpenClaw 主动推送的消息。接入飞书后，可以在手机、平板、电脑上通过飞书 App 随时与 OpenClaw 对话，支持语音消息、文件发送和富文本回复，OpenClaw 会以 Markdown 格式返回内容，包含代码高亮和表格展示。接入飞书后，OpenClaw 真正实现了”随时随地可用”，对于需要在移动场景中使用 AI 助手的用户来说，这一步骤值得优先完成。</p>
+
+<p>具体接入步骤请参考第12章。配置完成后，即可在飞书中向 OpenClaw 发送文本、图片和文件，并收到结构化的 AI 回复。</p>
+
+<hr />
+
+<h3 id="216-常见问题">2.1.6 常见问题</h3>
+
+<p><strong>Q1：安装时提示权限不足？</strong></p>
+
+<p>命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用sudo安装</span>
+curl <span class="nt">-fsSL</span> https://openclaw.ai/install.sh | <span class="nb">sudo </span>bash
+</code></pre></div></div>
+
+<p><strong>Q2：如何更新OpenClaw？</strong></p>
+
+<p>命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw update
+</code></pre></div></div>
+
+<p><strong>Q3：如何卸载？</strong></p>
+
+<p>命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code>openclaw uninstall
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="22-云端一键部署">2.2 云端一键部署</h2>
+
+<p>了解了 Mac 本地部署之后，对于没有 Mac 电脑或需要 OpenClaw 24 小时不间断运行的用户，云端部署是另一个理想选择。云端方案的最大特点是”永远在线”，无论本地电脑是否开机，OpenClaw 都在云端持续运行，随时响应请求。本节将介绍腾讯云 Lighthouse 和火山引擎两种主流云端部署方案。</p>
+
+<p>注意：云端部署适合以下场景：无 Mac 电脑（Windows 或 Linux 用户）、需要 24 小时运行（定时任务、监控告警等）、多设备访问、团队协作、移动办公。</p>
+
+<h3 id="221-为什么选择云端部署">2.2.1 为什么选择云端部署</h3>
+
+<p>云端部署与 Mac 本地部署的核心差异在于运行位置不同。本地部署依赖用户的 Mac 电脑持续开机，而云端部署运行在云服务商的数据中心，具备更高的可用性和可靠性。</p>
+
+<p>在便捷性方面，使用腾讯云、火山引擎等平台，点几下鼠标即可完成服务器创建，运行一条命令即可启动 OpenClaw，不需要手动安装 Node.js 或配置环境变量。在成本方面，腾讯云 Lighthouse 约 20 元/月（99 元/年），火山引擎约 9.9 元/月（58 元/年），新用户通常还有额外优惠活动。</p>
+
+<p>在可访问性方面，通过飞书、企业微信、QQ 等工具，可以在手机上随时访问云端 OpenClaw，公司电脑、家里电脑和手机均可使用同一实例，选择国内云服务器则无需代理，访问速度快。在稳定性方面，云服务器由专业运维团队维护，不受本地电脑关机或断网影响，可配置自动备份，数据更安全。</p>
+
+<h3 id="222-方案对比">2.2.2 方案对比</h3>
+
+<p>不同云平台各有侧重，可根据使用场景选择，见表2-2。</p>
+
+<p>表2-2  云端部署方案对比</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>方案</th>
+      <th>价格</th>
+      <th>带宽</th>
+      <th>推荐场景</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>腾讯云Lighthouse</td>
+      <td>20元/月，99元/年</td>
+      <td>20M</td>
+      <td>QQ、企微用户</td>
+    </tr>
+    <tr>
+      <td>火山引擎</td>
+      <td>9.9元/月，58元/年</td>
+      <td>5M</td>
+      <td>飞书用户</td>
+    </tr>
+    <tr>
+      <td>百度智能云</td>
+      <td>0.01元/月（首月）</td>
+      <td>-</td>
+      <td>试用体验</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>腾讯云 Lighthouse 带宽更大，适合文件传输频繁或并发用户较多的场景；火山引擎价格更低，适合飞书用户日常对话使用；百度智能云首月费用极低，适合不确定是否长期使用、希望先试用的用户。</p>
+
+<h3 id="223-腾讯云lighthouse部署">2.2.3 腾讯云Lighthouse部署</h3>
+
+<p>本节介绍使用腾讯云轻量应用服务器（Lighthouse）部署 OpenClaw 的完整流程，共分四个步骤。整个过程约需 15～20 分钟，适合没有服务器使用经验的用户。</p>
+
+<h4 id="第一步购买服务器">第一步：购买服务器</h4>
+
+<p>在搜索引擎中搜索”腾讯云轻量应用服务器”，进入官方购买页面。腾讯云经常有新用户优惠活动，建议先查看最新活动页面，再决定购买套餐。如图2-10所示。</p>
+
+<p>图2-10  腾讯云 Lighthouse 控制台</p>
+
+<p>在配置选择页面，按以下参数填写：</p>
+
+<ul>
+  <li><strong>配置</strong>：2核2G（满足 OpenClaw 日常运行需求）</li>
+  <li><strong>带宽</strong>：20M（支持多用户并发访问）</li>
+  <li><strong>地域</strong>：建议选择<strong>硅谷</strong>，访问国际 AI 模型 API 时延迟更低</li>
+  <li><strong>价格</strong>：约 20 元/月 或 99 元/年</li>
+</ul>
+
+<p>点击”立即购买”，完成支付后等待服务器创建，通常在 1～3 分钟内完成。服务器创建完毕后，在控制台点击头像，进入”站内信”页面，记录公网 IP、用户名和登录密码，后续步骤需要用到这些信息。</p>
+
+<h4 id="第二步连接服务器">第二步：连接服务器</h4>
+
+<p>服务器就绪后，需要通过 SSH 远程登录进行后续配置。有两种连接方式可选。</p>
+
+<p><strong>方式一：使用SSH客户端（推荐）</strong></p>
+
+<p>下载 Termius 或 FinalShell 等 SSH 客户端，新建连接时填入以下信息：地址为服务器公网 IP，端口为 22，用户名为 <code class="language-plaintext highlighter-rouge">lighthouse</code>，密码为购买时设置的密码。连接成功后，会进入服务器的命令行终端，此时可以开始执行后续命令。</p>
+
+<p><strong>方式二：使用网页终端</strong></p>
+
+<p>如果不想安装额外软件，也可以在腾讯云控制台的服务器列表页面，直接点击”登录”按钮，通过浏览器打开网页终端，效果与 SSH 客户端相同，适合临时操作。</p>
+
+<h4 id="第三步配置大模型">第三步：配置大模型</h4>
+
+<p>成功登录服务器后，进入 OpenClaw 控制面板的”应用管理”标签，按以下步骤完成模型配置。如图2-11所示。</p>
+
+<p>图2-11  选择 AI 模型供应商</p>
+
+<p>推荐选择 <strong>Kimi k2.5</strong> 作为初始模型，该模型长文本处理能力强，适合日常使用。选定模型后，将对应的 API Key 填入配置项（API Key 获取方式见 2.4 节），点击保存。保存后，OpenClaw 即可调用所选模型进行对话。</p>
+
+<h4 id="第四步测试连接">第四步：测试连接</h4>
+
+<p>配置完成后，在浏览器地址栏输入 <code class="language-plaintext highlighter-rouge">http://服务器公网IP:18789/?token=xxx</code>（token 值在配置文件中可查），进入 Web UI 界面。发送测试消息”你好，能听到我说话吗？”，如果收到 AI 回复，说明部署成功。如图2-12所示。</p>
+
+<p>图2-12  发送测试消息验证部署结果</p>
+
+<p>如果无法访问，请检查腾讯云控制台的安全组规则，确认 18789 端口已对外开放。</p>
+
+<h3 id="224-火山引擎部署">2.2.4 火山引擎部署</h3>
+
+<p>了解了腾讯云 Lighthouse 的部署流程之后，本节介绍火山引擎的部署方案。火山引擎是字节跳动旗下的云计算平台，与飞书同属一个生态，因此对飞书用户具有额外的兼容优势，同时价格也更为低廉。</p>
+
+<p><strong>与腾讯云的差异对比</strong>：</p>
+
+<p>火山引擎的套餐价格约为 9.9 元/月（58 元/年），低于腾讯云同规格套餐，但默认带宽仅为 5M，适合以文字对话为主、文件传输需求较少的场景。对于飞书用户而言，火山引擎的服务器与飞书消息推送服务同处字节跳动网络环境，消息延迟更低，连接更稳定。腾讯云则带宽更大，更适合需要频繁传输文件或多用户并发使用的场景。</p>
+
+<p><strong>部署步骤</strong>：</p>
+
+<p>在搜索引擎中搜索”火山引擎云服务器”，进入官方购买页面。火山引擎针对新用户通常有折扣活动，实际价格以购买时页面展示为准。选择配置时，推荐 2 核 2G、5M 带宽规格，地域建议选择北京或上海，以便与国内飞书消息服务保持低延迟连接。</p>
+
+<p><strong>注意事项</strong>：</p>
+
+<ol>
+  <li>购买后同样需要在控制台记录公网 IP 和登录凭据。</li>
+  <li>部署流程与腾讯云 Lighthouse 基本一致，区别仅在于控制台界面布局不同，安全组配置入口名称也略有差异（火山引擎称为”安全组规则”）。</li>
+  <li>火山引擎的 5M 带宽在高并发场景下可能出现速率限制，如果使用人数较多，建议升级带宽套餐或改用腾讯云方案。</li>
+</ol>
+
+<p>如需了解更多云端部署细节（包括 Docker 部署和 Cloudflare 配置），请参考第3章。</p>
+
+<h3 id="225-官方视频教程">2.2.5 官方视频教程</h3>
+
+<p>腾讯云提供了配套的视频教程，可在搜索引擎或视频平台中按以下关键词检索：</p>
+
+<ol>
+  <li><strong>云上OpenClaw一键部署并接入企微和QQ</strong>：搜索”腾讯云开发者 OpenClaw”，时长约 10 分钟</li>
+  <li><strong>云上OpenClaw一键部署并接入飞书和钉钉</strong>：搜索”腾讯云开发者 OpenClaw 飞书”，时长约 10 分钟</li>
+</ol>
+
+<hr />
+
+<h2 id="23-国内一键安装">2.3 国内一键安装</h2>
+
+<p>对于国内用户，OpenClaw 提供了专门优化的安装方案。使用国内镜像源，下载速度更快，默认配置了国产 AI 模型，适合不熟悉命令行操作、希望快速完成部署的用户。本节介绍该方案的安装步骤与验证方法。</p>
+
+<p>注意：国内一键安装方案适合网络环境受限的用户，使用国内镜像源，无需代理即可完成安装。</p>
+
+<h3 id="231-为什么选择国内版">2.3.1 为什么选择国内版</h3>
+
+<p>国内版是专门为国内用户优化的安装方案，在速度、本地化、配置简化和成本四个方面具有明显优势。</p>
+
+<p>在速度方面，使用阿里云、腾讯云等国内镜像源，下载速度比直连国际源快 10 倍以上，整个安装过程通常在 1～2 分钟内完成，不会出现下载中断或连接超时的问题，也无需配置代理。</p>
+
+<p>在本地化方面，所有提示和错误信息均为中文，配套中文文档和教程，有活跃的中文用户社区，默认配置符合国内用户的使用习惯。</p>
+
+<p>在配置方面，一条命令完成所有配置，安装程序自动检测系统环境并智能安装依赖，提供常用配置模板开箱即用。</p>
+
+<p>在成本方面，默认配置 Kimi、DeepSeek 等国产模型，价格比国际模型更低，部分模型还提供免费试用额度，可先体验后决定是否继续使用。</p>
+
+<p>如图2-13所示为国内版安装界面。</p>
+
+<p>图2-13  国内版安装界面</p>
+
+<h3 id="232-前置要求">2.3.2 前置要求</h3>
+
+<ul>
+  <li>Node.js 22.0.0+（必需）</li>
+  <li>macOS、Linux 或 Windows（需 WSL2）</li>
+</ul>
+
+<h3 id="233-快速安装">2.3.3 快速安装</h3>
+
+<p><strong>macOS/Linux</strong>，命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 使用国内官方安装脚本</span>
+curl <span class="nt">-fsSL</span> https://clawd.org.cn/install.sh | bash
+</code></pre></div></div>
+
+<p><strong>Windows（WSL2推荐）</strong>，命令如下：</p>
+
+<div class="language-powershell highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 第一步：安装WSL2</span><span class="w">
+</span><span class="n">wsl</span><span class="w"> </span><span class="nt">--install</span><span class="w">
+
+</span><span class="c"># 第二步：重启电脑</span><span class="w">
+
+</span><span class="c"># 第三步：在WSL2中运行安装脚本</span><span class="w">
+</span><span class="n">curl</span><span class="w"> </span><span class="nt">-fsSL</span><span class="w"> </span><span class="nx">https://clawd.org.cn/install.sh</span><span class="w"> </span><span class="o">|</span><span class="w"> </span><span class="n">bash</span><span class="w">
+</span></code></pre></div></div>
+
+<p>执行安装脚本后，终端将显示安装进度，整个过程约需 1～2 分钟。安装完成后，终端会提示安装成功，此时可以运行配置向导。</p>
+
+<h3 id="234-运行配置向导">2.3.4 运行配置向导</h3>
+
+<p>命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行入门向导</span>
+openclaw-cn onboard <span class="nt">--install-daemon</span>
+</code></pre></div></div>
+
+<p>配置向导会引导完成以下配置项：</p>
+
+<ul>
+  <li>选择网关模式</li>
+  <li>配置 AI 模型</li>
+  <li>配置聊天平台（可选）</li>
+  <li>安装后台守护服务</li>
+</ul>
+
+<h3 id="235-启动与验证">2.3.5 启动与验证</h3>
+
+<p>命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查Gateway状态</span>
+openclaw-cn gateway status
+
+<span class="c"># 健康检查</span>
+openclaw-cn health
+
+<span class="c"># 快速状态查看</span>
+openclaw-cn status
+</code></pre></div></div>
+
+<p>上述命令均正常输出后，在浏览器中访问 <code class="language-plaintext highlighter-rouge">http://127.0.0.1:18789/</code> 进入 Dashboard，即可开始使用。</p>
+
+<hr />
+
+<h2 id="24-快速api配置">2.4 快速API配置</h2>
+
+<p>完成 OpenClaw 的安装后，下一步是配置 AI 模型。本节只介绍最推荐的两个模型，帮助用户快速完成配置并开始使用。如需了解更多模型选项（GLM-4、通义千问、文心一言等），请参考第4章或附录K。</p>
+
+<p>注意：本节仅介绍 Kimi 和 DeepSeek 两个最常用的模型配置。详细 API 配置参见第4章。</p>
+
+<h3 id="241-kimimoonshot-ai">2.4.1 Kimi（Moonshot AI）</h3>
+
+<p>Kimi 是 Moonshot AI 推出的大语言模型，支持最长 200 万字的上下文窗口，是处理长文档、大型代码库和复杂知识库任务的首选模型。中文理解能力强，套餐价格合理，适合日常使用。</p>
+
+<p><strong>特点</strong>：</p>
+
+<ul>
+  <li>超长上下文：支持 200 万字</li>
+  <li>长文档处理能力突出</li>
+  <li>中文理解好</li>
+  <li>套餐价格合理</li>
+</ul>
+
+<p><strong>配置步骤</strong>：</p>
+
+<ol>
+  <li><strong>获取API Key</strong>：在搜索引擎中搜索”Kimi 开放平台”，进入平台控制台，购买套餐（推荐 Allegretto 套餐，适合日常使用），然后创建 API Key 并复制保存。注意：API Key 只显示一次，需立即保存至安全位置。如图2-14所示。</li>
+</ol>
+
+<p>图2-14  创建 Kimi API Key</p>
+
+<ol>
+  <li><strong>配置到OpenClaw</strong>，命令如下：</li>
+</ol>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行配置向导</span>
+openclaw onboard
+
+<span class="c"># 选择：</span>
+<span class="c"># 1. QuickStart</span>
+<span class="c"># 2. 模型供应商：Moonshot AI</span>
+<span class="c"># 3. 粘贴API Key</span>
+<span class="c"># 4. 选择模型：kimi-code/kimi-for-codi</span>
+</code></pre></div></div>
+
+<p><strong>成本估算</strong>：</p>
+
+<ul>
+  <li>轻度使用：10～20 元/月</li>
+  <li>中度使用：30～50 元/月</li>
+</ul>
+
+<hr />
+
+<h3 id="242-deepseek深度求索">2.4.2 DeepSeek（深度求索）</h3>
+
+<p>DeepSeek 是目前价格最低的高性能大语言模型之一，推理能力强，编程能力出色，非常适合需要频繁使用 AI 辅助编程或处理逻辑推理任务的用户。</p>
+
+<p><strong>特点</strong>：</p>
+
+<ul>
+  <li>价格极低：输入 0.001 元/千 tokens</li>
+  <li>推理能力强</li>
+  <li>编程能力出色</li>
+</ul>
+
+<p><strong>配置步骤</strong>：</p>
+
+<ol>
+  <li><strong>注册并充值</strong>：在搜索引擎中搜索”DeepSeek API”，进入 DeepSeek 开放平台，完成注册。</li>
+</ol>
+
+<p>注意：DeepSeek 平台必须充值才能使用 API，建议先充值 10 元进行试用。如图2-15所示。</p>
+
+<p>图2-15  DeepSeek 充值页面</p>
+
+<ol>
+  <li><strong>创建API Key</strong>：进入”API keys”页面，点击”创建 API key”，复制并保存。注意：API Key 只显示一次，需立即保存至安全位置。如图2-16所示。</li>
+</ol>
+
+<p>图2-16  创建 DeepSeek API Key</p>
+
+<ol>
+  <li><strong>配置到OpenClaw</strong>，命令如下：</li>
+</ol>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 运行配置向导</span>
+openclaw onboard
+
+<span class="c"># 选择：</span>
+<span class="c"># 1. QuickStart</span>
+<span class="c"># 2. 模型供应商：DeepSeek</span>
+<span class="c"># 3. 粘贴API Key</span>
+<span class="c"># 4. 选择模型：deepseek-chat</span>
+</code></pre></div></div>
+
+<p><strong>成本估算</strong>：</p>
+
+<ul>
+  <li>日常使用：5～10 元/月</li>
+  <li>中度使用：10～30 元/月</li>
+</ul>
+
+<hr />
+
+<h3 id="243-其他模型">2.4.3 其他模型</h3>
+
+<p>更多模型配置（GLM-4、通义千问、文心一言等）请参考第4章或附录K。</p>
+
+<hr />
+
+<h2 id="25-常见问题">2.5 常见问题</h2>
+
+<p>安装和配置过程中可能遇到以下问题。本节整理了最常见的故障现象和对应的排查方法，帮助快速定位和解决问题。</p>
+
+<h3 id="安装问题">安装问题</h3>
+
+<p><strong>Q1：Node.js版本不符合要求</strong></p>
+
+<p>命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 检查当前版本</span>
+node <span class="nt">--version</span>
+
+<span class="c"># 如果低于22，升级到22</span>
+nvm <span class="nb">install </span>22
+nvm use 22
+</code></pre></div></div>
+
+<p><strong>Q2：权限错误</strong></p>
+
+<p>命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># macOS/Linux</span>
+<span class="nb">sudo chown</span> <span class="nt">-R</span> <span class="nv">$USER</span> ~/.openclaw
+</code></pre></div></div>
+
+<p><strong>Q3：网络连接失败</strong></p>
+
+<ul>
+  <li>检查网络连接是否正常</li>
+  <li>尝试配置代理后重试</li>
+  <li>或改用 2.3 节的国内一键安装方案</li>
+</ul>
+
+<h3 id="api配置问题">API配置问题</h3>
+
+<p><strong>Q1：API Key无效</strong></p>
+
+<ul>
+  <li>检查是否完整复制（包含 sk- 前缀）</li>
+  <li>检查是否包含多余空格</li>
+  <li>检查账户余额是否充足</li>
+</ul>
+
+<p><strong>Q2：模型不可用</strong></p>
+
+<ul>
+  <li>检查模型 ID 是否正确</li>
+  <li>检查 API 服务是否正常（访问对应平台的状态页面）</li>
+  <li>尝试切换其他模型</li>
+</ul>
+
+<p><strong>Q3：Token消耗过快</strong></p>
+
+<ul>
+  <li>改用 DeepSeek 等更低价格的模型</li>
+  <li>优化提示词，减少不必要的上下文</li>
+  <li>定期清理会话历史</li>
+</ul>
+
+<h3 id="gateway问题">Gateway问题</h3>
+
+<p><strong>Q1：Gateway无法启动</strong></p>
+
+<p>命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看日志</span>
+<span class="nb">tail</span> <span class="nt">-f</span> ~/.openclaw/logs/gateway.log
+
+<span class="c"># 重启Gateway</span>
+openclaw gateway restart
+</code></pre></div></div>
+
+<p><strong>Q2：端口被占用</strong></p>
+
+<p>命令如下：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 查看端口占用情况</span>
+lsof <span class="nt">-i</span> :18789
+
+<span class="c"># 修改Gateway端口</span>
+openclaw config <span class="nb">set </span>gateway.port 18790
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="26-本章小结">2.6 本章小结</h2>
+
+<p>本章介绍了 OpenClaw 的三种主要安装方式及推荐的 AI 模型配置，核心内容如下。</p>
+
+<p><strong>安装方式</strong>：</p>
+
+<ol>
+  <li><strong>Mac本地部署（2.1节）</strong>：体验最好，功能最全，适合有 Mac 的用户，支持日历、备忘录、文件系统等系统集成功能</li>
+  <li><strong>云端一键部署（2.2节）</strong>：成本低，24 小时运行，适合无 Mac 或需要远程访问的用户，推荐腾讯云 Lighthouse 或火山引擎</li>
+  <li><strong>国内一键安装（2.3节）</strong>：速度快，中文友好，适合国内网络环境受限的用户</li>
+</ol>
+
+<p><strong>推荐AI模型</strong>：</p>
+
+<ul>
+  <li><strong>Kimi</strong>：长文档处理专家，适合需要处理大量文本的场景，每月约 10～50 元</li>
+  <li><strong>DeepSeek</strong>：性价比之王，适合日常使用和编程任务，每月约 5～30 元</li>
+</ul>
+
+<h3 id="下一步">下一步</h3>
+
+<ul>
+  <li><strong>进阶部署</strong>：如需 Windows、Linux 或 Docker 部署，请参考第3章</li>
+  <li><strong>维护升级</strong>：如需详细 API 配置和版本升级说明，请参考第4章</li>
+  <li><strong>快速上手</strong>：安装完成后，继续阅读第5章</li>
+  <li><strong>平台集成</strong>：如需接入飞书、企微、钉钉，请参考第11章、第12章或第13章</li>
+</ul>
+
+<hr />
+
+<p>其他章节：</p>
+
+<ul>
+  <li>第3章：进阶部署——Windows、Linux、Docker、Cloudflare 部署</li>
+  <li>第4章：维护升级——更新维护、API 详解、版本升级</li>
+</ul>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

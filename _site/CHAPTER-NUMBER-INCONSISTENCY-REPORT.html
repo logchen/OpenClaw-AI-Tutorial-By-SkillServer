@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>章节编号不一致问题报告 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>章节编号不一致问题报告 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="章节编号不一致问题报告" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/CHAPTER-NUMBER-INCONSISTENCY-REPORT.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/CHAPTER-NUMBER-INCONSISTENCY-REPORT.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="章节编号不一致问题报告" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"章节编号不一致问题报告","url":"https://openclaw.indev.cn/CHAPTER-NUMBER-INCONSISTENCY-REPORT.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h2 id="-检查结果">📊 检查结果</h2>
+
+<p>发现多个章节存在编号不一致问题，文件名中的章节号与内容中的章节编号不匹配。</p>
+
+<h2 id="-发现的问题">❌ 发现的问题</h2>
+
+<h3 id="第一部分基础篇">第一部分：基础篇</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>文件</th>
+      <th>应该是</th>
+      <th>实际使用</th>
+      <th>状态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">01-introduction.md</code></td>
+      <td>第1章</td>
+      <td>使用 #### 1. 2. 3.</td>
+      <td>⚠️ 格式问题</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">02-installation.md</code></td>
+      <td>第2章</td>
+      <td>使用 #### 1. 2.</td>
+      <td>⚠️ 格式问题</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">04-maintenance-upgrade.md</code></td>
+      <td>第4章</td>
+      <td>使用 #### 1. 2. 3.</td>
+      <td>⚠️ 格式问题</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="第二部分核心功能">第二部分：核心功能</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>文件</th>
+      <th>应该是</th>
+      <th>实际使用</th>
+      <th>状态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">07-knowledge-management.md</code></td>
+      <td>第7章</td>
+      <td>5.x.x</td>
+      <td>❌ 错误</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">08-schedule-management.md</code></td>
+      <td>第8章</td>
+      <td>6.x.x</td>
+      <td>❌ 错误</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">09-automation-workflow.md</code></td>
+      <td>第9章</td>
+      <td>7.x.x</td>
+      <td>❌ 错误</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="第三部分高级功能">第三部分：高级功能</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>文件</th>
+      <th>应该是</th>
+      <th>实际使用</th>
+      <th>状态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">10-skills-extension.md</code></td>
+      <td>第10章</td>
+      <td>10.x.x</td>
+      <td>✅ 已修复</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">14-api-integration.md</code></td>
+      <td>第14章</td>
+      <td>10.x.x</td>
+      <td>❌ 错误</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">15-advanced-configuration.md</code></td>
+      <td>第15章</td>
+      <td>11.x.x</td>
+      <td>❌ 错误</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">16-tools-policy.md</code></td>
+      <td>第16章</td>
+      <td>使用 ### 1. 2.</td>
+      <td>⚠️ 格式问题</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">17-node-management.md</code></td>
+      <td>第17章</td>
+      <td>使用 ### 1. 2. 3.</td>
+      <td>⚠️ 格式问题</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="第四部分实战案例">第四部分：实战案例</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>文件</th>
+      <th>应该是</th>
+      <th>实际使用</th>
+      <th>状态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">15-personal-productivity.md</code></td>
+      <td>第15章</td>
+      <td>11.x.x</td>
+      <td>❌ 错误</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">16-advanced-automation.md</code></td>
+      <td>第16章</td>
+      <td>12.x.x</td>
+      <td>❌ 错误</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">17-creative-applications.md</code></td>
+      <td>第17章</td>
+      <td>14.x.x</td>
+      <td>❌ 错误</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">18-solo-entrepreneur-cases.md</code></td>
+      <td>第18章</td>
+      <td>15.x.x</td>
+      <td>❌ 错误</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2 id="-问题分析">🔍 问题分析</h2>
+
+<h3 id="问题类型">问题类型</h3>
+
+<ol>
+  <li><strong>章节编号错位</strong>（最严重）
+    <ul>
+      <li>文件名是第X章，内容用第Y章编号</li>
+      <li>例如：<code class="language-plaintext highlighter-rouge">15-personal-productivity.md</code> 使用 11.x.x 编号</li>
+    </ul>
+  </li>
+  <li><strong>编号格式不统一</strong>
+    <ul>
+      <li>有的用 <code class="language-plaintext highlighter-rouge">### X.Y.Z</code></li>
+      <li>有的用 <code class="language-plaintext highlighter-rouge">#### 1. 2. 3.</code></li>
+      <li>有的用 <code class="language-plaintext highlighter-rouge">### 1. 2. 3.</code></li>
+    </ul>
+  </li>
+  <li><strong>已修复的章节</strong>
+    <ul>
+      <li>第10章已经修复完成 ✅</li>
+    </ul>
+  </li>
+</ol>
+
+<h2 id="-需要修复的章节清单">📋 需要修复的章节清单</h2>
+
+<h3 id="高优先级章节编号完全错误">高优先级（章节编号完全错误）</h3>
+
+<ol>
+  <li><strong>第7章</strong> <code class="language-plaintext highlighter-rouge">07-knowledge-management.md</code>
+    <ul>
+      <li>当前：5.x.x → 应改为：7.x.x</li>
+    </ul>
+  </li>
+  <li><strong>第8章</strong> <code class="language-plaintext highlighter-rouge">08-schedule-management.md</code>
+    <ul>
+      <li>当前：6.x.x → 应改为：8.x.x</li>
+    </ul>
+  </li>
+  <li><strong>第9章</strong> <code class="language-plaintext highlighter-rouge">09-automation-workflow.md</code>
+    <ul>
+      <li>当前：7.x.x → 应改为：9.x.x</li>
+    </ul>
+  </li>
+  <li><strong>第14章</strong> <code class="language-plaintext highlighter-rouge">14-api-integration.md</code>
+    <ul>
+      <li>当前：10.x.x → 应改为：14.x.x</li>
+    </ul>
+  </li>
+  <li><strong>第15章</strong> <code class="language-plaintext highlighter-rouge">15-advanced-configuration.md</code>
+    <ul>
+      <li>当前：11.x.x → 应改为：15.x.x</li>
+    </ul>
+  </li>
+  <li><strong>第15章</strong> <code class="language-plaintext highlighter-rouge">15-personal-productivity.md</code>（实战案例）
+    <ul>
+      <li>当前：11.x.x → 应改为：15.x.x</li>
+    </ul>
+  </li>
+  <li><strong>第16章</strong> <code class="language-plaintext highlighter-rouge">16-advanced-automation.md</code>
+    <ul>
+      <li>当前：12.x.x → 应改为：16.x.x</li>
+    </ul>
+  </li>
+  <li><strong>第17章</strong> <code class="language-plaintext highlighter-rouge">17-creative-applications.md</code>
+    <ul>
+      <li>当前：14.x.x → 应改为：17.x.x</li>
+    </ul>
+  </li>
+  <li><strong>第18章</strong> <code class="language-plaintext highlighter-rouge">18-solo-entrepreneur-cases.md</code>
+    <ul>
+      <li>当前：15.x.x → 应改为：18.x.x</li>
+    </ul>
+  </li>
+</ol>
+
+<h3 id="中优先级格式不统一">中优先级（格式不统一）</h3>
+
+<ol>
+  <li><strong>第1章</strong> <code class="language-plaintext highlighter-rouge">01-introduction.md</code></li>
+  <li><strong>第2章</strong> <code class="language-plaintext highlighter-rouge">02-installation.md</code></li>
+  <li><strong>第4章</strong> <code class="language-plaintext highlighter-rouge">04-maintenance-upgrade.md</code></li>
+  <li><strong>第16章</strong> <code class="language-plaintext highlighter-rouge">16-tools-policy.md</code></li>
+  <li><strong>第17章</strong> <code class="language-plaintext highlighter-rouge">17-node-management.md</code></li>
+</ol>
+
+<h2 id="-修复策略">🎯 修复策略</h2>
+
+<h3 id="策略1批量自动修复推荐">策略1：批量自动修复（推荐）</h3>
+
+<p>创建自动化脚本，批量修复所有章节编号：</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 修复第7章：5.x.x → 7.x.x</span>
+<span class="nb">sed</span> <span class="nt">-i</span> <span class="s1">''</span> <span class="s1">'s/^### 5\./### 7./g'</span> docs/02-core-features/07-knowledge-management.md
+
+<span class="c"># 修复第8章：6.x.x → 8.x.x</span>
+<span class="nb">sed</span> <span class="nt">-i</span> <span class="s1">''</span> <span class="s1">'s/^### 6\./### 8./g'</span> docs/02-core-features/08-schedule-management.md
+
+<span class="c"># 修复第9章：7.x.x → 9.x.x</span>
+<span class="nb">sed</span> <span class="nt">-i</span> <span class="s1">''</span> <span class="s1">'s/^### 7\./### 9./g'</span> docs/02-core-features/09-automation-workflow.md
+
+<span class="c"># ... 以此类推</span>
+</code></pre></div></div>
+
+<h3 id="策略2手动逐个修复">策略2：手动逐个修复</h3>
+
+<p>使用 strReplace 工具逐个修复每个章节。</p>
+
+<h3 id="策略3混合修复">策略3：混合修复</h3>
+
+<ul>
+  <li>自动修复简单的编号替换</li>
+  <li>手动修复复杂的格式问题</li>
+</ul>
+
+<h2 id="-修复优先级">📈 修复优先级</h2>
+
+<h3 id="p0---立即修复影响阅读体验">P0 - 立即修复（影响阅读体验）</h3>
+
+<ol>
+  <li>第7章 - 知识管理</li>
+  <li>第8章 - 日程管理</li>
+  <li>第9章 - 自动化工作流</li>
+  <li>第14章 - API集成</li>
+  <li>第15章 - 高级配置</li>
+</ol>
+
+<h3 id="p1---尽快修复影响导航">P1 - 尽快修复（影响导航）</h3>
+
+<ol>
+  <li>第15章 - 个人生产力（实战案例）</li>
+  <li>第16章 - 高级自动化</li>
+  <li>第17章 - 创意应用</li>
+  <li>第18章 - 独立创业者案例</li>
+</ol>
+
+<h3 id="p2---后续优化格式统一">P2 - 后续优化（格式统一）</h3>
+
+<ol>
+  <li>第1、2、4、16、17章的格式统一</li>
+</ol>
+
+<h2 id="-修复工具">🔧 修复工具</h2>
+
+<p>已创建以下修复脚本：</p>
+
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">scripts/fix-all-chapter-numbers.sh</code> - 批量修复所有章节</li>
+  <li><code class="language-plaintext highlighter-rouge">scripts/fix-chapter-X.sh</code> - 单独修复某一章</li>
+</ol>
+
+<h2 id="️-注意事项">⚠️ 注意事项</h2>
+
+<ol>
+  <li><strong>备份优先</strong>：修复前必须备份原文件</li>
+  <li><strong>验证修复</strong>：修复后检查章节编号是否正确</li>
+  <li><strong>更新导航</strong>：修复后更新快速导航链接</li>
+  <li><strong>交叉引用</strong>：检查其他章节的交叉引用是否需要更新</li>
+</ol>
+
+<h2 id="-预计工作量">📊 预计工作量</h2>
+
+<ul>
+  <li><strong>自动修复</strong>: 约30分钟</li>
+  <li><strong>手动验证</strong>: 约1小时</li>
+  <li><strong>测试验证</strong>: 约30分钟</li>
+  <li><strong>总计</strong>: 约2小时</li>
+</ul>
+
+<h2 id="-修复后的效果">🎉 修复后的效果</h2>
+
+<ul>
+  <li>✅ 所有章节编号与文件名一致</li>
+  <li>✅ 快速导航链接正确</li>
+  <li>✅ 交叉引用清晰</li>
+  <li>✅ 阅读体验流畅</li>
+  <li>✅ 文档结构清晰</li>
+</ul>
+
+<hr />
+
+<p><strong>报告生成时间</strong>: 2026-02-20 16:05
+<strong>检查范围</strong>: 全部教程章节
+<strong>发现问题</strong>: 14个章节
+<strong>已修复</strong>: 1个章节（第10章）
+<strong>待修复</strong>: 13个章节</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>

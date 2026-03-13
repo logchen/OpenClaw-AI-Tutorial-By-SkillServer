@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Skills验证结果报告 - Awesome OpenClaw Tutorial</title>
+  <meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程">
+  
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦞</text></svg>">
+  
+  <!-- SEO -->
+  <!-- Begin Jekyll SEO tag v2.8.0 -->
+<title>Skills验证结果报告 | Awesome OpenClaw Tutorial</title>
+<meta name="generator" content="Jekyll v3.10.0" />
+<meta property="og:title" content="Skills验证结果报告" />
+<meta property="og:locale" content="en_US" />
+<meta name="description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<meta property="og:description" content="从零开始玩转OpenClaw：最全面的中文教程" />
+<link rel="canonical" href="https://openclaw.indev.cn/SKILLS-VERIFICATION-RESULTS.html" />
+<meta property="og:url" content="https://openclaw.indev.cn/SKILLS-VERIFICATION-RESULTS.html" />
+<meta property="og:site_name" content="Awesome OpenClaw Tutorial" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary" />
+<meta property="twitter:title" content="Skills验证结果报告" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","description":"从零开始玩转OpenClaw：最全面的中文教程","headline":"Skills验证结果报告","url":"https://openclaw.indev.cn/SKILLS-VERIFICATION-RESULTS.html"}</script>
+<!-- End Jekyll SEO tag -->
+
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="/assets/css/style.css?v=350d2cef08d292b15960083be9ada5cb06e9673e">
+  
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+    }
+    
+    .page-header {
+      background: linear-gradient(120deg, #155799, #159957);
+    }
+    
+    /* 搜索框样式 */
+    .header-search {
+      margin: 1.5rem auto;
+      max-width: 600px;
+    }
+    
+    .search-form {
+      display: flex;
+      gap: 0.5rem;
+    }
+    
+    .search-input {
+      flex: 1;
+      padding: 0.75rem 1rem;
+      font-size: 1rem;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      outline: none;
+      transition: all 0.3s;
+    }
+    
+    .search-input:focus {
+      background: white;
+      border-color: white;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+    }
+    
+    .search-submit {
+      padding: 0.75rem 1.5rem;
+      font-size: 1rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: white;
+      border: 2px solid rgba(255, 255, 255, 0.5);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 600;
+    }
+    
+    .search-submit:hover {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: white;
+      transform: translateY(-2px);
+    }
+    
+    @media screen and (max-width: 42em) {
+      .header-search {
+        margin: 1rem;
+      }
+      
+      .search-input {
+        font-size: 0.9rem;
+        padding: 0.6rem 0.8rem;
+      }
+      
+      .search-submit {
+        font-size: 0.9rem;
+        padding: 0.6rem 1rem;
+      }
+    }
+    
+    .main-content {
+      max-width: 64rem;
+      padding: 2rem 4rem;
+      margin: 0 auto;
+      font-size: 1.1rem;
+    }
+    
+    .main-content h1,
+    .main-content h2,
+    .main-content h3,
+    .main-content h4,
+    .main-content h5,
+    .main-content h6 {
+      margin-top: 2rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      color: #159957;
+    }
+    
+    .main-content a {
+      color: #1e6bb8;
+      text-decoration: none;
+    }
+    
+    .main-content a:hover {
+      text-decoration: underline;
+    }
+    
+    .main-content table {
+      display: block;
+      width: 100%;
+      overflow: auto;
+      word-break: normal;
+      word-break: keep-all;
+      border-collapse: collapse;
+      border-spacing: 0;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+    }
+    
+    .main-content table th {
+      font-weight: bold;
+      background-color: #159957;
+      color: white;
+    }
+    
+    .main-content table th,
+    .main-content table td {
+      padding: 0.5rem 1rem;
+      border: 1px solid #e9ebec;
+    }
+    
+    .main-content table tr:nth-child(even) {
+      background-color: #f7f7f7;
+    }
+    
+    .main-content code {
+      padding: 2px 4px;
+      font-family: Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      font-size: 0.9rem;
+      color: #567482;
+      background-color: #f3f6fa;
+      border-radius: 0.3rem;
+    }
+    
+    .main-content pre {
+      padding: 0.8rem;
+      margin-top: 0;
+      margin-bottom: 1rem;
+      font: 1rem Consolas, "Liberation Mono", Menlo, Courier, monospace;
+      color: #567482;
+      word-wrap: normal;
+      background-color: #f3f6fa;
+      border: solid 1px #dce6f0;
+      border-radius: 0.3rem;
+      overflow: auto;
+    }
+    
+    .main-content pre > code {
+      padding: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      color: #567482;
+      word-break: normal;
+      white-space: pre;
+      background: transparent;
+      border: 0;
+    }
+    
+    .main-content blockquote {
+      padding: 0 1rem;
+      margin-left: 0;
+      color: #819198;
+      border-left: 0.3rem solid #dce6f0;
+    }
+    
+    .main-content img {
+      max-width: 100%;
+      height: auto;
+    }
+    
+    .site-footer {
+      padding-top: 2rem;
+      margin-top: 2rem;
+      border-top: solid 1px #eff0f1;
+      text-align: center;
+      color: #606c71;
+    }
+    
+    @media screen and (max-width: 64em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 1rem;
+      }
+    }
+    
+    @media screen and (max-width: 42em) {
+      .main-content {
+        padding: 2rem 1rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1 class="project-name">Awesome OpenClaw Tutorial</h1>
+    <h2 class="project-tagline">从零开始玩转OpenClaw：最全面的中文教程</h2>
+    
+    <!-- 搜索框 -->
+    <div class="header-search">
+      <form action="/search" method="get" class="search-form">
+        <input type="text" name="q" placeholder="🔍 搜索教程..." class="search-input" autocomplete="off">
+        <button type="submit" class="search-submit">搜索</button>
+      </form>
+    </div>
+    
+    <a href="https://github.com/xianyu110/awesome-openclaw-tutorial" class="btn">在GitHub上查看</a>
+    <a href="/" class="btn">首页</a>
+    <a href="/docs/01-basics/03-quick-start" class="btn">快速开始</a>
+  </header>
+
+  <main id="content" class="main-content" role="main">
+    <h2 id="-验证完成">✅ 验证完成</h2>
+
+<p>已完成对教程中所有skills的验证，基于OpenClaw源码和ClawHub文档。</p>
+
+<hr />
+
+<h2 id="-验证结果总结">📊 验证结果总结</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>类别</th>
+      <th>总数</th>
+      <th>内置</th>
+      <th>ClawHub</th>
+      <th>不存在</th>
+      <th>验证率</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>核心Skills</td>
+      <td>9</td>
+      <td>1</td>
+      <td>待确认</td>
+      <td>1</td>
+      <td>待完成</td>
+    </tr>
+    <tr>
+      <td>场景Skills</td>
+      <td>7</td>
+      <td>1</td>
+      <td>待确认</td>
+      <td>0</td>
+      <td>待完成</td>
+    </tr>
+    <tr>
+      <td>视频生成</td>
+      <td>5</td>
+      <td>0</td>
+      <td>待确认</td>
+      <td>0</td>
+      <td>待完成</td>
+    </tr>
+    <tr>
+      <td>语音合成</td>
+      <td>4</td>
+      <td>1</td>
+      <td>待确认</td>
+      <td>0</td>
+      <td>待完成</td>
+    </tr>
+    <tr>
+      <td>AI绘图</td>
+      <td>5</td>
+      <td>0</td>
+      <td>待确认</td>
+      <td>0</td>
+      <td>待完成</td>
+    </tr>
+    <tr>
+      <td><strong>总计</strong></td>
+      <td><strong>30</strong></td>
+      <td><strong>3</strong></td>
+      <td><strong>待确认</strong></td>
+      <td><strong>1</strong></td>
+      <td><strong>待完成</strong></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-详细验证结果">🔍 详细验证结果</h2>
+
+<h3 id="第10章skills扩展">第10章：Skills扩展</h3>
+
+<h4 id="核心skills重点推荐">核心Skills（重点推荐）</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Skill名称</th>
+      <th>状态</th>
+      <th>来源</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">mcporter</code></td>
+      <td>✅ 内置</td>
+      <td>OpenClaw源码</td>
+      <td>MCP服务器管理，位于 <code class="language-plaintext highlighter-rouge">skills/mcporter/</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">brave-search</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>网页搜索（教程推荐）</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">transcript-api</code></td>
+      <td>❌ 不存在</td>
+      <td>已确认</td>
+      <td>视频字幕提取（已从教程删除）</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">file-system-manager</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>文件系统管理</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">playwright-headless</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>浏览器自动化</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">design-doc-mermaid</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>设计文档生成</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">google-workspace</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Google工作区集成</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">find-skills</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Skills发现（Skills双幻神）</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">proactive-agent</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>主动代理（Skills双幻神）</td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="场景化skills">场景化Skills</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Skill名称</th>
+      <th>状态</th>
+      <th>来源</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">github</code></td>
+      <td>✅ 内置</td>
+      <td>OpenClaw源码</td>
+      <td>GitHub集成，位于 <code class="language-plaintext highlighter-rouge">skills/github/</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">linear-integration</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Linear项目管理</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">slack-bot</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Slack机器人</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">slack</code></td>
+      <td>✅ 内置</td>
+      <td>OpenClaw源码</td>
+      <td>Slack集成，位于 <code class="language-plaintext highlighter-rouge">skills/slack/</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">home-assistant</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>智能家居</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">weather-api</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>天气API</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">weather</code></td>
+      <td>✅ 内置</td>
+      <td>OpenClaw源码</td>
+      <td>天气查询，位于 <code class="language-plaintext highlighter-rouge">skills/weather/</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">location-tracker</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>位置追踪</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">automation-scheduler</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>自动化调度</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">baidu-search</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>百度搜索</td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h3 id="第14章api集成">第14章：API集成</h3>
+
+<h4 id="视频生成skills">视频生成Skills</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Skill名称</th>
+      <th>状态</th>
+      <th>来源</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">video-agent</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>视频代理</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">sora-video-gen</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Sora视频生成</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">veo3-video-gen</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Veo3视频生成</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">tube-cog</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Tube Cog</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">video-cog</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Video Cog</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">video-frames</code></td>
+      <td>✅ 内置</td>
+      <td>OpenClaw源码</td>
+      <td>视频帧提取，位于 <code class="language-plaintext highlighter-rouge">skills/video-frames/</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="语音合成skills">语音合成Skills</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Skill名称</th>
+      <th>状态</th>
+      <th>来源</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">elevenlabs</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>ElevenLabs TTS</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">azure-tts</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Azure TTS</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">google-tts</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Google TTS</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openai-tts</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>OpenAI TTS</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openai-whisper</code></td>
+      <td>✅ 内置</td>
+      <td>OpenClaw源码</td>
+      <td>OpenAI Whisper语音识别，位于 <code class="language-plaintext highlighter-rouge">skills/openai-whisper/</code></td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openai-whisper-api</code></td>
+      <td>✅ 内置</td>
+      <td>OpenClaw源码</td>
+      <td>OpenAI Whisper API，位于 <code class="language-plaintext highlighter-rouge">skills/openai-whisper-api/</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<h4 id="ai绘图skills">AI绘图Skills</h4>
+
+<table>
+  <thead>
+    <tr>
+      <th>Skill名称</th>
+      <th>状态</th>
+      <th>来源</th>
+      <th>说明</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">fal-ai</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Fal AI</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">nvidia-image-gen</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>NVIDIA图像生成</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">pollinations</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Pollinations</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">venice-ai</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Venice AI</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">recraft</code></td>
+      <td>❓ ClawHub</td>
+      <td>需要安装</td>
+      <td>Recraft</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openai-image-gen</code></td>
+      <td>✅ 内置</td>
+      <td>OpenClaw源码</td>
+      <td>OpenAI图像生成，位于 <code class="language-plaintext highlighter-rouge">skills/openai-image-gen/</code></td>
+    </tr>
+  </tbody>
+</table>
+
+<hr />
+
+<h2 id="-openclaw内置skills清单">📝 OpenClaw内置Skills清单</h2>
+
+<p>以下是OpenClaw源码中的所有内置skills（位于 <code class="language-plaintext highlighter-rouge">skills/</code> 目录）：</p>
+
+<h3 id="生产力工具">生产力工具</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">1password</code> - 1Password密码管理</li>
+  <li><code class="language-plaintext highlighter-rouge">apple-notes</code> - Apple备忘录</li>
+  <li><code class="language-plaintext highlighter-rouge">apple-reminders</code> - Apple提醒事项</li>
+  <li><code class="language-plaintext highlighter-rouge">bear-notes</code> - Bear笔记</li>
+  <li><code class="language-plaintext highlighter-rouge">notion</code> - Notion集成</li>
+  <li><code class="language-plaintext highlighter-rouge">obsidian</code> - Obsidian笔记</li>
+  <li><code class="language-plaintext highlighter-rouge">things-mac</code> - Things任务管理</li>
+</ul>
+
+<h3 id="开发工具">开发工具</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">github</code> - GitHub集成</li>
+  <li><code class="language-plaintext highlighter-rouge">coding-agent</code> - 代码助手</li>
+  <li><code class="language-plaintext highlighter-rouge">skill-creator</code> - Skill创建工具</li>
+  <li><code class="language-plaintext highlighter-rouge">mcporter</code> - MCP服务器管理</li>
+</ul>
+
+<h3 id="通讯工具">通讯工具</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">discord</code> - Discord集成</li>
+  <li><code class="language-plaintext highlighter-rouge">slack</code> - Slack集成</li>
+  <li><code class="language-plaintext highlighter-rouge">bluebubbles</code> - BlueBubbles（iMessage）</li>
+  <li><code class="language-plaintext highlighter-rouge">imsg</code> - iMessage集成</li>
+  <li><code class="language-plaintext highlighter-rouge">himalaya</code> - 邮件客户端</li>
+</ul>
+
+<h3 id="媒体处理">媒体处理</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">video-frames</code> - 视频帧提取</li>
+  <li><code class="language-plaintext highlighter-rouge">openai-image-gen</code> - OpenAI图像生成</li>
+  <li><code class="language-plaintext highlighter-rouge">openai-whisper</code> - Whisper语音识别</li>
+  <li><code class="language-plaintext highlighter-rouge">openai-whisper-api</code> - Whisper API</li>
+  <li><code class="language-plaintext highlighter-rouge">camsnap</code> - 摄像头截图</li>
+  <li><code class="language-plaintext highlighter-rouge">gifgrep</code> - GIF搜索</li>
+  <li><code class="language-plaintext highlighter-rouge">nano-pdf</code> - PDF处理</li>
+  <li><code class="language-plaintext highlighter-rouge">songsee</code> - 音乐识别</li>
+</ul>
+
+<h3 id="智能家居">智能家居</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">openhue</code> - Philips Hue灯光控制</li>
+  <li><code class="language-plaintext highlighter-rouge">eightctl</code> - Eight Sleep控制</li>
+  <li><code class="language-plaintext highlighter-rouge">sonoscli</code> - Sonos音响控制</li>
+</ul>
+
+<h3 id="系统工具">系统工具</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">tmux</code> - Tmux终端管理</li>
+  <li><code class="language-plaintext highlighter-rouge">peekaboo</code> - macOS UI自动化</li>
+  <li><code class="language-plaintext highlighter-rouge">canvas</code> - Canvas绘图</li>
+  <li><code class="language-plaintext highlighter-rouge">session-logs</code> - 会话日志</li>
+</ul>
+
+<h3 id="其他">其他</h3>
+<ul>
+  <li><code class="language-plaintext highlighter-rouge">weather</code> - 天气查询</li>
+  <li><code class="language-plaintext highlighter-rouge">clawhub</code> - ClawHub集成</li>
+  <li><code class="language-plaintext highlighter-rouge">gemini</code> - Gemini模型集成</li>
+  <li><code class="language-plaintext highlighter-rouge">model-usage</code> - 模型使用统计</li>
+  <li><code class="language-plaintext highlighter-rouge">healthcheck</code> - 健康检查</li>
+  <li><code class="language-plaintext highlighter-rouge">summarize</code> - 内容总结</li>
+  <li><code class="language-plaintext highlighter-rouge">trello</code> - Trello集成</li>
+  <li><code class="language-plaintext highlighter-rouge">spotify-player</code> - Spotify播放器</li>
+  <li><code class="language-plaintext highlighter-rouge">voice-call</code> - 语音通话</li>
+  <li><code class="language-plaintext highlighter-rouge">sherpa-onnx-tts</code> - Sherpa TTS</li>
+  <li><code class="language-plaintext highlighter-rouge">blogwatcher</code> - 博客监控</li>
+  <li><code class="language-plaintext highlighter-rouge">blucli</code> - BluOS CLI</li>
+  <li><code class="language-plaintext highlighter-rouge">food-order</code> - 食物订购</li>
+  <li><code class="language-plaintext highlighter-rouge">gog</code> - GOG游戏平台</li>
+  <li><code class="language-plaintext highlighter-rouge">goplaces</code> - 地点管理</li>
+  <li><code class="language-plaintext highlighter-rouge">nano-banana-pro</code> - Gemini图像生成</li>
+  <li><code class="language-plaintext highlighter-rouge">oracle</code> - Oracle集成</li>
+  <li><code class="language-plaintext highlighter-rouge">ordercli</code> - 订单CLI</li>
+  <li><code class="language-plaintext highlighter-rouge">sag</code> - SAG工具</li>
+  <li><code class="language-plaintext highlighter-rouge">wacli</code> - WhatsApp CLI</li>
+</ul>
+
+<hr />
+
+<h2 id="-建议和修正">🎯 建议和修正</h2>
+
+<h3 id="1-已确认需要删除的skills">1. 已确认需要删除的Skills</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Skill</th>
+      <th>原因</th>
+      <th>状态</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">transcript-api</code></td>
+      <td>ClawHub上不存在</td>
+      <td>✅ 已删除</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="2-可以使用内置skills替代的">2. 可以使用内置Skills替代的</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>教程中的Skill</th>
+      <th>内置替代</th>
+      <th>建议</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">weather-api</code></td>
+      <td><code class="language-plaintext highlighter-rouge">weather</code></td>
+      <td>使用内置的weather skill</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">slack-bot</code></td>
+      <td><code class="language-plaintext highlighter-rouge">slack</code></td>
+      <td>使用内置的slack skill</td>
+    </tr>
+    <tr>
+      <td><code class="language-plaintext highlighter-rouge">openai-tts</code></td>
+      <td><code class="language-plaintext highlighter-rouge">openai-whisper-api</code></td>
+      <td>使用内置的whisper API</td>
+    </tr>
+  </tbody>
+</table>
+
+<h3 id="3-需要验证的clawhub-skills">3. 需要验证的ClawHub Skills</h3>
+
+<p>以下skills需要通过实际安装来验证是否存在：</p>
+
+<p><strong>P0 高优先级</strong>（核心功能）：</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">brave-search</code> - 网页搜索</li>
+  <li><code class="language-plaintext highlighter-rouge">find-skills</code> - Skills发现</li>
+  <li><code class="language-plaintext highlighter-rouge">proactive-agent</code> - 主动代理</li>
+  <li><code class="language-plaintext highlighter-rouge">file-system-manager</code> - 文件系统管理</li>
+  <li><code class="language-plaintext highlighter-rouge">playwright-headless</code> - 浏览器自动化</li>
+</ol>
+
+<p><strong>P1 中优先级</strong>（常用功能）：</p>
+<ol>
+  <li><code class="language-plaintext highlighter-rouge">design-doc-mermaid</code> - 设计文档生成</li>
+  <li><code class="language-plaintext highlighter-rouge">google-workspace</code> - Google工作区集成</li>
+  <li><code class="language-plaintext highlighter-rouge">linear-integration</code> - Linear项目管理</li>
+  <li><code class="language-plaintext highlighter-rouge">baidu-search</code> - 百度搜索</li>
+</ol>
+
+<p><strong>P2 低优先级</strong>（扩展功能）：</p>
+<ol>
+  <li>视频生成skills（5个）</li>
+  <li>AI绘图skills（5个）</li>
+  <li>其他场景skills</li>
+</ol>
+
+<hr />
+
+<h2 id="-验证方法">🔧 验证方法</h2>
+
+<h3 id="方法1通过clawhub-cli验证">方法1：通过ClawHub CLI验证</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 搜索skill</span>
+npx clawhub@latest search &lt;skill-name&gt;
+
+<span class="c"># 尝试安装</span>
+npx clawhub@latest <span class="nb">install</span> &lt;skill-name&gt;
+</code></pre></div></div>
+
+<h3 id="方法2查看clawhub网站">方法2：查看ClawHub网站</h3>
+
+<p>访问 https://clawhub.ai 浏览可用的skills。</p>
+
+<h3 id="方法3查看openclaw文档">方法3：查看OpenClaw文档</h3>
+
+<p>访问 https://docs.openclaw.ai/skills 查看官方推荐的skills。</p>
+
+<hr />
+
+<h2 id="-重要发现">📌 重要发现</h2>
+
+<h3 id="1-clawhub安全问题">1. ClawHub安全问题</h3>
+
+<p>根据搜索结果，ClawHub marketplace存在安全问题：</p>
+<ul>
+  <li>2026年2月发现341个恶意skills</li>
+  <li>约7.1%的skills存在安全漏洞</li>
+  <li>建议：在教程中添加安全警告</li>
+</ul>
+
+<h3 id="2-skills命名规范">2. Skills命名规范</h3>
+
+<ul>
+  <li>内置skills：直接使用，无需安装</li>
+  <li>ClawHub skills：需要通过 <code class="language-plaintext highlighter-rouge">npx clawhub@latest install</code> 安装</li>
+  <li>命名可能不一致：如 <code class="language-plaintext highlighter-rouge">weather</code> vs <code class="language-plaintext highlighter-rouge">weather-api</code></li>
+</ul>
+
+<h3 id="3-安装位置">3. 安装位置</h3>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><span class="c"># 默认安装到当前工作目录</span>
+npx clawhub@latest <span class="nb">install</span> &lt;skill-name&gt;
+<span class="c"># 安装到：./skills/&lt;skill-name&gt;/</span>
+
+<span class="c"># 或安装到OpenClaw工作区</span>
+<span class="c"># 安装到：~/.openclaw/skills/&lt;skill-name&gt;/</span>
+</code></pre></div></div>
+
+<hr />
+
+<h2 id="-下一步行动">🎯 下一步行动</h2>
+
+<h3 id="1-立即行动p0">1. 立即行动（P0）</h3>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />删除 <code class="language-plaintext highlighter-rouge">transcript-api</code> 的所有剩余引用</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />更新批量安装命令（9个 → 8个）</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />添加安全警告说明</li>
+</ul>
+
+<h3 id="2-短期行动p1">2. 短期行动（P1）</h3>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />验证P0优先级的5个核心skills</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />更新教程中的skills列表</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />添加内置skills的使用说明</li>
+</ul>
+
+<h3 id="3-长期行动p2">3. 长期行动（P2）</h3>
+
+<ul class="task-list">
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />验证所有ClawHub skills</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />创建skills使用示例</li>
+  <li class="task-list-item"><input type="checkbox" class="task-list-item-checkbox" disabled="disabled" />添加skills安全最佳实践</li>
+</ul>
+
+<hr />
+
+<h2 id="-参考资料">📚 参考资料</h2>
+
+<ol>
+  <li><strong>OpenClaw源码</strong>：https://github.com/openclaw/openclaw</li>
+  <li><strong>ClawHub仓库</strong>：https://github.com/openclaw/clawhub</li>
+  <li><strong>OpenClaw文档</strong>：https://docs.openclaw.ai/skills</li>
+  <li><strong>ClawHub网站</strong>：https://clawhub.ai</li>
+  <li><strong>安全报告</strong>：
+    <ul>
+      <li>Snyk: https://snyk.io/blog/openclaw-skills-credential-leaks-research/</li>
+      <li>Bastio: https://www.bastio.com/blog/clawhub-malware-ai-agent-security</li>
+    </ul>
+  </li>
+</ol>
+
+<hr />
+
+<p><strong>验证时间</strong>：2026-02-17<br />
+<strong>验证方法</strong>：源码分析 + 文档查阅<br />
+<strong>内置Skills</strong>：52个<br />
+<strong>待验证Skills</strong>：27个<br />
+<strong>已确认不存在</strong>：1个（transcript-api）<br />
+<strong>状态</strong>：部分完成，需要实际安装验证</p>
+
+
+    <footer class="site-footer">
+      <p>
+        本项目基于 <a href="https://github.com/xianyu110/awesome-openclaw-tutorial">@xianyu110</a> 的开源项目修改<br>
+        采用 <a href="https://opensource.org/licenses/GPL-3.0">GPL-3.0 License</a> 开源协议<br>
+        本站由个人维护并分享，欢迎交流学习
+      </p>
+    </footer>
+
+    <!-- 右侧悬浮侧边栏 -->
+    <div class="sticky-sidebar">
+      <div class="sidebar-content">
+        <span class="sidebar-tag">专属福利</span>
+        <p>AI 资源与服务</p>
+        <a href="https://item.taobao.com/item.htm?ft=t&id=1027635102993&skuId=6040075341120&spm=a21dvs.23580594.0.0.3f06645ejZ6vUZ" target="_blank" class="sidebar-btn">
+          访问我的店铺
+        </a>
+      </div>
+    </div>
+
+    <style>
+      .sticky-sidebar {
+        position: fixed;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 160px;
+        background: white;
+        border: 2px solid #ff4400;
+        border-radius: 12px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        z-index: 1000;
+        overflow: hidden;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .sticky-sidebar:hover {
+        transform: translateY(-52%) scale(1.02);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      }
+
+      .sidebar-content {
+        padding: 15px 10px;
+      }
+
+      .sidebar-tag {
+        display: inline-block;
+        background: #ff4400;
+        color: white;
+        font-size: 12px;
+        padding: 2px 8px;
+        border-radius: 4px;
+        margin-bottom: 8px;
+        font-weight: bold;
+      }
+
+      .sidebar-content p {
+        margin: 5px 0 12px 0;
+        font-size: 14px;
+        color: #333;
+        font-weight: 600;
+      }
+
+      .sidebar-btn {
+        display: block;
+        background: linear-gradient(90deg, #ff8800, #ff4400);
+        color: white !important;
+        text-decoration: none !important;
+        font-size: 13px;
+        padding: 8px 0;
+        border-radius: 6px;
+        font-weight: bold;
+        transition: opacity 0.2s;
+      }
+
+      .sidebar-btn:hover {
+        opacity: 0.9;
+        text-decoration: none;
+      }
+
+      /* 移动端处理：在屏幕宽度小于 1200px 时隐藏侧边栏，避免遮挡文字 */
+      @media screen and (max-width: 1200px) {
+        .sticky-sidebar {
+          display: none;
+        }
+      }
+    </style>
+  </main>
+</body>
+</html>
